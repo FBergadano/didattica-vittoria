@@ -1,0 +1,235 @@
+{% comment %}
+Esercizio "Costruisci il grafico di y = a^x", passo per passo.
+1. Lo studente sceglie la base: 2, 3 o 4.
+2. Sceglie un valore di x (intero fra -3 e 4), scrive y = a^x e preme Controlla:
+   se y è giusto, la coppia entra nella tabellina; se è sbagliato, un aiuto
+   (zero passi / passi avanti / passi indietro) e può riprovare.
+3. Su un piano cartesiano, i cui assi si adattano ai punti trovati e hanno le
+   tacche proprio in corrispondenza dei valori della tabellina, tocca il posto
+   dove va ciascun punto.
+4. Quando ha segnato i punti con x = -1, 0, 1, 2, 3, compare la curva che li unisce.
+Esito: _lvEsito('cge', id, giusto) — sbagliato al primo errore su y, giusto
+quando la curva è completa (i fuochi partono solo se non ci sono stati errori).
+Lo stato (base, punti, punti segnati) resta salvato nel browser.
+Parametri: id (obbligatorio).
+{% endcomment %}
+<div class="cge-widget" id="cge-{{ include.id }}" data-nosave>
+  <div class="cge-step">
+    <span class="cge-lbl">Scegli la base:</span>
+    <button type="button" class="cge-base" data-a="2">2</button>
+    <button type="button" class="cge-base" data-a="3">3</button>
+    <button type="button" class="cge-base" data-a="4">4</button>
+    <span class="cge-f"></span>
+  </div>
+  <div class="cge-corpo" hidden>
+    <div class="cge-cols">
+      <div class="cge-sx">
+        <p class="cge-hint">Scegli un valore di $x$, calcola $y$ e scrivilo (anche come frazione, per esempio 1/2). Comincia da $x=0$ e $x=1$, poi prova qualche numero positivo facile e qualche numero negativo facile.</p>
+        <div class="cge-input">
+          <label>$x=$ <input type="number" class="cge-x" step="1" inputmode="numeric"></label>
+          <label>$y=$ <input type="text" class="cge-y" inputmode="decimal" autocomplete="off"></label>
+          <button type="button" class="cge-ok">Controlla</button>
+        </div>
+        <div class="cge-msg" aria-live="polite"></div>
+        <table class="cge-tab"><thead><tr><th>$x$</th><th class="cge-th-y"></th><th></th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="cge-dx">
+        <p class="cge-hint cge-hint-piano" hidden>Ora tocca il piano nel punto giusto per ciascuna coppia della tabella.</p>
+        <svg class="cge-svg" viewBox="0 0 360 320" role="img" aria-label="Piano cartesiano su cui segnare i punti"></svg>
+        <div class="cge-msg2" aria-live="polite"></div>
+      </div>
+    </div>
+    <button type="button" class="cge-reset">Ricomincia</button>
+  </div>
+</div>
+<style>
+.cge-widget { margin: .6rem 0; }
+.cge-step { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.cge-lbl { font-weight: 600; margin-right: .2rem; }
+.cge-base, .cge-ok, .cge-reset { border: 1px solid #94a3b8; background: #fff; border-radius: 6px; padding: .2rem .8rem; cursor: pointer; font: inherit; }
+.cge-base { font-size: 1.1rem; min-width: 2.6rem; }
+.cge-base.on { background: #0e7490; border-color: #0e7490; color: #fff; }
+.cge-ok { background: #0e7490; border-color: #0e7490; color: #fff; }
+.cge-reset { margin-top: .6rem; font-size: .85rem; color: #475569; }
+.cge-f { margin-left: .6rem; font-size: 1.1rem; }
+.cge-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.2rem; margin-top: .6rem; align-items: start; }
+.cge-hint { font-size: .92rem; color: #475569; margin: .2rem 0 .5rem; }
+.cge-input { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.cge-input input { width: 4.6rem; font: inherit; padding: .15rem .35rem; border: 1px solid #94a3b8; border-radius: 5px; }
+.cge-msg, .cge-msg2 { min-height: 1.4em; font-size: .92rem; margin: .35rem 0; }
+.cge-msg.err, .cge-msg2.err { color: #b91c1c; }
+.cge-msg.ok, .cge-msg2.ok { color: #047857; }
+.cge-tab { border-collapse: collapse; margin-top: .3rem; min-width: 10rem; }
+.cge-tab th, .cge-tab td { border: 1px solid #cbd5e1; padding: .15rem .7rem; text-align: center; }
+.cge-tab th { background: #f1f5f9; }
+.cge-tab td.cge-seg { color: #047857; font-size: .85rem; border: none; text-align: left; padding-left: .3rem; }
+.cge-svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; background: #fff; border-radius: 8px; touch-action: manipulation; cursor: crosshair; }
+.cge-curva { fill: none; stroke: #c2410c; stroke-width: 2.6; stroke-linecap: round; }
+@media (max-width: 640px) { .cge-cols { grid-template-columns: 1fr; } }
+@media print { .cge-widget { display: none; } }
+</style>
+<script>
+(function(){
+  var W = document.getElementById('cge-{{ include.id }}'); if (!W) return;
+  var ID = '{{ include.id }}', NS = 'cge', SV = 'http://www.w3.org/2000/svg';
+  var svg = W.querySelector('.cge-svg'), corpo = W.querySelector('.cge-corpo');
+  var inX = W.querySelector('.cge-x'), inY = W.querySelector('.cge-y'), msg = W.querySelector('.cge-msg'), msg2 = W.querySelector('.cge-msg2');
+  var tbody = W.querySelector('tbody'), thY = W.querySelector('.cge-th-y'), fLbl = W.querySelector('.cge-f');
+  var BISOGNO = [-1, 0, 1, 2, 3];
+  var S = { a: null, punti: [], segnati: [], errori: false, finito: false };
+  var geo = null, esitoDato = false;
+
+  function salva() { try { window._lvSave && _lvSave('cge-stato', ID, { a: S.a, punti: S.punti, segnati: S.segnati, errori: S.errori, finito: S.finito }); } catch (e) {} }
+  function esito(g) { try { window._lvEsito && _lvEsito(NS, ID, g); } catch (e) {} }
+  function mj(el) { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(function(){}); }
+  function val(x) { return Math.pow(S.a, x); }
+  function testo(x) { var v = val(x); return x >= 0 ? String(v) : '1/' + Math.pow(S.a, -x); }
+  function tex(x) { var v = val(x); return x >= 0 ? String(v) : '\\frac{1}{' + Math.pow(S.a, -x) + '}'; }
+  function leggi(s) {
+    s = String(s).replace(/\s+/g, '').replace(',', '.');
+    var m = s.match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+(?:\.\d+)?))?$/); if (!m) return NaN;
+    var n = parseFloat(m[1]); return m[2] ? n / parseFloat(m[2]) : n;
+  }
+
+  function scegliBase(a, silenzioso) {
+    S = { a: a, punti: [], segnati: [], errori: S.errori && silenzioso ? S.errori : false, finito: false };
+    W.querySelectorAll('.cge-base').forEach(function(b) { b.classList.toggle('on', +b.dataset.a === a); });
+    fLbl.innerHTML = '$f(x)=' + a + '^x$'; thY.innerHTML = '$y=' + a + '^x$';
+    corpo.hidden = false; mj(fLbl); mj(thY);
+    tbody.innerHTML = ''; msg.textContent = ''; msg2.textContent = '';
+    disegna(); if (!silenzioso) salva();
+  }
+
+  function riga(x) {
+    var tr = document.createElement('tr'); tr.dataset.x = x;
+    tr.innerHTML = '<td>' + x + '</td><td>$' + tex(x) + '$</td><td class="cge-seg"></td>';
+    var righe = [].slice.call(tbody.children), dopo = righe.filter(function(r) { return +r.dataset.x > x; })[0];
+    tbody.insertBefore(tr, dopo || null); mj(tr);
+    aggiornaSegni();
+  }
+  function aggiornaSegni() {
+    [].forEach.call(tbody.children, function(tr) { tr.querySelector('.cge-seg').textContent = S.segnati.indexOf(+tr.dataset.x) >= 0 ? '✓ segnato' : ''; });
+  }
+
+  function controlla() {
+    if (!S.a) return;
+    var xs = inX.value.trim(), x = Number(xs);
+    msg.className = 'cge-msg';
+    if (xs === '' || !Number.isInteger(x)) { msg.className = 'cge-msg err'; msg.textContent = 'Scegli per x un numero intero (numeri facili!).'; return; }
+    if (x < -3 || x > 4) { msg.className = 'cge-msg err'; msg.textContent = 'Scegli un numero facile, fra −3 e 4.'; return; }
+    if (S.punti.indexOf(x) >= 0) { msg.className = 'cge-msg err'; msg.textContent = 'Questo valore di x è già nella tabella: scegline un altro.'; return; }
+    var y = leggi(inY.value);
+    if (isNaN(y)) { msg.className = 'cge-msg err'; msg.textContent = 'Scrivi y come numero o come frazione (per esempio 1/4).'; return; }
+    var giusto = Math.abs(y - val(x)) < 1e-9 * Math.max(1, val(x));
+    if (!giusto) {
+      msg.className = 'cge-msg err';
+      msg.textContent = 'Non è giusto. ' + (x === 0 ? 'Con zero passi non moltiplichi per niente: dove resti?' :
+        x > 0 ? 'Parti da 1 e fai ' + x + (x === 1 ? ' passo' : ' passi') + ' avanti: ogni passo moltiplica per ' + S.a + '.' :
+        'Parti da 1 e fai ' + (-x) + (x === -1 ? ' passo' : ' passi') + ' indietro: ogni passo indietro divide per ' + S.a + '.');
+      if (!S.errori && !esitoDato) { S.errori = true; esitoDato = true; esito(false); }
+      salva(); return;
+    }
+    S.punti.push(x); S.punti.sort(function(p, q) { return p - q; });
+    riga(x); inX.value = ''; inY.value = '';
+    msg.className = 'cge-msg ok';
+    msg.textContent = 'Giusto! Ora segna il punto (' + String(x).replace('-', '−') + '; ' + testo(x) + ') sul piano.';
+    W.querySelector('.cge-hint-piano').hidden = false;
+    disegna(); salva(); inX.focus();
+  }
+
+  // ── piano cartesiano ──
+  function el(n, at, txt) { var e = document.createElementNS(SV, n); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; }
+  function disegna() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var VW = 360, VH = 320, L = 46, R = 344, T = 18, B = 286;
+    var xs = S.punti.concat([0]);
+    var xmin = Math.min.apply(null, xs) - 1, xmax = Math.max.apply(null, xs) + 1;
+    var ymax = Math.max(2, Math.max.apply(null, S.punti.map(val).concat([1]))) * 1.12;
+    var X = function(x) { return L + (x - xmin) / (xmax - xmin) * (R - L); };
+    var Y = function(y) { return B - y / ymax * (B - T); };
+    geo = { X: X, Y: Y, xmin: xmin, xmax: xmax, ymax: ymax };
+    // griglia leggera solo in corrispondenza dei valori della tabella
+    S.punti.forEach(function(x) {
+      el('line', { x1: X(x), y1: T, x2: X(x), y2: B, stroke: '#e2e8f0', 'stroke-dasharray': '3 3' });
+      el('line', { x1: L, y1: Y(val(x)), x2: R, y2: Y(val(x)), stroke: '#e2e8f0', 'stroke-dasharray': '3 3' });
+    });
+    // assi
+    var x0 = X(0);
+    el('line', { x1: L - 6, y1: B, x2: R + 8, y2: B, stroke: '#334155', 'stroke-width': 1.6 });
+    el('path', { d: 'M' + (R + 12) + ',' + B + ' l-8,-4 v8 z', fill: '#334155' });
+    el('line', { x1: x0, y1: B + 6, x2: x0, y2: T - 8, stroke: '#334155', 'stroke-width': 1.6 });
+    el('path', { d: 'M' + x0 + ',' + (T - 12) + ' l-4,8 h8 z', fill: '#334155' });
+    el('text', { x: R + 10, y: B - 8, 'font-size': 14, 'font-style': 'italic', 'text-anchor': 'end', fill: '#334155' }, 'x');
+    el('text', { x: x0 + 8, y: T - 2, 'font-size': 14, 'font-style': 'italic', fill: '#334155' }, 'y');
+    // tacche sull'asse x: tutti gli interi
+    for (var k = Math.ceil(xmin); k <= Math.floor(xmax); k++) {
+      el('line', { x1: X(k), y1: B - 4, x2: X(k), y2: B + 4, stroke: '#334155' });
+      if (k !== 0) el('text', { x: X(k), y: B + 18, 'font-size': 13, 'text-anchor': 'middle', fill: '#334155' }, String(k).replace('-', '−'));
+    }
+    el('text', { x: x0 - 6, y: B + 16, 'font-size': 13, 'text-anchor': 'end', fill: '#334155' }, '0');
+    // tacche sull'asse y: i valori della tabella (etichette solo se c'è spazio)
+    var ultimo = 1e9;
+    S.punti.map(function(x) { return x; }).sort(function(p, q) { return val(p) - val(q); }).forEach(function(x) {
+      var yy = Y(val(x));
+      el('line', { x1: x0 - 4, y1: yy, x2: x0 + 4, y2: yy, stroke: '#334155' });
+      if (ultimo - yy >= 16) { el('text', { x: x0 - 7, y: yy + 4, 'font-size': 12, 'text-anchor': 'end', fill: '#334155' }, testo(x)); ultimo = yy; }
+    });
+    // curva (quando è finito)
+    if (S.finito) {
+      var d = '', n = 160;
+      for (var i = 0; i <= n; i++) {
+        var xx = xmin + (xmax - xmin) * i / n, yv = val(xx); if (yv > ymax * 1.05) break;
+        d += (i ? 'L' : 'M') + X(xx).toFixed(1) + ',' + Y(yv).toFixed(1);
+      }
+      var c = el('path', { d: d, class: 'cge-curva' });
+      if (!S.finito.disegnata) { var len = c.getTotalLength ? c.getTotalLength() : 600; c.style.strokeDasharray = len; c.style.strokeDashoffset = len; c.getBoundingClientRect(); c.style.transition = 'stroke-dashoffset 1.6s ease-in-out'; c.style.strokeDashoffset = 0; }
+    }
+    // punti segnati
+    S.segnati.forEach(function(x) { el('circle', { cx: X(x), cy: Y(val(x)), r: 5.5, fill: '#0e7490', stroke: '#fff', 'stroke-width': 1.5 }); });
+  }
+  function puntoDa(ev) {
+    var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  svg.addEventListener('click', function(ev) {
+    if (!S.a || !geo || !S.punti.length) return;
+    var p = puntoDa(ev), best = null, bd = 1e9;
+    S.punti.forEach(function(x) {
+      if (S.segnati.indexOf(x) >= 0) return;
+      var dx = geo.X(x) - p.x, dy = geo.Y(val(x)) - p.y, dd = Math.sqrt(dx * dx + dy * dy);
+      if (dd < bd) { bd = dd; best = x; }
+    });
+    msg2.className = 'cge-msg2';
+    if (best === null) { msg2.textContent = 'Hai già segnato tutti i punti della tabella: aggiungine altri.'; return; }
+    if (bd > 16) { msg2.className = 'cge-msg2 err'; msg2.textContent = 'Lì non c’è nessuno dei tuoi punti: guarda bene le tacche sugli assi.'; return; }
+    S.segnati.push(best); aggiornaSegni();
+    var manca = BISOGNO.filter(function(b) { return S.segnati.indexOf(b) < 0; });
+    if (!manca.length && !S.finito) {
+      S.finito = { disegnata: false }; disegna(); S.finito = { disegnata: true };
+      msg2.className = 'cge-msg2 ok'; msg2.textContent = 'Ecco il grafico di y = ' + S.a + '^x: una curva che passa per tutti i tuoi punti!';
+      if (window._shoot) _shoot(svg);
+      esito(true);
+    } else {
+      disegna();
+      msg2.className = 'cge-msg2 ok';
+      msg2.textContent = manca.length ? 'Giusto! Per vedere la curva servono anche i punti con x = ' + manca.map(function(m) { return String(m).replace('-', '−'); }).join(', ') + '.' : 'Giusto!';
+    }
+    salva();
+  });
+
+  W.querySelectorAll('.cge-base').forEach(function(b) { b.onclick = function() { scegliBase(+b.dataset.a); }; });
+  W.querySelector('.cge-ok').onclick = controlla;
+  [inX, inY].forEach(function(i) { i.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); controlla(); } }); });
+  W.querySelector('.cge-reset').onclick = function() { S.a = null; S.punti = []; S.segnati = []; S.finito = false; corpo.hidden = true; fLbl.innerHTML = ''; W.querySelectorAll('.cge-base').forEach(function(b) { b.classList.remove('on'); }); salva(); };
+
+  // ripristino
+  var st = window._lvLoad && _lvLoad('cge-stato', ID);
+  if (st && st.a) {
+    scegliBase(st.a, true); S.errori = !!st.errori;
+    (st.punti || []).forEach(function(x) { S.punti.push(x); riga(x); });
+    S.segnati = st.segnati || []; S.finito = st.finito ? { disegnata: true } : false;
+    if (S.punti.length) W.querySelector('.cge-hint-piano').hidden = false;
+    aggiornaSegni(); disegna();
+  }
+})();
+</script>

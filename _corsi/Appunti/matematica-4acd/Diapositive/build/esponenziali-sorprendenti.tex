@@ -1,0 +1,329 @@
+% Presentazione: grandezze esponenziali nell'Arte, nella Natura, nella Letteratura.
+% Si compila con XeLaTeX, da qui (Diapositive/build/): il PDF va in Diapositive/.
+%   latexmk -xelatex esponenziali-sorprendenti.tex
+% Immagini e crediti in immagini-esponenziali/ (qui accanto).
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\usepackage{polyglossia}
+\setmainlanguage{italian}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Pagella Math}
+\usefonttheme{serif}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{booktabs}
+
+\definecolor{blu}{HTML}{1D4ED8}
+\definecolor{rosso}{HTML}{DC2626}
+\definecolor{oro}{HTML}{B7791F}
+\definecolor{verde}{HTML}{15803D}
+\definecolor{grigio}{HTML}{64748B}
+\definecolor{legno}{HTML}{7C4A1E}
+\setbeamercolor{frametitle}{fg=blu}
+\setbeamercolor{title}{fg=blu}
+\setbeamercolor{structure}{fg=blu}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\textcolor{grigio}{\footnotesize\insertframenumber}\hspace{1em}\vspace{0.6em}}
+
+\newcommand{\virgola}{{,}}
+% riga di tabella che compare dalla slide #1 in poi
+\newcommand{\riga}[4]{\uncover<#1->{#2} & \uncover<#1->{#3} & \uncover<#1->{#4}}
+% slide che apre una sezione
+% immagine grande sotto il titolo, senza testo (solo il credito in piccolo)
+\newcommand{\immagine}[3]{\begin{frame}{#1}
+  \centering\includegraphics[width=\linewidth,height=.8\textheight,keepaspectratio]{#2}\credito{#3}\end{frame}}
+% polmoni: trachea, albero dei bronchi (con \rami capovolto) e i due polmoni intorno
+\newcommand{\polmoni}[1]{%
+  \begin{tikzpicture}[scale=#1]
+    \fill[red!12,draw=red!45,line width=1pt] (-0.55,4.9) .. controls (-1.6,5.6) and (-3.6,4.6) .. (-4.3,2.2)
+      .. controls (-4.8,0.2) and (-3.4,-0.5) .. (-1.2,0.2) .. controls (-0.6,0.5) and (-0.5,2) .. (-0.55,4.9);
+    \fill[red!12,draw=red!45,line width=1pt] (0.55,4.9) .. controls (1.6,5.6) and (3.6,4.6) .. (4.3,2.2)
+      .. controls (4.8,0.2) and (3.4,-0.5) .. (1.2,0.2) .. controls (0.6,0.5) and (0.5,2) .. (0.55,4.9);
+    \fill[legno!70!red] (-0.2,4.6) rectangle (0.2,6.6);
+    \foreach \yy in {4.8,5.1,...,6.4} \draw[white,line width=1pt] (-0.2,\yy) -- (0.2,\yy);
+    \begin{scope}[shift={(0,4.6)},rotate=138]\rami{1}{1.45}{26}{7}\end{scope}
+    \begin{scope}[shift={(0,4.6)},rotate=-138]\rami{1}{1.45}{26}{7}\end{scope}
+  \end{tikzpicture}}
+% libro di Queneau: una pagina tagliata in 14 strisce, alcune girate
+\newcommand{\queneau}{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \fill[gray!8,draw=gray!50] (-3.6,0) rectangle (0,5.6);
+    \foreach \i in {0,...,13} {\foreach \k in {0,...,2} \draw[gray!45] (-3.3+\k*1.05,0.2+\i*0.4) -- (-2.5+\k*1.05,0.2+\i*0.4);}
+    \foreach \i in {0,...,13} {
+      \pgfmathtruncatemacro{\giro}{(\i==2||\i==5||\i==6||\i==10||\i==12)?1:0}
+      \ifnum\giro=0
+        \fill[white,draw=gray!60] (0,\i*0.4) rectangle (3.6,\i*0.4+0.36);
+        \draw[gray!55] (0.3,\i*0.4+0.18) -- (3.1,\i*0.4+0.18);
+      \else
+        \fill[blu!12,draw=blu!60] (0,\i*0.4) -- (-2.6,\i*0.4+0.7) -- (-2.6,\i*0.4+1.06) -- (0,\i*0.4+0.36) -- cycle;
+        \fill[white,draw=gray!60] (0,\i*0.4) rectangle (3.6,\i*0.4+0.36);
+        \draw[rosso!70,line width=.8pt] (0.3,\i*0.4+0.18) -- (3.1,\i*0.4+0.18);
+      \fi}
+    \draw[line width=1.2pt,gray!70] (0,-0.1) -- (0,5.7);
+    \node[font=\small,text=grigio] at (1.8,-0.4) {$14$ strisce, una per verso};
+  \end{tikzpicture}}
+% slide con pochi numeri grandi, uno sotto l'altro, che compaiono uno alla volta
+\newcommand{\numeri}[2]{\begin{frame}{#1}\vfill\centering\Large #2\vfill\end{frame}}
+\newcommand{\sezione}[1]{\begin{frame}[plain]\vfill\centering{\LARGE\textcolor{blu}{#1}}\vfill\end{frame}}
+% credito della foto, in piccolo in basso a destra
+\newcommand{\credito}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,font=\tiny,text=grigio] at ([xshift=-2.2em,yshift=.35em]current page.south east) {#1};
+  \end{tikzpicture}}
+% immagine a tutto schermo come sfondo (ritagliata ai bordi)
+\newcommand{\sfondo}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \clip (current page.south west) rectangle (current page.north east);
+    \node at (current page.center) {\includegraphics[width=\paperwidth]{#1}};
+  \end{tikzpicture}}
+
+% albero binario: \rami{livello}{lunghezza}{angolo}{livelli da disegnare}
+\newcommand{\rami}[4]{%
+  \ifnum#1<#4
+    \pgfmathsetmacro{\spess}{max(0.4,3.2-0.55*#1)}\draw[line width=\spess pt,legno] (0,0) -- (0,#2);
+    \begin{scope}[shift={(0,#2)}]
+      \begin{scope}[rotate=#3]
+        \pgfmathsetmacro{\lun}{#2*0.72}%
+        \edef\prossimo{\noexpand\rami{\the\numexpr#1+1\relax}{\lun}{#3}{#4}}\prossimo
+      \end{scope}
+      \begin{scope}[rotate=-#3]
+        \pgfmathsetmacro{\lun}{#2*0.72}%
+        \edef\prossimo{\noexpand\rami{\the\numexpr#1+1\relax}{\lun}{#3}{#4}}\prossimo
+      \end{scope}
+    \end{scope}
+  \fi}
+
+\title{Grandezze esponenziali}
+\subtitle{nella Natura, nell'Arte, nella Letteratura}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ================================================================== NATURA
+\sezione{Le grandezze esponenziali nella Natura}
+
+% ------------------------------------------------------------------ ninfee
+\begin{frame}{Le ninfee}
+  \begin{columns}[T]
+    \column{.4\textwidth}
+      \includegraphics[width=\linewidth]{immagini-esponenziali/ninfee.jpg}
+
+      \medskip
+      \centering $750$ semi $\to$ $9$ nuove ninfee\\[.3em]
+      \alert{$\times 10$ a ogni generazione}\\[.3em]
+      \small ($1$ ninfea $\approx 1\ \text{m}^2$)
+    \column{.56\textwidth}
+      \centering
+      \renewcommand{\arraystretch}{1.12}
+      \begin{tabular}{crr}
+        \toprule
+        generazione & ninfee & superficie \\
+        \midrule
+        \riga{1}{$0$}{$1$}{$1\ \text{m}^2$} \\
+        \riga{2}{$1$}{$10$}{$10\ \text{m}^2$} \\
+        \riga{3}{$2$}{$10^2=100$}{$100\ \text{m}^2$} \\
+        \riga{4}{$3$}{$10^3=1000$}{$1000\ \text{m}^2$} \\
+        \riga{5}{$6$}{$10^6$}{$1\ \text{km}^2$} \\
+        \riga{6}{$9$}{$10^9$}{$1000\ \text{km}^2$} \\
+        \riga{7}{$12$}{$10^{12}$}{$1\,000\,000\ \text{km}^2$} \\
+        \bottomrule
+      \end{tabular}
+
+      \medskip
+      \uncover<6->{Dopo $9$ generazioni: tutto il \textbf{Lago di Garda} ($368\ \text{km}^2$).}\\
+      \uncover<7->{Altre $3$: il \alert{Mar Caspio}, il lago più grande del mondo ($371\,000\ \text{km}^2$).}
+  \end{columns}
+  \credito{Claude Monet, Ninfee}
+\end{frame}
+
+% ------------------------------------------------------------------ indovinello
+\begin{frame}{L'indovinello delle ninfee}
+  \begin{columns}[T]
+    \column{.42\textwidth}
+      \includegraphics[width=\linewidth]{immagini-esponenziali/ninfee.jpg}
+    \column{.55\textwidth}
+      In uno stagno c'è una ninfea. Ogni giorno le ninfee \textbf{raddoppiano}, e dopo $30$ giorni coprono tutto lo stagno.
+
+      \medskip
+      \textbf{In che giorno ne coprivano metà?}
+
+      \medskip
+      \centering\small
+      \renewcommand{\arraystretch}{.95}
+      \begin{tabular}{cc}
+        \toprule
+        giorno & stagno coperto \\
+        \midrule
+        \uncover<2->{$30$} & \uncover<2->{tutto} \\
+        \uncover<3->{$29$} & \uncover<3->{$\frac12$} \\
+        \uncover<4->{$28$} & \uncover<4->{$\frac14$} \\
+        \uncover<4->{$27$} & \uncover<4->{$\frac18$} \\
+        \uncover<4->{$26$} & \uncover<4->{$\frac1{16}$} \\
+        \uncover<4->{$25$} & \uncover<4->{$\frac1{32}$} \\
+        \bottomrule
+      \end{tabular}
+
+      \medskip
+      \uncover<3->{Il giorno \alert{29}!}
+      \uncover<4->{E il giorno $25$ sembrava che ci fosse ancora tantissimo spazio.}
+  \end{columns}
+  \credito{Claude Monet, Ninfee}
+\end{frame}
+
+% ------------------------------------------------------------------ alberi
+\immagine{Gli alberi}{immagini-esponenziali/albero.jpg}{Foto: Philippe hirou, CC BY 4.0}
+
+\begin{frame}{Gli alberi}
+  \begin{columns}[c]
+    \column{.45\textwidth}
+      \includegraphics[width=\linewidth]{immagini-esponenziali/albero.jpg}
+    \column{.52\textwidth}
+      \centering\large
+      \uncover<1->{ogni ramo si divide in $2$}\\[.6em]
+      \uncover<2->{$17$ divisioni: $2^{17}=$ \alert{$131\,072$} rametti}\\[1.6em]
+      \uncover<3->{\textbf{Regola di Leonardo}:\\ a ogni divisione il diametro $\times\,0{,}7$}\\[.6em]
+      \uncover<4->{$0{,}7^{17}\approx0{,}003$}\\[.6em]
+      \uncover<5->{tronco di $1$ m $\to$ rametti di \alert{$3$ mm}}
+  \end{columns}
+  \credito{Foto: Philippe hirou, CC BY 4.0}
+\end{frame}
+
+% ------------------------------------------------------------------ broccolo
+\immagine{Il broccolo}{immagini-esponenziali/broccolo.jpg}{Foto: Fir0002, GFDL 1.2}
+
+\begin{frame}{Il broccolo}
+  \begin{columns}[c]
+    \column{.48\textwidth}
+      \includegraphics[width=\linewidth]{immagini-esponenziali/broccolo.jpg}
+    \column{.49\textwidth}
+      \centering\large
+      \uncover<1->{$30$ cimette}\\[.6em]
+      \uncover<2->{ognuna si divide in $5$, per $4$ volte}\\[.6em]
+      \uncover<3->{$30\cdot5^4=18\,750$ boccioli}\\[1.4em]
+      \uncover<4->{$\times\,20$ semi: \alert{$375\,000$} semi}
+  \end{columns}
+  \credito{Foto: Fir0002, GFDL 1.2}
+\end{frame}
+
+% ------------------------------------------------------------------ polmoni
+\begin{frame}{Un albero dentro di te}
+  \vfill\centering\polmoni{.95}\vfill
+\end{frame}
+
+\begin{frame}{Un albero dentro di te}
+  \begin{columns}[c]
+    \column{.48\textwidth}
+      \centering\polmoni{.62}
+    \column{.49\textwidth}
+      \centering\large
+      \uncover<1->{ogni canale si divide in $2$}\\[.6em]
+      \uncover<2->{$23$ divisioni: $2^{23}=$ \alert{$8\,388\,608$} canali}\\[.6em]
+      \uncover<3->{circa $400$ milioni di alveoli}
+  \end{columns}
+\end{frame}
+
+% ================================================================== ARTE
+\sezione{Le grandezze esponenziali nell'Arte}
+
+\immagine{L'effetto Droste}{immagini-esponenziali/droste.jpg}{Design: Jan Misset}
+\immagine{La mucca con gli orecchini}{immagini-esponenziali/vache.jpg}{Foto: Rc1959, CC BY-SA 4.0}
+\immagine{Pink Floyd, Ummagumma (1969)}{immagini-esponenziali/ummagumma.jpg}{Copertina di Hipgnosis}
+\immagine{Salvador Dalí, Il volto della guerra (1940)}{immagini-esponenziali/dali.jpg}{Museo Boijmans Van Beuningen, Rotterdam}
+\immagine{M. C. Escher, Sempre più piccolo (1956)}{immagini-esponenziali/escher.jpg}{}
+\immagine{La matrioska}{immagini-esponenziali/matrioska.jpg}{Foto: Fanghong e Gnomz007, CC BY-SA 3.0}
+
+% ================================================================== LETTERATURA
+\sezione{Le grandezze esponenziali nella Letteratura e nel Cinema}
+
+% ------------------------------------------------------------------ Socrate
+\immagine{Platone, Alcibiade primo}{immagini-esponenziali/socrate.jpg}{Jean-Baptiste Regnault, Socrate strappa Alcibiade dalle braccia del piacere (1791)}
+
+\begin{frame}{Socrate e l'occhio dell'altro}
+  \begin{columns}[c]
+    \column{.55\textwidth}
+      \includegraphics[width=\linewidth]{immagini-esponenziali/occhio.jpg}
+    \column{.42\textwidth}
+      \centering\LARGE
+      \alert{$80$ volte} più piccolo\\[.3em] a ogni riflesso
+  \end{columns}
+  \credito{Foto: Basile Morin, CC BY-SA 4.0}
+\end{frame}
+
+% ------------------------------------------------------------------ Queneau
+\immagine{Centomila miliardi di poesie}{immagini-esponenziali/queneau.jpg}{Foto: Thomas Guest, CC BY 2.0}
+
+\begin{frame}{Centomila miliardi di poesie}
+  \begin{columns}[T]
+    \column{.5\textwidth}
+      \centering\scalebox{.62}{\queneau}
+
+      \large $10$ pagine, $14$ versi
+    \column{.47\textwidth}
+      % spazio per la tabella costruita in classe
+  \end{columns}
+  \vspace{-.6em}
+  \begin{center}
+    \uncover<2->{\Large $10^{14}=100\,000\,000\,000\,000$ sonetti}\\[.5em]
+    \uncover<3->{\large uno al minuto: \alert{$190$ milioni di anni}}
+  \end{center}
+  \credito{Raymond Queneau, Cent mille milliards de poèmes (1961)}
+\end{frame}
+
+% ------------------------------------------------------------------ Borges
+\begin{frame}[plain]
+  \sfondo{immagini-esponenziali/giardino.jpg}
+  \vfill
+  \begin{center}
+    \colorbox{white}{\parbox{.82\textwidth}{\centering\vspace{.8em}
+      {\Large\textcolor{blu}{Un libro infinito}}\\[.5em]
+      {\large \emph{Il giardino dei sentieri che si biforcano}}\\[.3em]
+      Jorge Luis Borges\vspace{.8em}}}
+  \end{center}
+  \vfill
+  \credito{Foto: Norbert Nagel, CC BY-SA 4.0}
+\end{frame}
+
+\begin{frame}[plain]
+  \sfondo{immagini-esponenziali/giardino.jpg}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[white] ([xshift=1.2cm,yshift=.8cm]current page.south west) rectangle ([xshift=-1.2cm,yshift=-.8cm]current page.north east);
+  \end{tikzpicture}
+  \vfill
+  \only<1>{%
+    \begin{center}\parbox{.75\textwidth}{\Large\itshape
+      «Lascio ai diversi futuri (non a tutti) il mio giardino dei sentieri che si biforcano.»
+      \par\medskip\raggedleft\normalsize\upshape --- Ts'ui Pên}
+    \end{center}}%
+  \only<2>{%
+    \begin{center}\parbox{.88\textwidth}{\small\itshape
+      «Il giardino dei sentieri che si biforcano è un'immagine incompleta, ma non falsa, dell'universo quale lo concepiva Ts'ui Pên. A differenza di Newton e di Schopenhauer, il suo antenato non credeva in un tempo uniforme, assoluto. Credeva in infinite serie di tempi, in una rete crescente e vertiginosa di tempi divergenti, convergenti e paralleli. Questa trama di tempi che si avvicinano, si biforcano, si tagliano o per secoli si ignorano, comprende tutte le possibilità. Nella maggior parte di questi tempi noi non esistiamo; in alcuni esiste lei e non io; in altri io, non lei; in altri, tutti e due. In questo, che un caso favorevole mi concede, lei è giunto a casa mia; in un altro, attraversando il giardino, lei mi ha trovato morto; in un altro io dico queste medesime parole, ma sono un errore, un fantasma.»
+      \par\medskip\raggedleft\upshape --- J.\,L. Borges, \emph{Il giardino dei sentieri che si biforcano}}
+    \end{center}}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------------ Bandersnatch
+\begin{frame}{Black Mirror: Bandersnatch (2018)}
+  \begin{columns}[c]
+    \column{.36\textwidth}
+      \includegraphics[width=\linewidth,height=.85\textheight,keepaspectratio]{immagini-esponenziali/bandersnatch.jpg}
+    \column{.6\textwidth}
+      \centering\Large
+      \uncover<1->{$1$ visione: un'ora e mezza}\\[.9em]
+      \uncover<2->{$5$ ore di girato}\\[.9em]
+      \uncover<3->{$5$ finali}\\[.9em]
+      \uncover<4->{\alert{milioni} di percorsi}
+  \end{columns}
+  \credito{Locandina: Netflix}
+\end{frame}
+
+\end{document}

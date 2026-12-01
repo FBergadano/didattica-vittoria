@@ -6,11 +6,13 @@ corso_titolo: "Introduzione alla Fisica"
 materia: fisica
 numero: 3
 ---
-
+<cit autore="Roberto Vecchioni, L'Orso Bianco era Nero">L'uomo è totalmente "uomo" quando impara ad astrarre, cioè a determinare e a riconoscere una cosa dentro o fuori di lui con un segno. È uomo quando nomina, crea, battezza con un suono ciò che gli sta attorno. 
+</cit>
 <cit autore="Eraclito">Non è possibile che un uomo si immerga due volte nello stesso fiume, perché non sarà più lo stesso fiume, né sarà più lo stesso uomo.</cit> 
+Abbiamo già detto che la Fisica utilizza il linguaggio della Matematica per raccontare il mondo. Vale a dire, è piena di "formule", cioè equazioni. Ma da dove spuntano queste formule? Qual è il ponte che lega un fenomeno che osserviamo a un'equazione su una lavagna? Come faccio a vedere un'equazione in ciò che ho attorno e come faccio a vedere il mondo attraverso le equazioni? Queste sono le domande a cui cercheremo di rispondere in questo capitolo. Partiremo dalla descrizione del fenomeno più semplice di tutti: il cambiamento delle cose.
 
 {% include box-obiettivi.html %}
-Impari a osservare un fenomeno fino a saperlo descrivere con una formula: che cosa sono le grandezze unitarie, quando due grandezze sono direttamente o inversamente proporzionali, come si trova l'unità di misura di una grandezza dalla sua formula (e viceversa) e come si inverte una formula. Poi impari a descrivere il cambiamento di ciò che ti circonda: la variazione di una grandezza, e la sua variazione nel tempo e nello spazio.
+Impari un linguaggio: quello della Fisica. Impari a osservare un fenomeno fino a saperlo descrivere con una formula: che cosa sono le grandezze unitarie, come si trova l'unità di misura di una grandezza dalla sua formula (e viceversa), quando due grandezze sono direttamente o inversamente proporzionali e come si inverte una formula. Poi impari a descrivere il cambiamento di ciò che ti circonda: la variazione di una grandezza, e la sua variazione nel tempo e nello spazio.
 {% include box-end.html %}
 
 # Le Grandezze Unitarie
@@ -38,7 +40,7 @@ In entrambi i casi abbiamo fatto la stessa operazione: abbiamo diviso **il costo
 
 {% include box-imp.html testo="Grandezza unitaria" %}
 
-Le grandezze unitarie, in generale, si esprimono attraverso **il rapporto** tra due grandezze (ad esempio €/g, kg/m³, km/h, etc.):
+Le grandezze unitarie, in generale, si esprimono attraverso **il rapporto** tra due grandezze: ad esempio prezzo **al** chilogrammo (misurato in €/kg), massa **al** metro cubo (kg/m³), distanza percorsa **per unità di** tempo (km/h), etc.:
 
 $$
 \text{grandezza unitaria} = \frac{\text{grandezza 1}}{\text{grandezza 2}}$$
@@ -111,71 +113,6 @@ Prima di proseguire, fissiamo le idee su cosa sia una grandezza unitaria.
 
 {% include frayer.html id="frayer-gu" termine="Grandezza unitaria" %}
  
-
-## Proporzionalità diretta e proporzionalità inversa
-
-C'è una caratteristica, che è comune a tutte le grandezze unitarie e che è fondamentale. Ci accompagnerà fino alla fine della quinta. 
-
-Considera l'esempio del prezzo al chilo del riso, che è dato dalla formula
-
-$$
-\text{prezzo al chilo} = \frac{\text{prezzo totale}}{\text{numero di chili}}.
-$$
-
-Notiamo che *se aumentiamo il numeratore* (cioè il prezzo totale) *senza cambiare il denominatore* (ovvero il numero di chili), allora il prezzo al chilo aumenta.
-
-Al contrario, *se aumentiamo il denominatore* (cioè il numero di chili) *senza cambiare il numeratore* (ovvero il prezzo totale), allora il prezzo al chilo diminuisce.
-
-Questa cosa vale in generale, per ogni formula della fisica.
-
-{% include box-anim.html %}
-{% include lab-virtuali/proporzionalita-diagramma-lab.html %}
-{% include box-end.html %}
-
-{% include box-imp.html testo="Proporzionalità diretta e Proporzionalità inversa" %}
-In una formula del tipo 
-
-$$
-x = \frac y z,
-$$
-
-con $y$ e $z$ positivi, la due grandezze $x$ e $y$ si dicono <definizione>direttamente proporzionali</definizione>, in quanto se $y$ aumenta e $z$ rimane costante allora $x$ aumenta. Al contrario, le due grandezze $x$ e $z$ si dicono <definizione>inversamente proporzionali</definizione>, in quanto se $z$ aumenta e $y$ rimane fissato allora $x$ diminuisce.
-
-{% include box-end.html %}
- 
-{% include box-blue.html testo="Un esempio da ricordare" %}
-La definizione di grandezze direttamente proporzionali e inversamente proporzionali può essere ricordata con un esempio che conosci benissimo: dividere una pizza tra amici. Chiaramente, dato un certo numero di fette di pizza e un certo numero di amici, se si divide equamente risulta che il numero di fette a testa è dato da
-
-$$
-\text{fette a testa} = \frac{\text{fette totali}}{\text{numero di amici}}.
-$$
-
-Adesso pensa ad aumentare le fette totali e il numero di amici, **uno alla volta**.
-- Se la pizza ha più fette, **a parità di amici**, ognuno ne mangia di più: **fette totali e fette a testa sono direttamente proporzionali**.
-- Se invitate più amici, **a parità di fette**, ognuno ne mangia di meno: **numero di amici e fette a testa sono inversamente proporzionali**.
-
-Ogni volta che incontri una formula del tipo $x = \frac yz$, pensa alla pizza: il **numeratore si comporta come le fette totali** — cresce e $x$ cresce con lui — mentre il **denominatore si comporta come gli amici a tavola** — cresce e $x$ diminuisce.
-{% include box-end.html %}
-
-{% include box-anim.html %}
-{% include lab-virtuali/pizza-proporzionalita-lab.html %}
-{% include box-end.html %}
-
-{% include box-ex.html testo="Verifica Subito!" %}
-
-Per ciascuna delle seguenti, decidi: vero o falso?
-
-{% capture _q2 %}[
-{"t":"Se $x = y/z$, allora $x$ e $z$ sono direttamente proporzionali.","ok":false,"s":"No: se $z$ cresce (a $y$ fisso) $x$ diminuisce — sono inversamente proporzionali."},
-{"t":"Le fette di pizza a testa sono direttamente proporzionali al numero di fette totali, a parità di amici.","ok":true,"s":"Più fette ci sono, a parità di amici, più ne tocca a ciascuno."},
-{"t":"Se $x = y/z$, allora $x$ e $y$ sono direttamente proporzionali.","ok":true,"s":"Sì: se $y$ cresce (a $z$ fisso) anche $x$ cresce."},
-{"t":"Le fette di pizza a testa sono direttamente proporzionali al numero di amici, a parità di fette totali.","ok":false,"s":"Al contrario: più amici ci sono, meno fette toccano a testa — sono inversamente proporzionali."},
-{"t":"In una divisione, se il denominatore aumenta e il numeratore resta fisso, il risultato aumenta. ","ok":false,"s":"Il risultato diminuisce: il denominatore è inversamente proporzionale al risultato.","h":"<em>Indizio:</em> prova a scrivere una qualsiasi frazione con numeratore e denominatore entrambi positivi e calcolane il risultato in forma decimale, poi aumenta il denominatore e calcola il risultato di nuovo."},
-{"t":"Il prezzo al chilo è direttamente proporzionale al prezzo totale, a parità di chili acquistati.","ok":true,"s":"Prezzo al chilo = prezzo totale ÷ chili: a chili fissi, più spendi più costa al chilo."}
-]{% endcapture %}
-{% include quiz.html domande=_q2 label_si="Un esempio di grandezze direttamente proporzionali" label_no="Un esempio di grandezze inversamente proporzionali" id="q-prop" %}
-
-{% include box-end.html %}
 
 ## Trovare le unità di misura a partire dalla formula
 
@@ -301,6 +238,71 @@ Per ciascuna delle seguenti, decidi: è un'ipotesi plausibile oppure no?
 {"t":"L'unità km/ℓ suggerisce che la grandezza sia definita come uno spazio percorso diviso un volume di carburante.","ok":true,"s":"Sì: è il consumo di un'automobile."}
 ]{% endcapture %}
 {% include quiz.html domande=_q4 label_si="Un'ipotesi plausibile" label_no="Un'ipotesi non plausibile" id="q-ipotizza" senza_esempi=true %}
+
+{% include box-end.html %}
+
+## Proporzionalità diretta e proporzionalità inversa
+
+C'è una caratteristica, che è comune a tutte le grandezze unitarie e che è fondamentale. Ci accompagnerà fino alla fine della quinta. 
+
+Considera l'esempio del prezzo al chilo del riso, che è dato dalla formula
+
+$$
+\text{prezzo al chilo} = \frac{\text{prezzo totale}}{\text{numero di chili}}.
+$$
+
+Notiamo che *se aumentiamo il numeratore* (cioè il prezzo totale) *senza cambiare il denominatore* (ovvero il numero di chili), allora il prezzo al chilo aumenta.
+
+Al contrario, *se aumentiamo il denominatore* (cioè il numero di chili) *senza cambiare il numeratore* (ovvero il prezzo totale), allora il prezzo al chilo diminuisce.
+
+Questa cosa vale in generale, per ogni formula della fisica.
+
+
+{% include lab-virtuali/proporzionalita-diagramma-lab.html %}
+
+
+{% include box-imp.html testo="Proporzionalità diretta e Proporzionalità inversa" %}
+In una formula del tipo 
+
+$$
+x = \frac y z,
+$$
+
+con $y$ e $z$ positivi, la due grandezze $x$ e $y$ si dicono <definizione>direttamente proporzionali</definizione>, in quanto se $y$ aumenta e $z$ rimane costante allora $x$ aumenta. Al contrario, le due grandezze $x$ e $z$ si dicono <definizione>inversamente proporzionali</definizione>, in quanto se $z$ aumenta e $y$ rimane fissato allora $x$ diminuisce.
+
+{% include box-end.html %}
+ 
+{% include box-blue.html testo="Un esempio da ricordare" %}
+La definizione di grandezze direttamente proporzionali e inversamente proporzionali può essere ricordata con un esempio che conosci benissimo: dividere una pizza tra amici. Chiaramente, dato un certo numero di fette di pizza e un certo numero di amici, se si divide equamente risulta che il numero di fette a testa è dato da
+
+$$
+\text{fette a testa} = \frac{\text{fette totali}}{\text{numero di amici}}.
+$$
+
+Adesso pensa ad aumentare le fette totali e il numero di amici, **uno alla volta**.
+- Se la pizza ha più fette, **a parità di amici**, ognuno ne mangia di più: **fette totali e fette a testa sono direttamente proporzionali**.
+- Se invitate più amici, **a parità di fette**, ognuno ne mangia di meno: **numero di amici e fette a testa sono inversamente proporzionali**.
+
+Ogni volta che incontri una formula del tipo $x = \frac yz$, pensa alla pizza: il **numeratore si comporta come le fette totali** — cresce e $x$ cresce con lui — mentre il **denominatore si comporta come gli amici a tavola** — cresce e $x$ diminuisce.
+{% include box-end.html %}
+
+{% include box-anim.html %}
+{% include lab-virtuali/pizza-proporzionalita-lab.html %}
+{% include box-end.html %}
+
+{% include box-ex.html testo="Verifica Subito!" %}
+
+Per ciascuna delle seguenti, decidi: vero o falso?
+
+{% capture _q2 %}[
+{"t":"Se $x = y/z$, allora $x$ e $z$ sono direttamente proporzionali.","ok":false,"s":"No: se $z$ cresce (a $y$ fisso) $x$ diminuisce — sono inversamente proporzionali."},
+{"t":"Le fette di pizza a testa sono direttamente proporzionali al numero di fette totali, a parità di amici.","ok":true,"s":"Più fette ci sono, a parità di amici, più ne tocca a ciascuno."},
+{"t":"Se $x = y/z$, allora $x$ e $y$ sono direttamente proporzionali.","ok":true,"s":"Sì: se $y$ cresce (a $z$ fisso) anche $x$ cresce."},
+{"t":"Le fette di pizza a testa sono direttamente proporzionali al numero di amici, a parità di fette totali.","ok":false,"s":"Al contrario: più amici ci sono, meno fette toccano a testa — sono inversamente proporzionali."},
+{"t":"In una divisione, se il denominatore aumenta e il numeratore resta fisso, il risultato aumenta. ","ok":false,"s":"Il risultato diminuisce: il denominatore è inversamente proporzionale al risultato.","h":"<em>Indizio:</em> prova a scrivere una qualsiasi frazione con numeratore e denominatore entrambi positivi e calcolane il risultato in forma decimale, poi aumenta il denominatore e calcola il risultato di nuovo."},
+{"t":"Il prezzo al chilo è direttamente proporzionale al prezzo totale, a parità di chili acquistati.","ok":true,"s":"Prezzo al chilo = prezzo totale ÷ chili: a chili fissi, più spendi più costa al chilo."}
+]{% endcapture %}
+{% include quiz.html domande=_q2 label_si="Un esempio di grandezze direttamente proporzionali" label_no="Un esempio di grandezze inversamente proporzionali" id="q-prop" %}
 
 {% include box-end.html %}
 

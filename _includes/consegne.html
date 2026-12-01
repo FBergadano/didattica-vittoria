@@ -164,7 +164,6 @@ Richiede consegne-head.html nel <head>. Se consegne_url è vuoto non mostra null
     var oggi = new Date(); oggi.setHours(0, 0, 0, 0);
     var lista = (COMPITI[a.classe] || []).filter(function(c) { return giorno(c.data) >= oggi; })
       .sort(function(x, y) { return giorno(x.data) - giorno(y.data); }).slice(0, 4);
-    h += '<h4>Appunti a lezione</h4><div class="cons-appunti"><div class="cons-hint" style="margin-top:0">Carico…</div></div>';
     h += '<h4>Prossimi compiti</h4>';
     if (!lista.length) h += '<div class="cons-hint">Nessun compito in programma.</div>';
     else h += '<ul>' + lista.map(function(c) {
@@ -189,6 +188,8 @@ Richiede consegne-head.html nel <head>. Se consegne_url è vuoto non mostra null
       '<button class="cons-b" data-az="foto-invia" hidden>Invia le foto</button><div class="cons-msg cons-fmsg"></div>' +
       '<div class="cons-hint">Inquadra tutto il foglio, con buona luce. Non scrivere il tuo nome sul foglio: mi basta il tuo codice.</div>' +
       '<ul class="cons-inviate"></ul>';
+    // appunti a lezione
+    h += '<h4>Appunti a lezione</h4><div class="cons-appunti"><div class="cons-hint" style="margin-top:0">Carico…</div></div>';
     // schemi per l'interrogazione
     h += '<h4>Schemi per l\'interrogazione</h4>' +
       '<div class="cons-hint" style="margin-top:0">Se puoi portare le mappe all\'interrogazione, mandamele qui. Lo schema che costruisci in fondo a ogni capitolo, prima degli esercizi di riepilogo, si invia con il suo pulsante «📤 Invia». Qui puoi mandarmi anche uno schema fatto a mano o con un altro programma.</div>' +

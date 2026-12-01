@@ -1,0 +1,60 @@
+{% comment %}
+Animazione (in loop): il mezzo passo di 2^x. Da 0 a 1 c'è un passo intero,
+che moltiplica per 2; lo si spezza in due mezzi passi uguali, ognuno dei
+quali moltiplica per lo stesso numero «?». Due mezzi passi fanno un passo,
+quindi ?·? = 2, cioè ?² = 2: il numero è √2, e 2^(1/2) = √2.
+Motore: formula-anim-engine.html. Nessun parametro.
+{% endcomment %}
+{% include lab-virtuali/formula-anim-engine.html %}
+<div class="fa-wrap" style="max-width:480px"><canvas id="cv-mezzo"></canvas></div>
+<script>
+FormulaAnim.create({id:'cv-mezzo',W:480,H:220,cycle:14,still:12.5,draw:function(A,t){
+  var c=A.ctx,p=A.p,L=A.L,INK='#1a202c',OR='#c2410c',TEAL='#0f766e';
+  var xa=90,xm=240,xb=390,yl=92;
+  // radice quadrata con la sbarra sopra il radicando: rad(testo,x,y,size,col,align)
+  function rad(r,x,y,fs,col,al){
+    c.font=fs+'px Georgia,serif';var wr=c.measureText('√').width;
+    c.font=(al&&al.b?'bold ':'')+fs+'px Georgia,serif';var wn=c.measureText(r).width;
+    var x0=al&&al.center?x-(wr+wn)/2:x;
+    c.fillStyle=col;c.textAlign='left';c.font=fs+'px Georgia,serif';c.fillText('√',x0,y);
+    c.font=(al&&al.b?'bold ':'')+fs+'px Georgia,serif';c.fillText(r,x0+wr,y);
+    c.strokeStyle=col;c.lineWidth=Math.max(1.2,fs/14);c.beginPath();
+    c.moveTo(x0+wr*0.92,y-fs*0.80);c.lineTo(x0+wr+wn+1,y-fs*0.80);c.stroke();
+    return x0+wr+wn;
+  }
+
+  c.globalAlpha=A.G;
+  c.strokeStyle='#94a3b8';c.lineWidth=1.5;c.beginPath();c.moveTo(40,yl);c.lineTo(440,yl);c.stroke();
+  c.font='15px Georgia,serif';c.textAlign='center';c.fillStyle='#475569';
+  [[xa,'0'],[xb,'1']].forEach(function(q){c.beginPath();c.arc(q[0],yl,3,0,7);c.fill();c.fillText(q[1],q[0],yl+22);});
+  var hm=p(t,2.6,3.1);
+  c.globalAlpha=A.G*hm;c.beginPath();c.arc(xm,yl,3,0,7);c.fill();
+  c.font='13px Georgia,serif';c.fillText('1',xm,yl+16);c.fillText('2',xm,yl+32);
+  c.strokeStyle='#475569';c.lineWidth=1;c.beginPath();c.moveTo(xm-6,yl+20);c.lineTo(xm+6,yl+20);c.stroke();
+  // valori sopra
+  c.globalAlpha=A.G;c.font='bold 22px Georgia,serif';c.fillStyle=INK;c.fillText('1',xa,yl-48);
+  c.globalAlpha=A.G*p(t,1.4,1.9);c.fillText('2',xb,yl-48);
+  // passo intero (×2)
+  var w=p(t,0.6,1.4)*(1-p(t,2.3,2.7));
+  if(w>0){c.globalAlpha=A.G*w;c.strokeStyle=OR;c.lineWidth=2;c.setLineDash([5,4]);c.beginPath();c.moveTo(xa,yl-6);c.quadraticCurveTo((xa+xb)/2,yl-70,xb,yl-6);c.stroke();c.setLineDash([]);
+    c.fillStyle=OR;c.font='bold 17px Georgia,serif';c.fillText('×2',(xa+xb)/2,yl-44);}
+  // due mezzi passi (×?)
+  var h1=p(t,3.2,3.9),h2=p(t,4.1,4.8);
+  [[xa,xm,h1],[xm,xb,h2]].forEach(function(q){if(q[2]<=0)return;c.globalAlpha=A.G*q[2];c.strokeStyle=TEAL;c.lineWidth=2;c.setLineDash([5,4]);
+    c.beginPath();c.moveTo(q[0],yl-6);c.quadraticCurveTo((q[0]+q[1])/2,yl-40,q[1],yl-6);c.stroke();c.setLineDash([]);
+    c.fillStyle=TEAL;c.font='bold 17px Georgia,serif';c.fillText('×?',(q[0]+q[1])/2,yl-28);});
+  // equazione
+  var e1=p(t,5.4,6.0),e2=p(t,7.0,7.6),e3=p(t,8.6,9.2),e4=p(t,10.0,10.6);
+  c.textAlign='left';c.font='22px Georgia,serif';var ye=yl+78;
+  c.globalAlpha=A.G*e1*(1-e2);c.fillStyle=INK;c.fillText('?  ·  ?  =  2',60,ye);
+  c.globalAlpha=A.G*e2*(1-e3);c.fillText('?²  =  2',60,ye);
+  c.globalAlpha=A.G*e3;c.fillText('?  =  ',60,ye);var xe=rad('2',60+c.measureText('?  =  ').width,ye,22,INK);c.font='22px Georgia,serif';c.textAlign='left';c.fillStyle=INK;c.fillText('  ≈  1,41',xe,ye);
+  // risultato
+  c.globalAlpha=A.G*e3;rad('2',xm,yl-48,21,TEAL,{center:true,b:true});
+  if(e4>0){c.globalAlpha=A.G*e4;c.fillStyle=TEAL;c.font='italic 22px Georgia,serif';c.textAlign='left';
+    c.fillText('2',318,ye);c.font='italic 14px Georgia,serif';c.fillText('1/2',331,ye-12);
+    c.font='22px Georgia,serif';c.fillText(' = ',354,ye);rad('2',354+c.measureText(' = ').width,ye,22,TEAL);
+    c.strokeStyle=TEAL;c.lineWidth=2;c.beginPath();if(c.roundRect)c.roundRect(306,ye-28,110,40,7);else c.rect(306,ye-28,110,40);c.stroke();}
+  c.globalAlpha=1;
+}});
+</script>

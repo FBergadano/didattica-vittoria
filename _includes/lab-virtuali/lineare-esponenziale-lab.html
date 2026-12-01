@@ -1,0 +1,52 @@
+{% comment %}
+Animazione (in loop): confronto fra una grandezza lineare (parte da 1, +2 a
+ogni passo: 1, 3, 5, 7…) e una esponenziale (parte da 1, ×2 a ogni passo:
+1, 2, 4, 8…). A ogni passo compaiono le due nuove colonne, con sopra il valore
+e l'etichetta «+2» o «×2»; la scala verticale si adatta da sola, così si vede
+la colonna esponenziale che a un certo punto schiaccia quella lineare.
+Motore: formula-anim-engine.html (pausa, ricomincia, velocità). Nessun parametro.
+{% endcomment %}
+{% include lab-virtuali/formula-anim-engine.html %}
+<div class="fa-wrap" style="max-width:520px"><canvas id="cv-linexp"></canvas></div>
+<script>
+FormulaAnim.create({id:'cv-linexp',W:520,H:300,cycle:15,still:13.5,draw:function(A,t){
+  var c=A.ctx,p=A.p,L=A.L,N=8,T0=0.8,DT=1.35;
+  var LIN='#0f766e',EXP='#c2410c',GRID='#e2e8f0',INK='#1a202c';
+  var x0=46,x1=508,yb=258,yt=62,cw=(x1-x0)/N;
+  // quanti passi sono comparsi (frazionario per l'animazione)
+  var k=0;for(var i=0;i<N;i++)k+=p(t,T0+i*DT,T0+i*DT+0.7);
+  var lin=function(n){return 1+2*n;},ex=function(n){return Math.pow(2,n);};
+  // scala: il valore più alto fra quelli visibili
+  var kk=Math.max(0,k-1),n0=Math.floor(kk),f=kk-n0;
+  var top=Math.max(4,L(Math.max(lin(n0),ex(n0)),Math.max(lin(Math.min(n0+1,N-1)),ex(Math.min(n0+1,N-1))),f))*1.12;
+  var Y=function(v){return yb-(yb-yt)*v/top;};
+  c.globalAlpha=A.G;
+  // legenda
+  c.font='15px Georgia,serif';c.textAlign='left';
+  c.fillStyle=LIN;c.fillRect(46,14,14,14);c.fillStyle=INK;c.fillText('lineare: +2 a ogni passo',66,26);
+  c.fillStyle=EXP;c.fillRect(292,14,14,14);c.fillStyle=INK;c.fillText('esponenziale: ×2 a ogni passo',312,26);
+  // asse
+  c.strokeStyle='#94a3b8';c.lineWidth=1.2;c.beginPath();c.moveTo(x0-6,yb);c.lineTo(x1,yb);c.stroke();
+  c.font='13px Georgia,serif';c.textAlign='center';c.fillStyle='#475569';
+  for(var n=0;n<N;n++)c.fillText(n,x0+cw*(n+.5),yb+18);
+  c.textAlign='left';c.fillText('passi',x1-34,yb+36);
+  for(var n=0;n<N;n++){
+    var s=p(t,T0+n*DT,T0+n*DT+0.7);if(s<=0)continue;
+    var cx=x0+cw*(n+.5),bw=cw*0.32;
+    var vl=lin(n),ve=ex(n);
+    c.globalAlpha=A.G;
+    c.fillStyle=LIN;c.fillRect(cx-bw-2,L(yb,Y(vl),s),bw,yb-L(yb,Y(vl),s));
+    c.fillStyle=EXP;c.fillRect(cx+2,L(yb,Y(ve),s),bw,yb-L(yb,Y(ve),s));
+    c.globalAlpha=A.G*s;c.font='bold 13px Georgia,serif';c.textAlign='center';
+    c.fillStyle=LIN;c.fillText(vl,cx-bw/2-2,Math.min(Y(vl),yb-2)-5);
+    c.fillStyle=EXP;c.fillText(ve,cx+bw/2+2,Math.min(Y(ve),yb-2)-5);
+    if(n>0){ // etichette del passo
+      var la=p(t,T0+n*DT-0.1,T0+n*DT+0.3)*(1-p(t,T0+n*DT+1.0,T0+n*DT+1.3));
+      c.globalAlpha=A.G*la;c.font='italic 15px Georgia,serif';
+      c.fillStyle=LIN;c.fillText('+2',cx-cw*0.5,yt-12);
+      c.fillStyle=EXP;c.fillText('×2',cx-cw*0.5,yt+6);
+    }
+  }
+  c.globalAlpha=1;
+}});
+</script>

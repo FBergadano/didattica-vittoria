@@ -84,34 +84,34 @@ digitale mostra il valore in entrambe le scale. Nessun parametro.
   <!-- 0 -->
   <line x1="167" y1="250" x2="193" y2="250" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="163" y="253" text-anchor="end">0 &#176;C</text>
-  <text x="197" y="253" text-anchor="start">273 K</text>
+  <text x="197" y="253" text-anchor="start">273,15</text>
   <!-- 20 -->
   <line x1="170" y1="211" x2="190" y2="211" stroke="#94a3b8" stroke-width="1"/>
   <text x="163" y="214" text-anchor="end">20</text>
-  <text x="197" y="214" text-anchor="start">293</text>
+  <text x="197" y="214" text-anchor="start">293,15</text>
   <!-- 40 -->
   <line x1="170" y1="172" x2="190" y2="172" stroke="#94a3b8" stroke-width="1"/>
   <text x="163" y="175" text-anchor="end">40</text>
-  <text x="197" y="175" text-anchor="start">313</text>
+  <text x="197" y="175" text-anchor="start">313,15</text>
   <!-- 60 -->
   <line x1="170" y1="133" x2="190" y2="133" stroke="#94a3b8" stroke-width="1"/>
   <text x="163" y="136" text-anchor="end">60</text>
-  <text x="197" y="136" text-anchor="start">333</text>
+  <text x="197" y="136" text-anchor="start">333,15</text>
   <!-- 80 -->
   <line x1="170" y1="94" x2="190" y2="94" stroke="#94a3b8" stroke-width="1"/>
   <text x="163" y="97" text-anchor="end">80</text>
-  <text x="197" y="97" text-anchor="start">353</text>
+  <text x="197" y="97" text-anchor="start">353,15</text>
   <!-- 100 -->
   <line x1="167" y1="55" x2="193" y2="55" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="163" y="58" text-anchor="end">100 &#176;C</text>
-  <text x="197" y="58" text-anchor="start">373 K</text>
+  <text x="197" y="58" text-anchor="start">373,15 K</text>
 </g>
 
 <!-- Lettore digitale -->
 <rect x="290" y="45" width="150" height="72" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 <text x="365" y="63" text-anchor="middle" font-size="10.5" fill="#94a3b8">lettura del termometro</text>
 <text id="calThermo-roC" x="365" y="90" text-anchor="middle" font-size="21" font-weight="700" fill="#dc2626">20 &#176;C</text>
-<text id="calThermo-roK" x="365" y="108" text-anchor="middle" font-size="15" fill="#334155">= 293 K</text>
+<text id="calThermo-roK" x="365" y="108" text-anchor="middle" font-size="15" fill="#334155">= 293,15 K</text>
 
 <!-- Fuoco trascinabile (ancorato al punto base, in basso al centro) -->
 <g id="calThermo-firedrag" transform="translate(60,345)">
@@ -229,7 +229,7 @@ digitale mostra il valore in entrambe le scale. Nessun parametro.
     mercury.setAttribute('height',280-y);
 
     roC.textContent=Math.round(T)+' °C';
-    roK.textContent='= '+Math.round(T+273)+' K';
+    roK.textContent='= '+(Math.round(T)+273)+',15 K';
 
     dockHint.style.opacity=dockedItem?'0':'1';
 

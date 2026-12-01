@@ -1,0 +1,68 @@
+{% comment %}
+Animazione (in loop): la funzione 2^x come una serie di passi su una retta.
+Parametro verso:
+  "avanti"  — si parte dal punto di partenza (valore 1) e si fanno quattro
+              passi avanti, ognuno «×2»: 2, 4, 8, 16, con 2^1 … 2^4 sotto.
+              Lo zero non viene commentato (lo spiega il testo dopo).
+  "indietro" — i valori dei passi positivi ci sono già; da x = 3 si torna
+              indietro, ogni passo «:2», fino a 0 (valore 1) e oltre, ai passi
+              negativi: 1/2, 1/4, 1/8, con 2^-1 … 2^-3 sotto.
+Motore: formula-anim-engine.html.
+{% endcomment %}
+{% include lab-virtuali/formula-anim-engine.html %}
+{% assign _v = include.verso | default: "avanti" %}
+<div class="fa-wrap" style="max-width:520px"><canvas id="cv-passi-{{ _v }}"></canvas></div>
+<script>
+(function(){
+var AV={% if _v == "avanti" %}true{% else %}false{% endif %};
+var seq=AV?[[0,0.4],[1,2.0],[2,3.4],[3,4.8],[4,6.2]]
+          :[[3,0.4],[2,2.0],[1,3.4],[0,4.8],[-1,6.6],[-2,8.0],[-3,9.4]];
+var lo=AV?0:-3,hi=AV?4:3;
+var msg=AV?[[0,1.2,'Si parte da 1'],[1.2,9,'Ogni passo avanti: ×2']]
+          :[[0,1.2,'I passi avanti li conosciamo già'],[1.2,5.4,'Ogni passo indietro: :2'],[5.4,12,'Indietro oltre lo zero: passi negativi']];
+FormulaAnim.create({id:'cv-passi-{{ _v }}',W:520,H:230,cycle:AV?9.5:12.5,still:AV?8.4:11.4,draw:function(A,t){
+  var c=A.ctx,p=A.p,L=A.L,INK='#1a202c',FW='#c2410c',BW='#0f766e';
+  var X=function(n){return 260+(n-(lo+hi)/2)*72;},yl=150;
+  var shown={};
+  if(!AV){for(var n=1;n<=3;n++)shown[n]=-1;}
+  seq.forEach(function(s){if(shown[s[0]]===undefined)shown[s[0]]=s[1];});
+  c.globalAlpha=A.G;
+  c.strokeStyle='#94a3b8';c.lineWidth=1.5;c.beginPath();c.moveTo(20,yl);c.lineTo(500,yl);c.stroke();
+  c.font='15px Georgia,serif';c.textAlign='center';
+  for(var n=lo;n<=hi;n++){c.fillStyle='#475569';c.beginPath();c.arc(X(n),yl,3,0,7);c.fill();c.fillText(n,X(n),yl+22);}
+  c.font='italic 14px Georgia,serif';c.textAlign='right';c.fillText('passi x',508,yl-10);c.textAlign='center';
+  function val(n){return n>=0?[Math.pow(2,n),1]:[1,Math.pow(2,-n)];}
+  function frac(v,x,y,col,al){
+    c.globalAlpha=A.G*al;c.fillStyle=col;c.textAlign='center';
+    if(v[1]===1){c.font='bold 24px Georgia,serif';c.fillText(v[0],x,y);return;}
+    c.font='bold 20px Georgia,serif';c.fillText(v[0],x,y-12);c.fillText(v[1],x,y+8);
+    c.strokeStyle=col;c.lineWidth=1.5;c.beginPath();c.moveTo(x-10,y-6);c.lineTo(x+10,y-6);c.stroke();
+  }
+  for(var n=lo;n<=hi;n++){
+    if(shown[n]===undefined)continue;
+    var a=shown[n]<0?1:p(t,shown[n],shown[n]+0.5);if(a<=0)continue;
+    frac(val(n),X(n),yl-62,INK,a);
+    if(AV&&n===0){c.globalAlpha=A.G*a;c.fillStyle='#64748b';c.font='italic 14px Georgia,serif';c.fillText('partenza',X(n),yl+44);continue;}
+    c.globalAlpha=A.G*a;c.fillStyle='#64748b';c.font='italic 15px Georgia,serif';c.textAlign='center';
+    c.fillText('2',X(n)-6,yl+50);c.font='italic 11px Georgia,serif';c.fillText(n,X(n)+6,yl+42);
+  }
+  for(var i=1;i<seq.length;i++){
+    var a0=seq[i-1],a1=seq[i];
+    var fw=a1[0]>a0[0],xa=X(a0[0]),xb=X(a1[0]),col=fw?FW:BW;
+    var vis=p(t,a1[1]-1.0,a1[1]-0.8)*(1-p(t,a1[1]+0.6,a1[1]+1.0));
+    if(vis>0){
+      c.globalAlpha=A.G*vis;c.strokeStyle=col;c.lineWidth=2;c.setLineDash([5,4]);
+      c.beginPath();c.moveTo(xa,yl-6);c.quadraticCurveTo((xa+xb)/2,yl-44,xb,yl-6);c.stroke();c.setLineDash([]);
+      c.fillStyle=col;c.font='bold 17px Georgia,serif';c.textAlign='center';
+      c.fillText(fw?'×2':':2',(xa+xb)/2,yl-30);
+    }
+  }
+  var pos=X(seq[0][0]),hop=0;
+  for(var i=1;i<seq.length;i++){var s=p(t,seq[i][1]-1.0,seq[i][1]);if(s>0){pos=L(X(seq[i-1][0]),X(seq[i][0]),s);hop=Math.sin(Math.PI*s);}}
+  c.globalAlpha=A.G;c.fillStyle='#c026d3';c.beginPath();c.arc(pos,yl-6-hop*30,7,0,7);c.fill();
+  c.textAlign='center';c.font='16px Georgia,serif';
+  msg.forEach(function(m){var a=p(t,m[0],m[0]+0.4)*(1-p(t,m[1]-0.3,m[1]));if(a>0){c.globalAlpha=A.G*a;c.fillStyle=INK;c.fillText(m[2],260,24);}});
+  c.globalAlpha=1;
+}});
+})();
+</script>

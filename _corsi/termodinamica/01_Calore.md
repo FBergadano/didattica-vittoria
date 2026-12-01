@@ -221,7 +221,7 @@ Per passare da una scala all'altra basta sommare o sottrarre il numero $273{,}15
 {% include box-end.html %}
 
 {% include margin-note.html testo="Le variazioni sono uguali" %}
-Pertanto, <u markdown="span">una **variazione** di temperatura $\Delta T$ </u> (cioè di quanto sale o scende la temperatura) <u markdown="span">è **la stessa in entrambe le scale**</u>. Cioè, se la temperatura sale di $5\,°C$, sale anche di $5\,K$. 
+Pertanto, <u markdown="span">una **variazione** di temperatura $\Delta T$ </u> (cioè di quanto sale o scende la temperatura) <u markdown="span">è **la stessa in entrambe le scale**</u>. Cioè, se la temperatura sale di $5\,\text{°C}$, sale anche di $5\,\text K$. 
 Dimostralo tu, con il seguente esercizio.
 {% include margin-note-end.html %}
 
@@ -258,16 +258,7 @@ La superficie del Sole è a circa $5\,800\ \text K$. Quanto vale in gradi centig
 {% include num.html id="numVsSole" valore="5527" unit="°C" tol="0.5" %}
 <div style="clear:both"></div>
 {% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Ieri la temperatura era di $10\ \text{°C}$, oggi di $20\ \text{°C}$. Un giornalista scrive: «Oggi fa il doppio del caldo di ieri». Ha ragione?
-{% capture _o %}[
-{"v":"a","t":"Sì: $20$ è il doppio di $10$"},
-{"v":"b","t":"No: lo zero dei gradi centigradi è stato scelto per comodità; nella scala Kelvin, che parte dallo zero assoluto, si passa da $283\\ \\text K$ a $293\\ \\text K$, appena il $3{,}5\\%$ in più"},
-{"v":"c","t":"No: la temperatura è diminuita"},
-{"v":"d","t":"Non si può dire senza conoscere l'umidità"}
-]{% endcapture %}
-{% include mcq.html id="mcq-vs-doppio-caldo" opts=_o ok="b" s="Raddoppiare una temperatura ha senso solo in kelvin, dove lo zero è lo zero assoluto. Lo zero dei gradi centigradi è la temperatura del ghiaccio fondente, una scelta comoda ma arbitraria: $20\ \text{°C}$ non è «il doppio» di $10\ \text{°C}$ più di quanto $-20\ \text{°C}$ sia «il doppio del freddo» di $-10\ \text{°C}$." %}
-{% include scorri-slide-end.html %}
+
 {% include scorri-slide.html %}
 Metti in ordine queste temperature, dalla più fredda alla più calda.
 
@@ -311,7 +302,13 @@ Ci vollero comunque ancora diversi decenni, e gli esperimenti di scienziati come
 {% include spoiler-end.html %}
 
 {% include margin-note.html testo="Le particelle e l'agitazione termica" %}
-Oggi crediamo che la materia sia composta da un numero gigantesco di **molecole**, a loro volta composte da **atomi**. Ci riferiremo in genere agli atomi e alle molecole che compongono la materia con il nome di <definizione>particelle</definizione>. Le particelle che compongono un corpo sono in continuo movimento, anche se il corpo è fermo, per un'agitazione che si chiama <definizione>agitazione termica</definizione>, come puoi vedere nell'animazione qui sotto.
+Oggi crediamo che la materia sia composta da un numero gigantesco di **molecole**, a loro volta composte da **atomi**. 
+
+{% include box-anim.html %}
+{% include lab-virtuali/molecole-atomi-lab.html %}
+{% include box-end.html %}
+
+Ci riferiremo in genere agli atomi e alle molecole che compongono la materia con il nome di <definizione>particelle</definizione>. Le particelle che compongono un corpo sono in continuo movimento, anche se il corpo è fermo, per un'agitazione che si chiama <definizione>agitazione termica</definizione>, come puoi vedere nell'animazione qui sotto.
 {% include margin-note-end.html %}
 
 {% include figura.html id="alpha-elix"
@@ -418,11 +415,13 @@ $$[\alpha]=\frac 1 {\text{K}}.$$
 {% include unisci.html %}
 {% include esercizi/unita-alfa.html %}
 
+
+
 {% include box-ex.html testo="Verifica Subito!" %}
 {% include scorri.html %}
 {% include scorri-slide.html %}
 {% capture _qdilatazione %}[
-{"t": "Quasi tutti i corpi, scaldandosi, aumentano di volume.", "ok": true, "s": "Sì: è la dilatazione termica, che riguarda solidi, liquidi e gas."},
+{"t": "Normalmente i corpi, scaldandosi, aumentano di volume.", "ok": true, "s": "Sì: è la dilatazione termica, che riguarda solidi, liquidi e gas."},
 {"t": "Il coefficiente di dilatazione $\\alpha$ è uguale per tutti i materiali.", "ok": false, "s": "No: dipende dal materiale. Materiali diversi, scaldati allo stesso modo, si dilatano in modo diverso."},
 {"t": "Se $\\Delta T$ è negativo, anche $\\Delta L$ è negativo: il corpo si accorcia.", "ok": true, "s": "Sì: raffreddandosi, un corpo si contrae."},
 {"t": "Due barre di ferro, una lunga il doppio dell'altra, scaldate della stessa $\\Delta T$: la più lunga si allunga il doppio.", "ok": true, "s": "Sì: $\\Delta L$ è direttamente proporzionale alla lunghezza iniziale $L_i$."},
@@ -456,8 +455,6 @@ Una barra d'acciaio ($\alpha = 1{,}2\times10^{-5}\ \text K^{-1}$) e una d'allumi
 {% include scorri-end.html %}
 {% include box-end.html %}
 {% include unisci-end.html %}
-
-## Alcuni Esperimenti e alcune Applicazioni Tecnologiche della Dilatazione Termica
 
 {% include margin-note.html testo="Esperimenti e applicazioni" %}
 La dilatazione termica si può osservare con esperimenti semplici, e va sempre tenuta in conto quando si progettano oggetti e costruzioni: a volte la si sfrutta, a volte bisogna lasciarle spazio.

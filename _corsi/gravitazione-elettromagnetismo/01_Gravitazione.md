@@ -43,7 +43,7 @@ Ma, come ci dice l'esperienza quotidiana, questa attrazione è così debole che 
 La <definizione>gravità</definizione> è la forza più debole presente in Natura.
 {% include margin-note-end.html %}
 
-# La legge di Gravitazione Universale
+# La Forza Gravitazionale
 La teoria che vedremo in questo capitolo fu essenzialmente formulata nel 1687 dal pazzo più geniale della storia della Fisica: Newton. 
 Fu solo dopo più di un secolo, nel 1798, che Cavendish riuscì a dimostrare **sperimentalmente**, in un laboratorio, la legge trovata da Newton.  
 
@@ -123,7 +123,7 @@ Verifica con l'animazione che:
 - nello scenario "Dipendenza dalle masse", la forza mostrata si aggiorna subito quando scegli $M$ e $m$, misurata sempre alla stessa distanza: raddoppiando una delle due masse la forza raddoppia esattamente (confronta pure i valori mostrati per le diverse combinazioni). Premendo "Avvia" il bilancere ruota lentamente verso la sfera grande e si ferma in una posizione di equilibrio — è la stessa attrazione che stai misurando, resa visibile: più le masse sono grandi, più il bilancere ruota;
 - nello scenario "Dipendenza da r", i pulsanti spostano davvero il bilancere alla nuova distanza (indicata dalla linea tratteggiata $r$): raddoppiando $r$ l'intensità della forza non si dimezza, ma diventa un quarto; triplicando $r$ diventa un nono; quadruplicando $r$ diventa un sedicesimo — <u markdown="span">proprio quello che significa dire che $F$ è inversamente proporzionale al **quadrato** della distanza</u>, verificabile confrontando il valore di $F$ prima e dopo ogni cambio.
 
-### La Formula della Legge di Gravitazione Universale
+### La Legge di Gravitazione Universale
 
 {% include margin-note.html testo="Dall'esperimento alla formula di Newton" %}
 Cavendish dedusse così che il modulo della forza gravitazionale fra due corpi è <u markdown="span">**direttamente proporzionale al prodotto delle loro masse** e **inversamente proporzionale al quadrato della distanza**</u>. Cioè, la forza gravitazionale tra due masse $m_1$ ed $m_2$ è descritta dalla seguente equazione, detta <definizione>legge di gravitazione universale</definizione>:

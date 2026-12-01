@@ -1,0 +1,71 @@
+{% comment %}
+Grafico interattivo di y = a^x: uno slider fa scorrere la base a da 2 a 4
+(passo 0,1). La curva si aggiorna mentre si trascina; sono evidenziati i punti
+con x = -1, 0, 1, 2, 3 (quelli che stanno nel riquadro) e il punto (0;1), che
+non si muove mai. Assi fissi: x da -4 a 3, y da 0 a 10. Nessun parametro.
+In stampa resta il grafico con a = 2.
+{% endcomment %}
+<div class="gel-widget" id="gel-esp">
+  <svg class="gel-svg" viewBox="0 0 540 330" role="img" aria-label="Grafico di y uguale a alla x, con la base a scelta con lo slider fra 2 e 4"></svg>
+  <div class="gel-ctrl">
+    <label for="gel-a">base $a$</label>
+    <input type="range" id="gel-a" min="2" max="4" step="0.1" value="2">
+    <span class="gel-val">2</span>
+  </div>
+</div>
+<style>
+.gel-widget { margin: .6rem auto; max-width: 540px; }
+.gel-svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.gel-ctrl { display: flex; align-items: center; justify-content: center; gap: .7rem; margin-top: .3rem; }
+.gel-ctrl input { width: min(60%, 280px); accent-color: #c2410c; }
+.gel-val { font-weight: 700; color: #c2410c; min-width: 2.2rem; font-size: 1.1rem; }
+@media print { .gel-ctrl { display: none; } }
+</style>
+<script>
+(function(){
+  var W = document.getElementById('gel-esp'); if (!W) return;
+  var svg = W.querySelector('svg'), sl = W.querySelector('input'), out = W.querySelector('.gel-val');
+  var NS = 'http://www.w3.org/2000/svg', L = 50, R = 500, T = 20, B = 300, xmin = -4, xmax = 3.4, ymax = 10;
+  function X(x) { return L + (x - xmin) / (xmax - xmin) * (R - L); }
+  function Y(y) { return B - y / ymax * (B - T); }
+  function el(n, at, txt, par) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; (par || svg).appendChild(e); return e; }
+  // parte fissa: griglia, assi, tacche
+  for (var k = -4; k <= 3; k++) el('line', { x1: X(k), y1: T, x2: X(k), y2: B, stroke: '#eef2f7' });
+  for (var k = 1; k <= 10; k++) el('line', { x1: L, y1: Y(k), x2: R, y2: Y(k), stroke: '#eef2f7' });
+  var x0 = X(0);
+  el('line', { x1: L - 6, y1: B, x2: R + 12, y2: B, stroke: '#334155', 'stroke-width': 1.6 });
+  el('path', { d: 'M' + (R + 16) + ',' + B + ' l-9,-4.5 v9 z', fill: '#334155' });
+  el('line', { x1: x0, y1: B + 6, x2: x0, y2: T - 8, stroke: '#334155', 'stroke-width': 1.6 });
+  el('path', { d: 'M' + x0 + ',' + (T - 12) + ' l-4.5,9 h9 z', fill: '#334155' });
+  el('text', { x: R + 14, y: B - 8, 'font-size': 15, 'font-style': 'italic', 'text-anchor': 'end', fill: '#334155' }, 'x');
+  el('text', { x: x0 + 9, y: T - 2, 'font-size': 15, 'font-style': 'italic', fill: '#334155' }, 'y');
+  for (var k = -4; k <= 3; k++) if (k) el('text', { x: X(k), y: B + 19, 'font-size': 14, 'text-anchor': 'middle', fill: '#334155' }, String(k).replace('-', '−'));
+  for (var k = 2; k <= 10; k += 2) el('text', { x: x0 - 7, y: Y(k) + 5, 'font-size': 14, 'text-anchor': 'end', fill: '#334155' }, k);
+  el('text', { x: x0 - 7, y: Y(1) + 5, 'font-size': 14, 'text-anchor': 'end', fill: '#334155' }, '1');
+  var g = el('g', {});
+  function disegna(a) {
+    while (g.firstChild) g.removeChild(g.firstChild);
+    var d = '', primo = true;
+    for (var i = 0; i <= 300; i++) {
+      var x = xmin + (xmax - xmin) * i / 300, y = Math.pow(a, x);
+      if (y > ymax * 1.02) break;
+      d += (primo ? 'M' : 'L') + X(x).toFixed(1) + ',' + Y(y).toFixed(1); primo = false;
+    }
+    el('path', { d: d, fill: 'none', stroke: '#c2410c', 'stroke-width': 3, 'stroke-linecap': 'round' }, undefined, g);
+    [-1, 0, 1, 2, 3].forEach(function(x) {
+      var y = Math.pow(a, x); if (y > ymax) return;
+      el('circle', { cx: X(x), cy: Y(y), r: 5, fill: x === 0 ? '#0e7490' : '#fff', stroke: '#0e7490', 'stroke-width': 2 }, undefined, g);
+    });
+    el('text', { x: X(0) + 10, y: Y(1) + 19, 'font-size': 14, fill: '#0e7490' }, '(0;1)', g);
+    var lab = el('text', { x: X(1.6), y: Y(Math.min(9, Math.pow(a, 1.6))) - 12, 'font-size': 18, 'font-style': 'italic', 'text-anchor': 'end', fill: '#c2410c' }, undefined, g);
+    lab.appendChild(document.createTextNode('y = ' + String(a).replace('.', ',')));
+    var sup = document.createElementNS(NS, 'tspan'); sup.setAttribute('dy', '-8'); sup.setAttribute('font-size', '12'); sup.textContent = 'x'; lab.appendChild(sup);
+    out.textContent = String(a).replace('.', ',');
+  }
+  function aggiorna() { disegna(Math.round(parseFloat(sl.value) * 10) / 10); }
+  sl.addEventListener('input', aggiorna);
+  aggiorna();
+  window.addEventListener('beforeprint', function() { disegna(2); });
+  window.addEventListener('afterprint', aggiorna);
+})();
+</script>

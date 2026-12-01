@@ -58,6 +58,7 @@ Esempio:
       inviata=ta.value;
       _lvSave('rabozza',ID,{v:ta.value});
       _lvSave('raperta',ID,{v:ta.value,inviata:Date.now()});
+      if(window._lvEsito)_lvEsito('raperta',ID,true); // una spiegazione scritta conta come giusta
       agg();
       if(!LVC.accesso())return;
       LVC.invia(true).then(function(){
@@ -77,6 +78,7 @@ Esempio:
     btn.textContent=ans.hidden?'Confronta con una risposta possibile':'Nascondi la risposta possibile';
     if(!ans.hidden&&window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([ans]);
     if(window._lvSave)_lvSave('raperta',ID,{v:ta.value,open:!ans.hidden});
+    if(!ans.hidden&&window._lvEsito)_lvEsito('raperta',ID,true); // una spiegazione scritta conta come giusta
   });
 })();
 </script>
