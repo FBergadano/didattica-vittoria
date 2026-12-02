@@ -12,7 +12,7 @@ Le leggi naturali non sono esterne alle cose. Sono anzi l'armonia del moto, imma
 </cit>
 
 {% include box-obiettivi.html %}
-Scopri che la materia è piena di cariche elettriche, perché in alcuni materiali possono muoversi e in altri no, e in quanti modi un corpo può caricarsi: per strofinio, per contatto, per induzione. Impari la legge di Coulomb, che dice con quale forza due cariche si attraggono o si respingono, e la confronti con la gravitazione. Infine introduci il campo elettrico, scopri come si sommano le forze e i campi di più cariche con il principio di sovrapposizione, e impari a rappresentarlo con le linee di campo, fino al campo uniforme fra due lastre.
+Scopri che la materia è piena di cariche elettriche, perché in alcuni materiali possono muoversi e in altri no, e in quanti modi un corpo può caricarsi: per strofinio, per contatto, per induzione. Impari la legge di Coulomb, che dice con quale forza due cariche si attraggono o si respingono, scopri perché questa forza è più debole dentro un materiale che nel vuoto, e la confronti con la gravitazione. Infine scopri come si sommano le forze di più cariche, con il principio di sovrapposizione.
 {% include box-end.html %}
  
 
@@ -956,7 +956,7 @@ Coulomb dedusse così che il modulo della forza elettrica fra due cariche è **d
    id="fel1"
    formula="F = k \dfrac{\lvert q_1 \cdot q_2 \rvert}{r^2}"
    frammenti="F|k|\lvert|q_1 \cdot q_2|r^2"
-   etichette="modulo della forza elettrica|costante dielettrica del materiale|valore assoluto|prodotto delle cariche|quadrato della distanza fra i centri delle cariche"
+   etichette="modulo della forza elettrica|costante di Coulomb (dipende dal materiale)|valore assoluto|prodotto delle cariche|quadrato della distanza fra i centri delle cariche"
    posizioni="alto|basso|alto|alto|basso"
 %}
 
@@ -1003,24 +1003,8 @@ Coulomb trovò che la forza dipende da $1/r^2$, esattamente come la gravità.
 ### La costante di Coulomb
 
 {% include margin-note.html testo="La costante di Coulomb dipende dal materiale" %}
-La costante di Coulomb dipende dal materiale in cui sono immerse le cariche elettriche. Infatti, poiché ogni materiale risponde alla presenza delle cariche (ad esempio, polarizzandosi), può capitare che alcuni materiali “assorbano” parte della forza elettrica, diminuendone il modulo. È quindi intuitivo che il valore della costante di Coulomb $k$ sia massimo per il vuoto, e sia sempre minore per ogni altro materiale. 
+A differenza di $G$, che ha lo stesso valore in tutto l'Universo, la costante di Coulomb $k$ <u markdown="span">dipende dal materiale in cui sono immerse le cariche</u>. Nel vuoto ha il suo valore più grande; in qualunque altro materiale è più piccola, e quindi, a parità di cariche e di distanza, la forza fra le cariche è più debole. Prima di vedere perché, scopriamo in quale unità di misura si esprime $k$ e quanto vale nel vuoto.
 {% include margin-note-end.html %}
-
-{% include spoiler.html testo="Come fa un materiale ad «assorbire» la forza elettrica?" %}
-Ogni materiale è pieno di cariche elettriche: gli elettroni e i protoni dei suoi atomi. Se dentro un materiale mettiamo una carica, queste cariche ne risentono: quelle di segno opposto vengono attirate e si avvicinano un po', quelle dello stesso segno vengono respinte e si allontanano un po'.
-
-Per vedere bene che cosa succede, prendiamo un materiale in cui alcune particelle cariche sono libere di muoversi, come gli ioni dell'acqua salata. Nell'animazione seguente le particelle libere hanno tutte lo stesso segno, mentre il resto del materiale, che sta fermo (i puntini chiari), ha la carica opposta: nel complesso il materiale è neutro. Scegli i segni e guarda che cosa succede attorno alle due cariche quando si passa dal vuoto al materiale.
-
-{% include lab-virtuali/schermatura-lab.html %}
-
-Attorno a ogni carica si forma una zona in cui prevale la carica di segno opposto. Se la carica attira le particelle libere, queste le si affollano attorno; se invece le respinge, attorno a lei restano soltanto le cariche ferme del resto del materiale, che hanno il segno opposto al suo. In entrambi i casi la carica si ritrova circondata da carica di segno opposto, che in parte la "copre": vista da lontano, sembra più piccola di quanto sia davvero, e la forza che esercita sulle altre cariche diminuisce. Questo effetto si chiama <definizione>schermatura</definizione> della carica.
-
-Qualcosa di simile succede anche nei materiali in cui le cariche non sono libere di muoversi: dentro ogni molecola le cariche si spostano appena un poco, come nella polarizzazione, ma l'effetto è lo stesso, anche se più debole.
-
-Nell'acqua la schermatura è fortissima: la forza fra due cariche è circa 80 volte più debole che nel vuoto. È anche per questo che il sale si scioglie nell'acqua. Il sale da cucina è fatto di ioni sodio positivi e ioni cloro negativi, tenuti insieme proprio dalla forza elettrica; immersi nell'acqua, gli ioni si attraggono 80 volte di meno, e l'agitazione delle molecole basta a separarli.
-{% include spoiler-end.html %}
-
-Prima di conoscere il valore di $k$, scopriamo in quale unità di misura si esprime.
 
 {% include esercizi/unita-coulomb.html %}
 
@@ -1028,30 +1012,74 @@ Quindi:
 
 $$[k]=\frac{[F]\cdot[r^2]}{[\lvert q_1\rvert]\cdot[\lvert q_2\rvert]}=\frac{\text N\cdot\text m^2}{\text C\cdot\text C}=\frac{\text N\cdot\text m^2}{\text C^2}.$$
 
-{% include margin-note.html testo="Determinazione sperimentale del valore di k" %}
+{% include margin-note.html testo="Il valore di k nel vuoto" %}
 Il valore della costante di Coulomb **nel vuoto**, misurato sperimentalmente, corrisponde a
 
 $$
 k = 8{,}99 \times 10^{9} \ \frac{\text N \cdot \text m^2}{\text{C}^2}.
 $$
 
-In altri materiali la costante è più piccola. Ecco alcuni valori approssimati, utili negli esercizi:
+A differenza di $G$, il valore di $k$ è enorme: è proprio per questo che la forza elettrica è miliardi di miliardi di miliardi di miliardi di volte più forte della forza gravitazionale, a parità di distanza.
+{% include margin-note-end.html %}
+
+#### Perché la forza è più debole in un materiale
+
+{% include margin-note.html testo="Il materiale si polarizza" %}
+Ogni materiale è pieno di cariche elettriche: gli elettroni e i protoni dei suoi atomi. Se dentro un materiale mettiamo una carica $q_1$, queste cariche ne risentono, esattamente come succede nella <a href="#la-polarizzazione">polarizzazione</a>: quelle di segno opposto a $q_1$ vengono attirate e si avvicinano un po', quelle dello stesso segno vengono respinte e si allontanano un po'. Il materiale, in altre parole, <u markdown="span">si polarizza attorno alla carica</u>.
+{% include margin-note-end.html %}
+
+{% include margin-note.html testo="La carica viene schermata" %}
+Il risultato è che attorno a $q_1$ si forma uno strato in cui prevale la carica di segno opposto al suo. Questo strato in parte la "copre": vista da lontano, cioè dal punto in cui si trova l'altra carica $q_2$, la carica $q_1$ sembra più piccola di quanto sia davvero, e la forza che esercita su $q_2$ diminuisce. Lo stesso succede attorno a $q_2$. Questo effetto si chiama <definizione>schermatura</definizione> della carica.
+{% include margin-note-end.html %}
+
+{% include box-anim.html %}
+Per vedere bene che cosa succede, prendiamo un materiale in cui alcune particelle cariche sono libere di muoversi, come gli ioni dell'acqua salata. Nell'animazione le particelle libere hanno tutte lo stesso segno, mentre il resto del materiale, che sta fermo (i puntini chiari), ha la carica opposta: nel complesso il materiale è neutro. Scegli i segni e guarda che cosa succede attorno alle due cariche quando si passa dal vuoto al materiale.
+
+{% include lab-virtuali/schermatura-lab.html %}
+{% include box-end.html %}
+
+Attorno a ogni carica si forma una zona in cui prevale la carica di segno opposto. Se la carica attira le particelle libere, queste le si affollano attorno; se invece le respinge, attorno a lei restano soltanto le cariche ferme del resto del materiale, che hanno il segno opposto al suo. In entrambi i casi la carica si ritrova circondata da carica di segno opposto, e le frecce delle forze si accorciano.
+
+Nei materiali in cui le cariche non sono libere di muoversi, come il vetro o l'olio, succede la stessa cosa in piccolo: dentro ogni molecola le cariche si spostano appena un poco, come nella polarizzazione di un isolante, e l'effetto è lo stesso, anche se più debole.
+
+#### Quanto vale k nei diversi materiali
+
+{% include margin-note.html testo="Più il materiale scherma, più k è piccola" %}
+La schermatura è il motivo per cui <u markdown="span">la costante di Coulomb $k$ dipende dal materiale</u>: la formula della forza resta la stessa, $F = k\,\dfrac{\lvert q_1\cdot q_2\rvert}{r^2}$, ma in un materiale $k$ ha un valore più piccolo che nel vuoto. Nel vuoto non c'è niente che possa polarizzarsi, quindi lì $k$ ha il suo valore più grande; più un materiale si polarizza, più scherma le cariche, e più la sua $k$ è piccola.
+{% include margin-note-end.html %}
+
+{% include margin-note.html testo="La forza cambia come k" %}
+Siccome la forza è direttamente proporzionale a $k$, a parità di cariche e di distanza <u markdown="span">la forza diventa più piccola esattamente quante volte diventa più piccola $k$</u>. Nell'acqua, per esempio, $k$ è circa 80 volte più piccola che nel vuoto: due cariche immerse nell'acqua si attraggono, o si respingono, con una forza circa 80 volte più debole.
+{% include margin-note-end.html %}
+
+Ecco alcuni valori approssimati, utili negli esercizi:
 
 | Materiale | Costante di Coulomb | Rispetto al vuoto |
 |---|---|---|
+| vuoto | $k \approx 8{,}99\times10^{9}\ \text N\cdot\text m^2/\text C^2$ | |
 | aria | $k_{\text{aria}} \approx 8{,}99\times10^{9}\ \text N\cdot\text m^2/\text C^2$ | praticamente uguale (in realtà leggermente più piccola) |
 | olio | $k_{\text{olio}} \approx 4\times10^{9}\ \text N\cdot\text m^2/\text C^2$ | circa 2 volte più piccola |
 | vetro | $k_{\text{vetro}} \approx 1{,}5\times10^{9}\ \text N\cdot\text m^2/\text C^2$ | circa 6 volte più piccola |
 | alcol (etanolo) | $k_{\text{alcol}} \approx 3{,}6\times10^{8}\ \text N\cdot\text m^2/\text C^2$ | circa 25 volte più piccola |
 | acqua | $k_{\text H_2\text O} \approx 1{,}1\times10^{8}\ \text N\cdot\text m^2/\text C^2$ | circa 80 volte più piccola |
 
-A differenza di $G$, il valore di $k$ è enorme: è proprio per questo che la forza elettrica è miliardi di miliardi di miliardi di miliardi di volte più forte della forza gravitazionale, a parità di distanza.
-{% include margin-note-end.html %}
+Nell'aria la differenza con il vuoto è così piccola che negli esercizi useremo sempre il valore del vuoto.
+
+{% include box-imp.html testo="La costante di Coulomb dipende dal materiale" %}
+- Nel vuoto la costante di Coulomb vale $k = 8{,}99\times10^{9}\ \text N\cdot\text m^2/\text C^2$: è il suo valore più grande.
+- In un materiale le cariche vengono schermate: il materiale si polarizza e circonda ogni carica di carica di segno opposto, che in parte la copre.
+- Per questo in ogni materiale $k$ è più piccola che nel vuoto, e lo è tanto di più quanto più il materiale si polarizza.
+- A parità di cariche e di distanza, la forza diventa più piccola tante volte quante diventa più piccola $k$.
+{% include box-end.html %}
+
+{% capture _r %}Dentro l'acqua le molecole si polarizzano attorno a ogni ione: attorno allo ione sodio positivo si affolla la parte negativa delle molecole, attorno allo ione cloro negativo quella positiva. Ogni ione viene così schermato: nell'acqua la costante di Coulomb è circa $80$ volte più piccola che nel vuoto, e quindi la forza con cui il sodio e il cloro si attraggono diventa circa $80$ volte più debole. Una forza così indebolita non basta più a tenerli uniti contro l'agitazione delle molecole, e gli ioni si separano: il sale si scioglie.{% endcapture %}
+{% include risposta-aperta.html id="ra-sale-acqua" tipo="spiega"
+   domanda="Il sale da cucina è fatto di ioni sodio positivi e ioni cloro negativi, tenuti insieme dalla forza elettrica. Perché nell'acqua si scioglie, cioè gli ioni si separano? Usa la costante di Coulomb." risposta=_r %}
 
 {% include box-imp.html testo="La Legge di Coulomb" %}
 Il modulo della forza elettrica fra due cariche puntiformi $q_1$ e $q_2$, i cui centri distano $r$, è
 
-$$F = k\,\frac{\lvert q_1\cdot q_2\rvert}{r^2}, \qquad k = 8{,}99\times10^9\ \frac{\text N\cdot\text m^2}{\text C^2}.$$
+$$F = k\,\frac{\lvert q_1\cdot q_2\rvert}{r^2}, \qquad k = 8{,}99\times10^9\ \frac{\text N\cdot\text m^2}{\text C^2}\ \text{(nel vuoto)}.$$
 
 La forza è <u>diretta lungo la retta che congiunge le due cariche</u> (è una forza centrale): repulsiva se le cariche hanno lo stesso segno, attrattiva se hanno segno opposto.
 {% include box-end.html %}
@@ -1280,275 +1308,20 @@ La forza elettrica è enormemente più intensa di quella gravitazionale. Eppure 
 {% include box-end.html %}
 
 
-# Il Campo Elettrico
-
-{% include margin-note.html testo="Perché ci serve il campo elettrico" %}
-Esattamente come per il caso della forza gravitazionale, possiamo cambiare leggermente la nostra prospettiva e chiederci <u markdown="span">cosa ci sia ***nello spazio in mezzo*** a due cariche che si attraggono</u> o, equivalentemente, <u markdown="span">cosa c'è ***attorno*** a una singola carica</u>. 
-{% include margin-note-end.html %}
-
-Per fortuna, poiché abbiamo visto che la forza elettrica esibisce la stessa struttura matematica della forza gravitazionale, possiamo ricavare l'espressione del campo elettrico solo per analogia con il campo gravitazionale, senza bisogno di ripetere tutti i nostri ragionamenti. Ecco quindi un piccolo riquadro per ricordare il campo gravitazionale.
-
-{% include box-ricorda.html testo="Il campo gravitazionale, in breve" %}
-Una massa $M$ modifica lo spazio attorno a sé, come una biglia pesante deforma un telo elastico; un'altra massa, posata sul telo, si muove seguendo quella deformazione.
-
-<div class="fig-row">
-{% include figura.html id="telo-elastico"
-   src="/corsi/immagini/telo-elastico.webp"
-   didascalia="Una biglia pesante deforma il telo elastico."
-   larghezza="260px" %}
-{% include figura.html id="telo-elastico-due-biglie"
-   src="/corsi/immagini/telo-elastico-due-biglie.webp"
-   didascalia="Una seconda biglia, posata sul telo, rotola verso la prima seguendo la deformazione."
-   larghezza="260px" %}
-</div>
-
-Questa modificazione dello spazio è il campo gravitazionale $\vec g$:
-- il suo modulo è $g = G\,\dfrac{M}{r^2}$, e si misura in N/kg;
-- si misura con una massa esploratrice $m$, perché $\vec g = \dfrac{\vec F}{m}$, e non dipende da $m$;
-- punta sempre verso il centro della massa che lo genera;
-- con più masse, i campi si sommano come vettori;
-- si rappresenta con le linee di campo.
-{% include box-end.html %}
-
-
-
-{% include margin-note.html testo="Il telo, per le cariche" %}
-Anche una carica modifica lo spazio attorno a sé. C'è però una differenza: le masse si attraggono sempre, quindi il telo si infossa sempre. Con le cariche, invece, la forza può essere attrattiva o repulsiva, quindi l'immagine del telo si complica leggermente. Puoi vederla riassunta con la seguente animazione.
-{% include margin-note-end.html %}
-
-{% include lab-virtuali/telo-cariche-lab.html %}
-
-{% include box-imp.html testo="Il campo elettrico" %}
-La modificazione dello spazio prodotta da una carica si chiama <definizione>campo elettrico</definizione> e si indica con $\vec E$. È una grandezza **vettoriale**: <u>associa a ogni punto dello spazio un vettore</u>, che dice con quale intensità, in quale direzione e in quale verso verrebbe spinta una carica positiva posta in quel punto.
-{% include box-end.html %}
-
-{% include margin-note.html testo="La carica di prova" %}
-La carica $q$ che usiamo per "sentire" il campo si chiama <definizione>carica di prova</definizione>. Essa ha lo stesso ruolo che la massa esploratrice aveva per il campo gravitazionale. Per convenzione, si sceglie che la carica di prova sia molto **piccola**, così che il campo che lei genera sia trascurabile rispetto a quello che vogliamo misurare. E, come per la massa esploratrice, <u markdown="span">il campo elettrico **non dipende** dalla carica di prova</u>.
-{% include margin-note-end.html %}
-
-## Il vettore campo elettrico
-
-{% include margin-note.html testo="Modulo, direzione e verso" %}
-Sappiamo che il campo elettrico $\vec E$ è una quantità vettoriale e che i vettori hanno tre caratteristiche: modulo, direzione e verso. Questa volta cominciamo dalla direzione e dal verso, poi affrontiamo il modulo.
-{% include margin-note-end.html %}
-
-### Direzione e verso del vettore campo elettrico
-
-
-{% include margin-note.html testo="Il verso del campo elettrico" %}
-Per il campo gravitazionale avevamo scelto che $\vec g$ avesse lo stesso verso della forza gravitazionale sulla massa esploratrice. Per il campo elettrico facciamo lo stesso, con la carica di prova al posto della massa esploratrice. Ma attenzione: la carica di prova può essere positiva o negativa, e il campo ha il verso della forza su una carica di prova **positiva**.
-{% include margin-note-end.html %}
-
-Così come per il campo gravitazionale avevamo ottenuto che $\vec g = \dfrac{\vec F}{m}$, allo stesso modo per il campo elettrico otteniamo che
-
-{% include lab-virtuali/analogia-formule-lab.html id="an-campo" tipo="campo" %}
-
-dove, chiaramente, nel caso di $\vec g$ la forza $\vec F$ è quella gravitazionale; nel caso di $\vec E$ è quella elettrica.
-
-{% include box-imp.html testo="Il vettore campo elettrico" %}
-Il campo elettrico corrisponde alla forza per unità di carica:
-
-$$\vec E = \frac{\vec F}{q}, \qquad\text{cioè}\qquad \vec F = q\,\vec E.$$
-
-Siccome $\vec F = q\,\vec E$:
-- se la carica che genera il campo è **positiva** allora il campo è **uscente** (cioè punta lontano dalla carica);
-- se la carica che genera il campo è **negativa** allora il campo è **entrante** (cioè punta verso la carica).
-{% include box-end.html %}
-
-Prova tu: scegli il segno della carica e clicca in diversi punti attorno a lei. In ogni punto compare il vettore campo.
-
-{% include lab-virtuali/campo-click-lab.html %}
-
-{% include box-ex.html testo="Verifica Subito!" %}
-{% include scorri.html %}
-{% include scorri-slide.html %}
-{% capture _qCampoDir %}[
-{"t":"Il campo elettrico generato da una carica positiva punta lontano dalla carica.","ok":true,"s":"Sì: una carica positiva messa lì verrebbe respinta."},
-{"t":"Il campo elettrico generato da una carica negativa punta verso la carica.","ok":true,"s":"Sì: una carica positiva messa lì verrebbe attratta dalla carica negativa, quindi il campo punta verso di essa."},
-{"t":"Su un elettrone la forza elettrica ha lo stesso verso del campo.","ok":false,"s":"No: l'elettrone ha carica negativa, quindi $\\vec F = q\\vec E$ ha verso opposto al campo."}
-]{% endcapture %}
-{% include quiz.html domande=_qCampoDir id="q-campo-dir" senza_esempi="true" %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-In un punto $P$ c'è un campo elettrico, generato da altre cariche, e il vettore $\vec E$ in $P$ punta verso destra. Mettiamo in $P$ un elettrone. In che verso viene spinto l'elettrone?
-{% capture _oCE1 %}[
-{"v":"a","t":"verso destra, nello stesso verso del campo"},
-{"v":"b","t":"verso sinistra, nel verso opposto al campo"},
-{"v":"c","t":"non viene spinto: il campo agisce solo sulle cariche che lo generano"},
-{"v":"d","t":"dipende dalla massa dell'elettrone"}
-]{% endcapture %}
-{% include mcq.html id="mcq-campo-elettrone" opts=_oCE1 ok="b" s="La carica dell'elettrone è negativa, quindi la forza $\vec F = q\vec E$ ha verso opposto al campo: l'elettrone viene spinto verso sinistra. Il campo indica il verso in cui verrebbe spinta una carica positiva; una carica negativa va nel verso contrario. E il campo agisce proprio sulle cariche che <em>non</em> lo generano." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Nello stesso punto $P$ dell'esercizio precedente, dove il campo punta verso destra, mettiamo prima un protone, poi, al suo posto, un elettrone. Confronta le due forze: quella sul protone e quella sull'elettrone.
-{% capture _oPE3 %}[
-{"v":"a","t":"sono uguali: stesso modulo e stesso verso"},
-{"v":"b","t":"hanno lo stesso modulo, ma versi opposti: sul protone verso destra, sull'elettrone verso sinistra"},
-{"v":"c","t":"sull'elettrone la forza è molto più piccola, perché la sua massa è molto più piccola"},
-{"v":"d","t":"hanno lo stesso verso, ma moduli diversi"}
-]{% endcapture %}
-{% include mcq.html id="mcq-protone-elettrone-campo" opts=_oPE3 ok="b" s="Il campo in $P$ è lo stesso. Le due cariche hanno lo stesso valore assoluto, $e$, quindi $F = \lvert q\rvert E$ è uguale; ma hanno segno opposto, quindi le forze hanno versi opposti: quella sul protone nel verso del campo, verso destra, quella sull'elettrone al contrario, verso sinistra. La massa non c'entra con la forza (c'entrerà con l'accelerazione)." %}
-{% include scorri-slide-end.html %}
-{% include scorri-end.html %}
-{% include box-end.html %}
-
-### Il modulo del vettore campo elettrico
-
-{% include margin-note.html testo="Dal vettore al modulo: togliamo la carica di prova" %}
-Passiamo ora al modulo. Se prendiamo i moduli dei due membri di $\vec E = \dfrac{\vec F}{q}$, otteniamo
-
-{% include eq-annotated.html
-   id="fce2"
-   formula="E = \dfrac{F}{|q|}"
-   frammenti="E|F|q"
-   etichette="modulo del campo elettrico (N/C)|modulo della forza elettrica fra la carica $Q$ che genera il campo e la carica $q$ (N)|modulo della carica di prova (C)"
-   posizioni="alto|alto|basso"
-%}
-
-Per scrivere il modulo in funzione della carica $Q$ che genera il campo e della distanza $r$, ragioniamo ancora per analogia. Così come per il campo gravitazionale avevamo ottenuto che $g = G\,\dfrac{M}{r^2}$, allo stesso modo per il campo elettrico otteniamo che
-
-{% include lab-virtuali/analogia-formule-lab.html id="an-modulo-campo" tipo="modulocampo" %}
-
-Otteniamo così il modulo del campo elettrico generato dalla carica $Q$:
-
-{% include eq-annotated.html
-   id="fce1"
-   formula="E = k \dfrac{\lvert Q \rvert}{r^2}"
-   frammenti="E|k|\lvert Q \rvert|r^2"
-   etichette="modulo del campo elettrico|costante di Coulomb|valore assoluto della carica che genera il campo|quadrato della distanza dal centro della carica"
-   posizioni="alto|basso|alto|basso"
-%}
-{% include margin-note-end.html %}
-
-{% include margin-note.html testo="L'unità di misura del campo elettrico è il N/C" %}
-Anche l'unità di misura si ricava per analogia. Il campo gravitazionale, forza divisa per massa, si misura in N/kg; il campo elettrico è una forza divisa per una carica, quindi
-
-{% include lab-virtuali/analogia-formule-lab.html id="an-unita-campo" tipo="unitacampo" %}
-
-Ricavala anche tu dalla formula $E = F/\lvert q\rvert$:
-
-<div class="iex-nested">
-{% include unit-derive.html id="ud-E" testo="Trova l'unità di misura di E"
-   variabile="E"
-   numeratore_simboli="F" numeratore_corrette="N"
-   denominatore_simboli="q" denominatore_corrette="C"
-   opzioni="N|C|kg|m" %}
-</div>
-
-Quindi:
-
-$$[E] = \frac{[F]}{[q]} = \frac{\text N}{\text C}.$$
-{% include margin-note-end.html %}
-
-{% include box-imp.html testo="Il modulo del campo elettrico generato da una carica Q" %}
-Il **modulo** del campo elettrico generato da una carica $Q$, a distanza $r$ dal suo centro è
-
-$$E = k\,\dfrac{\lvert Q\rvert}{r^2} = \dfrac{F}{\lvert q\rvert}.$$
-
-Si misura in N/C, e **non dipende** dalla carica di prova $q$: dipende solo da $Q$ (che lo genera) e da $r$ (il punto in cui lo si misura).
-{% include box-end.html %}
-
-{% include unisci.html %}
-Esplora tu stesso come cambia $E$ al variare di $Q$ o di $r$.
-
-{% include graph-explorer.html id="ge-campo-e"
-   variabili="Q|r" etichette="\lvert Q\rvert|r" unita="×10⁻⁶ C|m" scala="1e-6|1"
-   min="0.1|0.1" max="10|5" default="2|1"
-   costanti="k" costanti_valori="8.99e9"
-   formula="k*Q/(r*r)" formula_latex="k\dfrac{\lvert Q\rvert}{r^2}"
-   y_simbolo="E" y_unita="N/C" solo_positivi="true"
-   titolo="Esplora il grafico" punti_min="5" %}
-
-Con $\lvert Q\rvert$ in ascissa (e $r$ fisso), che forma ha il grafico di $E$?
-{% capture _o_mcqgecampoe %}[{"v":"a","t":"Una retta che passa per l'origine"},{"v":"b","t":"Una curva che scende sempre più piano, avvicinandosi all'asse $Q$ senza mai toccarlo"},{"v":"c","t":"Una retta orizzontale: $E$ non dipende da $Q$"},{"v":"d","t":"Una parabola"}]{% endcapture %}
-{% include mcq.html id="mcqgecampoe" opts=_o_mcqgecampoe ok="a" s="$E = k\,\lvert Q\rvert/r^2$: a $r$ fisso, $E$ è direttamente proporzionale a $\lvert Q\rvert$. Carica doppia, campo doppio: i punti stanno su una retta che passa per l'origine." %}
-
-{% include box-ex.html testo="Verifica Subito!" %}
-Nei calcoli usa $k \approx 9\times10^{9}\ \text N\cdot\text m^2/\text C^2$.
-
-{% include scorri.html %}
-{% include scorri-slide.html %}
-{% capture _qCampoE %}[
-{"t":"Il campo elettrico si misura in N/C.","ok":true,"s":"Sì: $E = F/\\lvert q\\rvert$, quindi newton diviso coulomb."},
-{"t":"Il campo elettrico generato da una carica $Q$ dipende dal valore della carica di prova $q$.","ok":false,"s":"No: se raddoppia $q$, raddoppia anche la forza, e il rapporto $E = F/\\lvert q\\rvert$ resta lo stesso. Il campo dipende solo da $Q$ e dalla distanza."},
-{"t":"Se la carica che genera il campo raddoppia, anche il campo raddoppia.","ok":true,"s":"Sì: il campo è direttamente proporzionale a $\\lvert Q\\rvert$."},
-{"t":"Raddoppiando la distanza dalla carica, il campo diventa la metà.","ok":false,"s":"No: il campo è inversamente proporzionale al quadrato della distanza, quindi diventa un quarto."}
-]{% endcapture %}
-{% include quiz.html domande=_qCampoE id="q-campo-e" senza_esempi="true" %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Nella formula $E = k\,\dfrac{\lvert Q\rvert}{r^2}$, che cosa sono $Q$ e $r$?
-{% capture _oSimbE %}[
-{"v":"a","t":"$Q$ è la carica che genera il campo, e $r$ è la distanza fra il centro di $Q$ e il punto in cui calcoliamo il campo"},
-{"v":"b","t":"$Q$ è la carica di prova, e $r$ è la distanza fra la carica di prova e la carica che genera il campo"},
-{"v":"c","t":"$Q$ è la carica che genera il campo, e $r$ è il suo raggio"},
-{"v":"d","t":"$Q$ è la carica totale di tutte le cariche presenti, e $r$ è la distanza media fra loro"}
-]{% endcapture %}
-{% include mcq.html id="mcq-simboli-campo" opts=_oSimbE ok="a" s="Il campo è una proprietà della carica $Q$ che lo genera: nella formula la carica di prova non c'è nemmeno. La distanza $r$ si misura dal centro di $Q$ fino al punto in cui vogliamo conoscere il campo (dove, eventualmente, metteremo una carica di prova)." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-{% include calc-margin.html id="calcEl9" %}
-Una carica $Q = +2\times10^{-6}\ \text C$ è nel vuoto. Quanto vale il campo elettrico a $3\ \text m$ dal suo centro?
-
-{% include fill-multi.html testo="$E =$ [2000|2 000] N/C" s="$E = k\dfrac{\lvert Q\rvert}{r^2} = 9\times10^{9}\cdot\dfrac{2\times10^{-6}}{3^2}\ \text{N/C} = \dfrac{18\times10^{3}}{9}\ \text{N/C} = 2000\ \text{N/C}$." %}
-<div style="clear:both"></div>
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-{% include calc-margin.html id="calcEl10" %}
-In un punto il campo elettrico vale $2000\ \text{N/C}$. Quanto vale la forza su una carica $q = 3\times10^{-6}\ \text C$ posta in quel punto?
-
-{% include fill-multi.html testo="$F =$ [6] $\times10^{-3}\ \text N$" s="Da $E = F/q$ si ricava $F = q\,E = 3\times10^{-6}\ \text C\cdot 2000\ \text{N/C} = 6\times10^{-3}\ \text N$." %}
-<div style="clear:both"></div>
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Un elettrone si trova vicino a una sferetta metallica carica. Vogliamo calcolare la forza che agisce sull'elettrone con la formula $F = \lvert q\rvert\,E$. Che cosa sono, qui, $q$ ed $E$?
-{% capture _oSimbF %}[
-{"v":"a","t":"$q$ è la carica della sferetta, ed $E$ è il campo generato dall'elettrone"},
-{"v":"b","t":"$q$ è la carica dell'elettrone, ed $E$ è il campo generato dall'elettrone stesso"},
-{"v":"c","t":"$q$ è la carica dell'elettrone, ed $E$ è il campo generato dalla sferetta nel punto in cui si trova l'elettrone"},
-{"v":"d","t":"$q$ è la carica della sferetta, ed $E$ è il campo generato dalla sferetta"}
-]{% endcapture %}
-{% include mcq.html id="mcq-simboli-forza" opts=_oSimbF ok="c" s="In $F = \lvert q\rvert E$, $q$ è la carica <em>su cui</em> agisce la forza (qui l'elettrone), ed $E$ è il campo generato dalle <em>altre</em> cariche (qui la sferetta), nel punto in cui si trova $q$. Il campo che una carica genera non agisce mai su sé stessa." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Isola le altre grandezze nella formula del campo elettrico. Per ciascuna, cerca la sequenza più breve di mosse.
-
-{% include invert.html id="inv-campo-e-Q" variabili="E|k|Q|r" etichette="E|k|\lvert Q\rvert|r"
-   sinistra="E" destra="k*Q/r/r" obiettivo="Q" %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-{% include invert.html id="inv-campo-e-r" variabili="E|k|Q|r" etichette="E|k|\lvert Q\rvert|r"
-   sinistra="E" destra="k*Q/r/r" obiettivo="r" radice="1" %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-{% include calc-margin.html id="calcEl11" %}
-Una carica $Q = -4\times10^{-9}\ \text C$ è nel vuoto. Quanto vale il campo elettrico a $20\ \text{cm}$ dal suo centro? Attenzione alle unità di misura!
-
-{% include fill-multi.html testo="Il modulo del campo è $E =$ [900] N/C." s="$r = 20\ \text{cm} = 0{,}2\ \text m$, quindi $E = 9\times10^{9}\cdot\dfrac{4\times10^{-9}}{(0{,}2)^2}\ \text{N/C} = \dfrac{36}{0{,}04}\ \text{N/C} = 900\ \text{N/C}$." %}
-
-{% include fill.html prima="In quel punto, il vettore campo elettrico punta" tipo="drop" opts="verso la carica Q|lontano dalla carica Q" ok="verso la carica Q" dopo="." s="La carica Q è negativa: una carica positiva messa lì verrebbe attratta da lei, quindi il campo punta verso Q." %}
-<div style="clear:both"></div>
-{% include scorri-slide-end.html %}
-{% include scorri-end.html %}
-{% include box-end.html %}
-{% include unisci-end.html %}
-
-
 ## Il principio di sovrapposizione degli effetti
 
 {% include margin-note.html testo="Più di due cariche" %}
-Abbiamo visto il caso della forza elettrica tra due cariche e il caso del campo elettrico generato da una carica sola. Ma noi viviamo in un universo che contiene un numero meravigliosamente enorme di cariche. Come facciamo a trattare la forza tra **più di due** cariche elettriche, e come possiamo trattare il campo elettrico in un punto dello spazio generato da **più di una** carica?
+Finora abbiamo visto la forza elettrica fra due cariche. Ma noi viviamo in un universo che contiene un numero meravigliosamente enorme di cariche. Come facciamo a trattare la forza che agisce su una carica quando attorno a lei ce ne sono **più di una**?
 {% include margin-note-end.html %}
 
 
 {% include box-imp.html testo="Principio di sovrapposizione degli effetti" %}
-In presenza di più cariche vale il <definizione>principio di sovrapposizione degli effetti</definizione>: ogni carica esercita la propria forza, e genera il proprio campo, <u markdown="span">**esattamente come se le altre non ci fossero**</u>. La forza totale su una carica $q$ è la somma *vettoriale* delle singole forze, e il campo totale in un punto è la somma *vettoriale* dei singoli campi:
+In presenza di più cariche vale il <definizione>principio di sovrapposizione degli effetti</definizione>: ogni carica esercita la propria forza <u markdown="span">**esattamente come se le altre non ci fossero**</u>. La forza totale su una carica $q$ è la somma *vettoriale* delle singole forze:
 
-$$\vec F_{tot} = \vec F_1 + \vec F_2 + \dots \qquad\qquad \vec E_{tot} = \vec E_1 + \vec E_2 + \dots$$
+$$\vec F_{tot} = \vec F_1 + \vec F_2 + \dots$$
 
 {% include box-end.html %}
 
-### La somma delle forze
 
 {% include margin-note.html testo="Le forze si sommano come vettori" %}
 Poiché le forze sono vettori, <u markdown="span">per sommarle non basta sommarne i moduli: vanno sommate **come vettori**</u>, con la stessa regola del parallelogramma già vista per la somma di due vettori qualsiasi. L'unica accortezza in più, rispetto al caso gravitazionale, è che ogni singola forza può essere sia repulsiva sia attrattiva, a seconda del segno delle cariche coinvolte. Nel simulatore seguente puoi spostare le cariche e cambiarne valore e segno: guarda come cambiano le due forze su $q$, e la loro somma.
@@ -1569,226 +1342,6 @@ $$
 Prova tu stesso a rinfrescare la regola del parallelogramma, questa volta con le forze elettriche: ricorda che ogni forza può essere repulsiva o attrattiva, a seconda dei segni.
 
 {% include esercizi/parallelogramma-coulomb.html %}
-
-### La somma dei campi
-
-Prova a sommare i campi con il simulatore: sposta le cariche e il punto $P$, e cambiane valore e segno. Ricorda che ogni campo si allontana dalla sua carica, se è positiva, e punta verso di lei, se è negativa.
-
-{% include lab-virtuali/sovrapposizione-lab.html id="sov-campo-elet" tipo="campo" fisica="elet" %}
-
-{% include box-ex.html testo="Verifica Subito!" %}
-{% include scorri.html %}
-{% include scorri-slide.html %}
-Due cariche uguali, entrambe $+Q$, sono a una certa distanza fra loro. Quanto vale il campo elettrico nel punto a metà strada fra le due?
-{% capture _oCE2 %}[
-{"v":"a","t":"zero"},
-{"v":"b","t":"il doppio del campo di una sola carica"},
-{"v":"c","t":"la metà del campo di una sola carica"},
-{"v":"d","t":"uguale al campo di una sola carica"}
-]{% endcapture %}
-{% include mcq.html id="mcq-campo-uguali" opts=_oCE2 ok="a" s="Le due cariche sono alla stessa distanza dal punto medio, quindi generano campi con lo stesso modulo. Ciascuno si allontana dalla propria carica: i due campi hanno versi opposti, e la loro somma è zero. Lo vedi anche nel simulatore delle linee di campo, con due cariche uguali: a metà strada non passa nessuna linea." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-E se le due cariche sono opposte, $+Q$ e $-Q$? Quanto vale il campo nel punto a metà strada?
-{% capture _oCE3 %}[
-{"v":"a","t":"zero, come prima"},
-{"v":"b","t":"il doppio del campo di una sola carica, e punta verso la carica negativa"},
-{"v":"c","t":"il doppio del campo di una sola carica, e punta verso la carica positiva"},
-{"v":"d","t":"uguale al campo di una sola carica"}
-]{% endcapture %}
-{% include mcq.html id="mcq-campo-opposte" opts=_oCE3 ok="b" s="Il campo di $+Q$ si allontana da $+Q$, cioè va verso $-Q$; il campo di $-Q$ punta verso $-Q$. Hanno lo stesso modulo e lo stesso verso: si sommano, e il campo totale è il doppio, diretto verso la carica negativa." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Ora le due cariche sono diverse: $q_1 = +1\ \mu\text C$ e $q_2 = +4\ \mu\text C$, a $3\ \text m$ l'una dall'altra. C'è un punto, sulla retta che le unisce, in cui il campo elettrico totale è nullo? Dove?
-{% capture _oCN1 %}[
-{"v":"a","t":"sì, a metà strada fra le due"},
-{"v":"b","t":"sì, fra le due cariche, a $1\\ \\text m$ da $q_1$"},
-{"v":"c","t":"sì, fra le due cariche, a $1\\ \\text m$ da $q_2$"},
-{"v":"d","t":"no, in nessun punto"}
-]{% endcapture %}
-{% include mcq.html id="mcq-campo-nullo-uguali" opts=_oCN1 ok="b" s="Fra le due cariche i campi hanno versi opposti: ciascuno si allontana dalla propria carica. Perché si annullino devono avere lo stesso modulo, e dato che $q_2$ è quattro volte $q_1$, il punto deve essere più vicino a $q_1$. Il campo va come $1/r^2$: per compensare un fattore $4$ basta una distanza doppia. A $1\ \text m$ da $q_1$ e $2\ \text m$ da $q_2$ i due campi sono uguali, $k\cdot\dfrac{1\ \mu\text C}{(1\ \text m)^2} = k\cdot\dfrac{4\ \mu\text C}{(2\ \text m)^2}$, e la loro somma è zero. Fuori dal segmento, invece, i due campi hanno lo stesso verso e non si annullano mai." %}
-{% include spoiler.html testo="Indizio" %}
-Prova a generare un campo nullo con l'animazione qui sopra.
-{% include spoiler-end.html %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Cambiamo il segno della carica più piccola: $q_1 = -1\ \mu\text C$ e $q_2 = +4\ \mu\text C$, sempre a $3\ \text m$. Adesso dove si annulla il campo?
-{% capture _oCN2 %}[
-{"v":"a","t":"fra le due cariche, a $1\\ \\text m$ da $q_1$, come prima"},
-{"v":"b","t":"fuori dal segmento, dalla parte di $q_2$, a $3\\ \\text m$ da $q_2$"},
-{"v":"c","t":"fuori dal segmento, dalla parte di $q_1$, a $3\\ \\text m$ da $q_1$"},
-{"v":"d","t":"in nessun punto"}
-]{% endcapture %}
-{% include mcq.html id="mcq-campo-nullo-opposte" opts=_oCN2 ok="c" s="Fra le due cariche i campi hanno ora lo stesso verso (quello di $q_2$ si allontana da $q_2$, quello di $q_1$ punta verso $q_1$): si sommano e non possono annullarsi. Bisogna uscire dal segmento, dove i versi sono opposti, e dalla parte della carica più piccola, $q_1$: solo lì si può essere abbastanza lontani da $q_2$ da compensare il fattore $4$. Serve di nuovo una distanza doppia: a $3\ \text m$ da $q_1$ si è a $6\ \text m$ da $q_2$, e $k\cdot\dfrac{1\ \mu\text C}{(3\ \text m)^2} = k\cdot\dfrac{4\ \mu\text C}{(6\ \text m)^2}$." %}
-{% include spoiler.html testo="Indizio" %}
-Prova a generare un campo nullo con l'animazione qui sopra.
-{% include spoiler-end.html %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-{% capture _qCN %}[
-{"t":"Con due cariche dello stesso segno, il campo si annulla in un punto fra le due, più vicino alla carica più piccola.","ok":true,"s":"Sì: fra le due i campi hanno versi opposti, e per avere lo stesso modulo bisogna stare più vicini alla carica più piccola. Se le cariche sono uguali, il punto è proprio a metà."},
-{"t":"Con due cariche opposte e uguali in valore, $+Q$ e $-Q$, c'è un punto della retta che le unisce in cui il campo è nullo.","ok":false,"s":"No: fra le due i campi hanno lo stesso verso e si sommano; fuori dal segmento hanno versi opposti, ma si è sempre più vicini a una delle due cariche, che vince. Il campo si annulla solo all'infinito."},
-{"t":"Con due cariche di segno opposto e valore diverso, il punto in cui il campo è nullo sta fuori dal segmento, dalla parte della carica più grande.","ok":false,"s":"No, dalla parte della più piccola: per compensare la carica più grande bisogna starle più lontani."}
-]{% endcapture %}
-{% include quiz.html domande=_qCN id="q-campo-nullo" senza_esempi="true" %}
-{% include spoiler.html testo="Indizio" %}
-Prova a generare un campo nullo con l'animazione qui sopra.
-{% include spoiler-end.html %}
-{% include scorri-slide-end.html %}
-{% include scorri-end.html %}
-{% include box-end.html %}
-
-## Le linee di campo
-
-{% include margin-note.html testo="Le linee del campo elettrico" %}
-Le linee del campo elettrico si definiscono esattamente come quelle del campo gravitazionale: <u markdown="span">in ogni punto sono tangenti al vettore $\vec E$, e la loro densità misura l'intensità del campo</u>. Anche qui, però, cambia qualcosa.
-{% include margin-note-end.html %}
-
-
-{% capture _rLinee %}Per una carica positiva le linee sono radiali, come quelle di una massa, ma con il verso opposto: escono dalla carica, perché il campo punta lontano da essa. Per una carica negativa le linee sono radiali ed entrano nella carica, proprio come quelle di una massa.{% endcapture %}
-{% include risposta-aperta.html id="ra-prev-linee-e" tipo="prevedi"
-   domanda="Ripensa alle linee del campo gravitazionale di una massa. Come saranno le linee del campo elettrico di una carica positiva? E di una carica negativa?" risposta=_rLinee %}
-
-{% include box-ricorda.html testo="Le linee del campo gravitazionale" %}
-Le linee del campo gravitazionale **entrano** sempre nelle masse, perché $\vec g$ punta sempre verso la massa che lo genera. Con due masse, le linee entrano in entrambe e si piegano nella zona fra le due.
-
-{% include figure/mini-linee-masse.html %}
-{% include box-end.html %}
-
-Verifica la tua previsione con il simulatore, poi prova con due cariche, uguali o opposte. Per confronto, con gli ultimi due pulsanti puoi vedere anche le linee del campo gravitazionale di una massa e di due masse.
-
-{% include lab-virtuali/linee-campo-elettrico-lab.html %}
-
-{% include box-imp.html testo="Le linee del campo elettrico" %}
-- Sono in ogni punto **tangenti** al vettore campo elettrico, e sono più **fitte** dove il campo è più intenso.
-- **Escono** dalle cariche positive ed **entrano** in quelle negative: con una carica positiva e una negativa, le linee vanno dall'una all'altra.
-- Due linee di campo **non si incrociano mai**: in ogni punto il campo ha una sola direzione.
-{% include box-end.html %}
-
-{% include box-ex.html testo="Verifica Subito!" %}
-{% include scorri.html %}
-{% include scorri-slide.html %}
-{% capture _qLinee %}[
-{"t":"Le linee di campo escono dalle cariche positive ed entrano in quelle negative.","ok":true,"s":"Sì: seguono il verso del campo, che si allontana dalle positive e punta verso le negative."},
-{"t":"Dove le linee di campo sono più fitte, il campo è più intenso.","ok":true,"s":"Sì: la densità delle linee misura l'intensità del campo."},
-{"t":"Due linee di campo possono incrociarsi.","ok":false,"s":"No: nel punto d'incrocio il campo dovrebbe avere due direzioni diverse, ma in ogni punto ne ha una sola."}
-]{% endcapture %}
-{% include quiz.html domande=_qLinee id="q-linee-e" senza_esempi="true" %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-{% include figura.html id="lampada-plasma"
-   src="/corsi/gif/plasma-lamp.mp4"
-   didascalia="Una lampada al plasma: prima nessuno la tocca, poi una mano si appoggia sul vetro."
-   larghezza="420px" %}
-
-Al centro della lampada c'è una sfera metallica, collegata a un generatore che la carica moltissimo; tutto attorno, dentro il vetro, c'è un gas a bassa pressione. Il gas si illumina nei punti in cui il campo elettrico è più intenso, lungo dei filamenti.
-{% capture _rPlasma %}Quando nessuno tocca la lampada, la sfera centrale è come una singola carica: le linee di campo partono da lei in tutte le direzioni, come raggi, e i filamenti luminosi le seguono. Per questo la lampada ha la forma di tanti raggi che escono dal centro. Quando appoggiamo un dito sul vetro, il nostro corpo, che è un conduttore collegato a terra, si carica per induzione con segno opposto a quello della sfera. Le linee di campo vanno allora a finire sul dito: lì il campo è molto più intenso, e i filamenti si concentrano tutti verso di lui. (In realtà il generatore cambia il segno della sfera moltissime volte al secondo, ma la forma delle linee di campo resta la stessa.){% endcapture %}
-{% include risposta-aperta.html id="ra-plasma-lamp" tipo="spiega"
-   domanda="Perché i filamenti luminosi hanno quella forma? E perché cambiano, e si concentrano verso il dito, quando si tocca il vetro?" risposta=_rPlasma %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-{% include figura.html id="capelli-linee-di-campo"
-   src="/corsi/immagini/capelli-linee-di-campo.jpeg"
-   didascalia="I capelli di questa ragazza si sono sollevati e allargati in tutte le direzioni."
-   larghezza="360px" %}
-
-La ragazza ha in mano una spazzola. Che ruolo ha avuto la spazzola nel far sollevare i suoi capelli?
-{% capture _oSpazzola %}[
-{"v":"a","t":"Spazzolandoli, li ha caricati per strofinio: tutti i capelli hanno ora carica dello stesso segno"},
-{"v":"b","t":"Spazzolandoli, li ha caricati per strofinio: metà dei capelli è positiva e metà negativa"},
-{"v":"c","t":"Nessuno: la spazzola è un isolante, quindi non può caricare i capelli"},
-{"v":"d","t":"La spazzola è carica e attira i capelli verso di sé"}
-]{% endcapture %}
-{% include mcq.html id="mcq-capelli-spazzola" opts=_oSpazzola ok="a" s="Spazzolandosi, le setole si strofinano contro i capelli, e degli elettroni passano dai capelli alla spazzola, o al contrario, a seconda dei materiali: è un'elettrizzazione per strofinio. I capelli sono stati strofinati tutti allo stesso modo, quindi si caricano tutti con lo stesso segno, mentre la spazzola si carica con il segno opposto. Proprio perché è un isolante, la spazzola si carica facilmente per strofinio. E i capelli non vanno verso la spazzola, ma in tutte le direzioni." %}
-
-Perché i suoi capelli si dispongono proprio in questo modo, a raggiera attorno alla testa?
-{% capture _oRaggiera %}[
-{"v":"a","t":"Perché i capelli carichi si respingono, e ognuno si dispone lungo le linee di campo, che attorno alla testa carica sono radiali"},
-{"v":"b","t":"Perché i capelli carichi si attraggono a vicenda"},
-{"v":"c","t":"Perché la forza peso sui capelli carichi diventa più piccola"},
-{"v":"d","t":"Perché ogni capello è attratto dalla spazzola"}
-]{% endcapture %}
-{% include mcq.html id="mcq-capelli-raggiera" opts=_oRaggiera ok="a" s="I capelli hanno tutti carica dello stesso segno, quindi si respingono e si allontanano il più possibile l'uno dall'altro. Ogni capello, leggero e libero di muoversi, si dispone nella direzione della forza elettrica, cioè lungo le linee di campo: attorno a un corpo carico più o meno tondo, come una testa, le linee sono radiali, come quelle di una singola carica. Succede lo stesso ai bambini dell'animazione all'inizio del capitolo." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Le linee di campo si possono anche rendere visibili. In un piattino si versa un po' di olio e sulla sua superficie si sparge della semolina. Poi si immerge nell'olio un ago collegato a qualcosa di carico. Guarda come si dispongono i granelli.
-
-{% include video.html id="2BvCqXEvdvI" didascalia="Granelli di semolina sull'olio, attorno a un ago elettrizzato." %}
-
-{% capture _rSemolina2 %}La semolina è un isolante, ma nel campo elettrico ogni granello si polarizza: da una parte raccoglie un po' di carica positiva, dall'altra un po' di carica negativa. Un granello polarizzato si comporta come un piccolo ago di una bussola: ruota fino a mettersi nella direzione del campo. In più, l'estremità positiva di un granello attira quella negativa del granello vicino, e così i granelli si mettono in fila, uno dietro l'altro, lungo le linee di campo. L'olio serve a farli muovere facilmente, senza che si attacchino al fondo, e non conduce: così la carica dell'ago non si disperde.{% endcapture %}
-{% include risposta-aperta.html id="ra-spiega-semolina" tipo="spiega"
-   domanda="La semolina non è carica. Perché allora i granelli si allineano lungo le linee di campo? E a che cosa serve l'olio?" risposta=_rSemolina2 %}
-{% include scorri-slide-end.html %}
-{% include scorri-end.html %}
-{% include box-end.html %}
-
-### Il campo fra due lastre piane
-
-{% include margin-note.html testo="Il campo vicino alla superficie di un pianeta è uniforme" %}
-Il campo gravitazionale di un pianeta punta verso il suo centro, e diventa più debole allontanandosi. Eppure, vicino alla superficie, in una regione piccola, le linee di campo che convergono verso il centro sono praticamente parallele, e la distanza dal centro è quasi la stessa ovunque. Il campo si dice <definizione>uniforme</definizione>, poiché ha lo stesso modulo, la stessa direzione e lo stesso verso in ogni punto. Sappiamo infatti che per il campo gravitazionale generato dalla Terra, sulla superficie, in una regione piccola, $\vec g$ è un vettore che punta “verso il basso” e il cui valore è costante e circa pari a $9,8 $ N/kg. 
-{% include margin-note-end.html %}
-
-
-{% include margin-note.html testo="Il campo fra due lastre è uniforme" %}
-Per il campo elettrico c'è un modo semplice per ottenere la stessa situazione: due lastre metalliche piane, parallele e vicine fra loro, cariche con segni opposti. Fra le lastre, <u>lontano dai bordi, il campo è uniforme</u>, e le linee di campo sono segmenti paralleli ed equidistanti, che vanno dalla lastra positiva a quella negativa. Solo vicino ai bordi le linee si incurvano un po'.
-{% include margin-note-end.html %}
-
-{% include lab-virtuali/lastre-3d-lab.html %}
-
-
-Lo vedi nel simulatore: avvicinati alla superficie del pianeta, e guarda come cambiano i vettori del campo. Intanto, a destra, guarda che cosa succede al campo elettrico di una carica positiva e di una negativa quando ciascuna si allarga in una lastra piana.
-
-{% include lab-virtuali/campo-uniforme-lab.html %}
-
-
-{% include box-imp.html testo="Il campo uniforme" %}
-Un campo è **uniforme** se ha lo stesso modulo, la stessa direzione e lo stesso verso in ogni punto: le sue linee di campo sono parallele ed equidistanti.  
-Il campo elettrico è (quasi) uniforme fra due lastre piane parallele cariche con segni opposti, lontano dai bordi: va dalla lastra positiva a quella negativa.
-{% include box-end.html %}
-
-{% include box-ex.html testo="Verifica Subito!" %}
-{% include scorri.html %}
-{% include scorri-slide.html %}
-{% capture _qUnif %}[
-{"t":"In un campo uniforme le linee di campo sono parallele ed equidistanti.","ok":true,"s":"Sì: stessa direzione ovunque vuol dire linee parallele, stessa intensità vuol dire linee ugualmente fitte."},
-{"t":"Fra due lastre cariche, il campo elettrico va dalla lastra negativa a quella positiva.","ok":false,"s":"No: come sempre, le linee di campo escono dalle cariche positive ed entrano in quelle negative."}
-]{% endcapture %}
-{% include quiz.html domande=_qUnif id="q-campo-uniforme" senza_esempi="true" %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Fra due lastre cariche con segni opposti, dove il campo elettrico è più intenso?
-{% capture _oUnif %}[
-{"v":"a","t":"vicino alla lastra positiva"},
-{"v":"b","t":"vicino alla lastra negativa"},
-{"v":"c","t":"a metà strada fra le lastre"},
-{"v":"d","t":"è uguale in tutti i punti (lontano dai bordi)"}
-]{% endcapture %}
-{% include mcq.html id="mcq-campo-uniforme-dove" opts=_oUnif ok="d" s="Fra le lastre il campo è uniforme: stesso modulo, stessa direzione e stesso verso in ogni punto, a qualunque distanza dalle lastre. Cambia solo vicino ai bordi, dove le linee si incurvano." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Una sola lastra piana, molto grande e carica positivamente, genera un campo uniforme da **tutte e due** le parti: perpendicolare alla lastra, e diretto lontano da lei, sia a destra sia a sinistra. Una lastra negativa fa lo stesso, ma con il campo diretto verso di lei.
-
-Ora mettiamo una lastra positiva e, accanto e parallela, una negativa con la stessa quantità di carica. Usa il principio di sovrapposizione: che cosa succede?
-{% capture _oLas1 %}[
-{"v":"a","t":"fra le lastre i due campi hanno lo stesso verso e si sommano; fuori hanno verso opposto e si annullano"},
-{"v":"b","t":"fra le lastre i due campi si annullano; fuori si sommano"},
-{"v":"c","t":"i due campi si sommano dappertutto, dentro e fuori"},
-{"v":"d","t":"i due campi si annullano dappertutto, perché le cariche totali si compensano"}
-]{% endcapture %}
-{% include mcq.html id="mcq-lastre-opposte" opts=_oLas1 ok="a" s="Fra le lastre il campo della lastra positiva si allontana da lei, quindi punta verso la negativa; quello della lastra negativa punta verso di lei, cioè nello stesso verso. I due campi si sommano. Fuori, per esempio a sinistra della lastra positiva, il campo della positiva punta a sinistra (lontano da lei), quello della negativa punta a destra (verso di lei): stesso modulo, verso opposto, e si annullano. Ecco perché il campo uniforme sta tutto fra le lastre." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html %}
-Adesso le due lastre sono cariche **tutte e due positivamente**, con la stessa quantità di carica. Ragiona come prima, disegnando su un foglio le frecce dei due campi a sinistra, in mezzo e a destra delle lastre. Che campo trovi?
-{% capture _oLas2 %}[
-{"v":"a","t":"lo stesso di prima: uniforme fra le lastre, nullo fuori"},
-{"v":"b","t":"nullo fra le lastre; fuori, il campo è il doppio di quello di una lastra sola, e si allontana dalle lastre"},
-{"v":"c","t":"doppio fra le lastre e doppio anche fuori"},
-{"v":"d","t":"nullo dappertutto"}
-]{% endcapture %}
-{% include mcq.html id="mcq-lastre-uguali" opts=_oLas2 ok="b" s="In mezzo, il campo della lastra di sinistra punta verso destra (lontano da lei), quello della lastra di destra punta verso sinistra (lontano da lei): stesso modulo, verso opposto, e si annullano. Fuori, per esempio a destra di tutte e due, entrambi i campi puntano verso destra, lontano dalle lastre, e si sommano. È il contrario di quello che succede con le lastre di segno opposto: una carica di prova messa fra due lastre uguali non sente nessuna forza." %}
-{% include scorri-slide-end.html %}
-{% include scorri-end.html %}
-{% include box-end.html %}
 
 
 ### Schema riassuntivo
@@ -1860,6 +1413,29 @@ D'inverno cammini sulla moquette con le scarpe di gomma, poi tocchi la maniglia 
 {% include mcq.html id="rie-mcq-maniglia" opts=_o ok="a" s="Lo strofinio fra le scarpe e la moquette sposta elettroni: tu ti carichi, e le suole di gomma, isolanti, impediscono alla carica di scendere a terra. Il metallo della maniglia è un conduttore: appena lo tocchi, la carica passa di colpo, ed è la scossa. Nessuna carica viene creata: si sposta soltanto." %}
 {% include ex-end.html %}
 
+{% include ex.html diff=1 %}
+Descrivi com'è fatto un atomo: dove si trovano protoni, neutroni ed elettroni, e che carica ha ciascuno. Perché, quando un corpo si elettrizza, a spostarsi sono solo gli elettroni?
+{% capture _r %}Al centro dell'atomo c'è il nucleo, piccolissimo rispetto all'atomo, che contiene i protoni, con carica $+e$, e i neutroni, senza carica. Attorno al nucleo si muovono gli elettroni, con carica $-e$, uguale e opposta a quella del protone, e una massa circa $1800$ volte più piccola. I protoni sono legati saldamente nel nucleo, all'interno dell'atomo; gli elettroni più esterni, invece, sono meno legati e possono essere strappati via, o passare da un corpo all'altro. Per questo un corpo si carica negativamente quando acquista elettroni, positivamente quando li perde.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-atomo" tipo="spiega" domanda="Scrivi la tua risposta." risposta=_r %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+Vero o falso?
+
+{% include tf.html q="In un sistema isolato la carica elettrica totale resta sempre la stessa." ok=true s="Sì: è il principio di conservazione della carica. Le cariche si spostano da un corpo all'altro, ma non si creano e non si distruggono." %}
+{% include tf.html q="Un corpo neutro non contiene cariche elettriche." ok=false s="No: ne contiene moltissime, ma tante positive quante negative, e le loro cariche si compensano." %}
+{% include tf.html q="Un isolante non si può elettrizzare." ok=false s="No: si elettrizza benissimo per strofinio. Solo che la carica resta ferma nel punto in cui si è formata, invece di distribuirsi su tutto il corpo." %}
+{% include tf.html q="Se tocchi con la mano una sfera metallica carica, la sfera si scarica." ok=true s="Sì: il corpo umano è un conduttore, e attraverso di te la carica in eccesso scende a terra." %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+{% include calc-margin.html id="calcElR34" %}
+Quanti elettroni bisogna aggiungere a un corpo neutro per dargli una carica di $-1\ \text C$?
+
+{% include fill-multi.html testo="$n =$ [6,25|6.25] $\times10^{k}$ elettroni, con $k =$ [18]" s="$n = \dfrac{1\ \text C}{1{,}6\times10^{-19}\ \text C} = 6{,}25\times10^{18}$: più di sei miliardi di miliardi di elettroni. Un coulomb è una carica enorme: nell'elettrostatica di tutti i giorni si incontrano cariche di milionesimi o di miliardesimi di coulomb." %}
+<div style="clear:both"></div>
+{% include ex-end.html %}
+
 {% include ex.html diff=2 %}
 {% include calc-margin.html id="calcElR1" %}
 Un corpo ha una carica di $-3{,}2\times10^{-18}\ \text C$. Quanti elettroni ha in più rispetto ai protoni?
@@ -1914,6 +1490,56 @@ Nelle giornate umide gli esperimenti di elettrizzazione per strofinio riescono m
 {% include risposta-aperta.html id="ra-rie-umido" tipo="spiega" domanda="Spiegalo con le tue parole, usando la differenza fra conduttori e isolanti." risposta=_r %}
 {% include ex-end.html %}
 
+{% include ex.html diff=2 %}
+Che differenza c'è fra un conduttore e un isolante? Spiegala a livello microscopico, cioè parlando di quello che fanno gli elettroni, e fai due esempi di ciascuno.
+{% capture _r %}In un conduttore alcune cariche sono libere di muoversi in tutto il corpo: nei metalli sono gli elettroni più esterni di ogni atomo, che non restano legati al proprio atomo, nell'acqua salata sono gli ioni. Se una carica arriva in un punto del conduttore, si distribuisce in tutto il corpo. In un isolante, invece, gli elettroni restano legati ai propri atomi e non possono spostarsi da una parte all'altra del corpo: la carica resta dove si è formata. Conduttori: rame, alluminio, corpo umano, acqua salata. Isolanti: vetro, plastica, gomma, legno secco.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-conduttori" tipo="spiega" domanda="Scrivi la tua risposta." risposta=_r %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Strofini un palloncino sul maglione e lo avvicini al muro: il palloncino resta attaccato, anche se il muro è neutro. Perché?
+{% capture _r %}Strofinandolo sulla lana, il palloncino si carica negativamente. Avvicinandolo al muro, che è un isolante, le cariche del muro non possono spostarsi lungo il muro, ma dentro ogni molecola gli elettroni vengono respinti un poco: il muro si polarizza. La superficie del muro più vicina al palloncino diventa leggermente positiva, quella più lontana leggermente negativa. Le cariche positive sono più vicine al palloncino di quelle negative, quindi l'attrazione è più forte della repulsione, e il palloncino resta attaccato, anche se il muro nel complesso è neutro.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-palloncino-muro" tipo="spiega" domanda="Spiegalo usando la polarizzazione, e fai un disegno con le cariche del palloncino e del muro." risposta=_r %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Avviciniamo una bacchetta carica a un conduttore neutro e poi a un isolante neutro. Che differenza c'è fra le due polarizzazioni?
+{% capture _o %}[
+{"v":"a","t":"nel conduttore gli elettroni liberi si spostano da un capo all'altro del corpo; nell'isolante le cariche si spostano appena un poco, dentro ciascuna molecola"},
+{"v":"b","t":"il conduttore si carica, l'isolante resta neutro"},
+{"v":"c","t":"il conduttore si polarizza, l'isolante no"},
+{"v":"d","t":"nessuna: in entrambi i corpi gli elettroni attraversano tutto il corpo"}
+]{% endcapture %}
+{% include mcq.html id="rie-mcq-polarizzazioni" opts=_o ok="a" s="Si polarizzano entrambi, e restano entrambi neutri. Nel conduttore le cariche libere attraversano tutto il corpo, e la separazione delle cariche è netta; nell'isolante ogni molecola si deforma appena, e l'effetto è più debole, ma basta ad attirare pezzetti di carta o a far restare attaccato un palloncino al muro." %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Un compagno scrive: *«Strofinando una bacchetta di vetro con un panno di seta, il vetro si carica positivamente perché la seta gli cede dei protoni.»*
+
+{% capture _r %}I protoni sono legati nei nuclei degli atomi e non passano da un corpo all'altro: a spostarsi sono solo gli elettroni. Il vetro si carica positivamente perché <em>perde</em> elettroni, che passano alla seta; la seta, che li acquista, si carica negativamente, con una carica uguale e opposta, perché la carica totale si conserva.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-err-protoni" tipo="errore" domanda="Dov'è l'errore? Correggi la frase." risposta=_r %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Tre sfere metalliche identiche hanno cariche $A = +8\ \text{nC}$, $B = -2\ \text{nC}$ e $C = 0$. Facciamo toccare $A$ e $B$ e le separiamo; poi facciamo toccare $B$ e $C$ e le separiamo. Quanto vale alla fine la carica di ciascuna sfera?
+
+{% include fill-multi.html testo="$A =$ [3|+3] nC, $B =$ [1,5|1.5|+1,5|+1.5] nC, $C =$ [1,5|1.5|+1,5|+1.5] nC" s="Al primo contatto la carica totale $+8 - 2 = +6\ \text{nC}$ si divide a metà: $A$ e $B$ hanno $+3\ \text{nC}$ ciascuna. Al secondo contatto $B$ e $C$ si dividono $+3\ \text{nC}$: $+1{,}5\ \text{nC}$ ciascuna. Controllo: $3 + 1{,}5 + 1{,}5 = 6\ \text{nC}$, la stessa carica totale dell'inizio." %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+{% include calc-margin.html id="calcElR35" %}
+Un corpo neutro acquista una carica di $-1{,}6\ \mu\text C$. Quanti elettroni ha acquistato? Di quanto è aumentata la sua massa? (La massa di un elettrone è $9{,}1\times10^{-31}\ \text{kg}$.)
+
+{% include fill-multi.html testo="$n =$ [1] $\times10^{13}$ elettroni; $\Delta m =$ [9,1|9.1] $\times10^{-18}$ kg" s="$n = \dfrac{1{,}6\times10^{-6}\ \text C}{1{,}6\times10^{-19}\ \text C} = 1\times10^{13}$ elettroni, e $\Delta m = 1\times10^{13}\cdot 9{,}1\times10^{-31}\ \text{kg} = 9{,}1\times10^{-18}\ \text{kg}$. Diecimila miliardi di elettroni, eppure la massa non cambia in modo misurabile." %}
+<div style="clear:both"></div>
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+I camion che trasportano carburante, prima di scaricarlo in un distributore, vengono collegati a terra con un cavo metallico. A che cosa serve?
+{% capture _r %}Durante il viaggio lo strofinio fra il carburante e la cisterna, e fra la cisterna e l'aria, può elettrizzare il camion; le gomme sono isolanti, quindi la carica non scende a terra e resta sul camion. Se il camion carico toccasse il tubo del distributore, la carica potrebbe passare di colpo con una scintilla, pericolosissima vicino ai vapori di carburante. Il cavo metallico è un conduttore: collega il camion alla Terra e lascia scorrere via la carica in eccesso, lentamente e senza scintille, prima che si comincino a maneggiare i tubi.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-messa-terra" tipo="spiega" domanda="Spiegalo usando la differenza fra conduttori e isolanti." risposta=_r %}
+{% include ex-end.html %}
+
 {% include ex.html diff=3 %}
 Due sfere metalliche neutre, $A$ e $B$, si toccano. Avviciniamo una bacchetta negativa alla sfera $A$, senza toccarla. Poi, con la bacchetta ancora vicina, separiamo le due sfere, e solo alla fine allontaniamo la bacchetta.
 
@@ -1928,6 +1554,18 @@ Hai tre sfere metalliche identiche: una ha carica $Q$, le altre due sono neutre.
 {% include risposta-aperta.html id="ra-rie-tre-sfere" tipo="spiega"
    domanda="Descrivi la sequenza di contatti, indicando dopo ogni passaggio la carica di ciascuna sfera."
    risposta=_r %}
+{% include ex-end.html %}
+
+{% include ex.html diff=3 %}
+Hai una sfera metallica neutra su un sostegno isolante e una bacchetta carica negativamente. Descrivi, passo per passo, come caricare la sfera positivamente senza toccarla con la bacchetta.
+{% capture _r %}1. Avvicino la bacchetta negativa alla sfera, senza toccarla: gli elettroni liberi della sfera sono respinti e si spostano dalla parte opposta. La sfera è polarizzata, ma ancora neutra. 2. Tenendo la bacchetta vicina, collego a terra la parte lontana della sfera, per esempio toccandola con un dito: gli elettroni respinti scendono a terra. 3. Sempre con la bacchetta vicina, stacco il collegamento a terra: gli elettroni non possono più tornare. 4. Solo adesso allontano la bacchetta: alla sfera mancano degli elettroni, che si ridistribuiscono, e la sfera resta carica positivamente, con il segno opposto a quello della bacchetta. Se allontanassi la bacchetta prima di staccare la terra, gli elettroni risalirebbero e la sfera tornerebbe neutra.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-induzione" tipo="spiega" domanda="Per ogni passaggio fai un disegno con la distribuzione delle cariche sulla sfera." risposta=_r %}
+{% include ex-end.html %}
+
+{% include ex.html diff=3 %}
+Un elettroscopio è scarico. Descrivi che cosa succede alle foglioline, e perché, in queste tre situazioni, una dopo l'altra: (a) avvicini alla sferetta, senza toccarla, una bacchetta carica positivamente; (b) tocchi la sferetta con la bacchetta; (c) allontani la bacchetta.
+{% capture _r %}(a) La bacchetta positiva attira gli elettroni verso la sferetta, lontano dalle foglioline: le foglioline restano con un eccesso di carica positiva, si respingono e si aprono, anche se l'elettroscopio nel complesso è neutro (polarizzazione). (b) Toccando, alcuni elettroni passano dall'elettroscopio alla bacchetta: l'elettroscopio si carica positivamente per contatto, e le foglioline restano aperte. (c) Allontanando la bacchetta, la carica positiva dell'elettroscopio si ridistribuisce su tutto il conduttore, foglioline comprese: le foglioline restano aperte, perché ora l'elettroscopio è davvero carico.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-elettroscopio" tipo="spiega" domanda="Scrivi la tua risposta." risposta=_r %}
 {% include ex-end.html %}
 
 ### La forza elettrica
@@ -2020,6 +1658,20 @@ Luca deve calcolare la forza fra due cariche di $2\ \text{nC}$ e $3\ \text{nC}$ 
 <div style="clear:both"></div>
 {% include ex-end.html %}
 
+{% include ex.html diff=2 %}
+La costante di Coulomb $k$ dipende dal materiale in cui sono immerse le cariche. Perché? In quale caso $k$ ha il valore più grande, e perché?
+{% capture _r %}Il materiale è pieno di cariche, che risentono delle due cariche immerse: si polarizza, e attorno a ciascuna carica si raccoglie carica di segno opposto, che in parte la scherma. Vista da lontano, ogni carica sembra più piccola, e la forza fra le due diminuisce: è come se, nella legge di Coulomb, $k$ fosse più piccola. Più il materiale si polarizza, più $k$ è piccola. Il valore più grande, $k = 8{,}99\times10^{9}\ \text N\cdot\text m^2/\text C^2$, lo ha nel vuoto, perché nel vuoto non c'è niente che possa polarizzarsi e schermare le cariche.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-k-materiale" tipo="spiega" domanda="Scrivi la tua risposta." risposta=_r %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+{% include calc-margin.html id="calcElR36" %}
+Due cariche nel vuoto si respingono con una forza di $0{,}8\ \text N$. Immerse in un liquido, alla stessa distanza, si respingono con una forza di $0{,}01\ \text N$. Quante volte la costante di Coulomb del liquido è più piccola di quella del vuoto? Guardando la tabella, di quale liquido potrebbe trattarsi?
+
+{% include fill-multi.html testo="$k$ è [80] volte più piccola che nel vuoto" s="Le cariche e la distanza sono le stesse, quindi la forza cambia solo perché cambia $k$: $\dfrac{0{,}8\ \text N}{0{,}01\ \text N} = 80$. Nel liquido $k$ è $80$ volte più piccola, cioè $k \approx \dfrac{9\times10^{9}}{80}\ \text N\cdot\text m^2/\text C^2 \approx 1{,}1\times10^{8}\ \text N\cdot\text m^2/\text C^2$: è l'acqua." %}
+<div style="clear:both"></div>
+{% include ex-end.html %}
+
 {% include ex.html diff=3 %}
 {% include calc-margin.html id="calcElR6" %}
 Fra due protoni agiscono sia la forza elettrica sia quella gravitazionale. Quante volte la prima è più grande della seconda? (Usa $G = 6{,}67\times10^{-11}\ \text N\cdot\text m^2/\text{kg}^2$.)
@@ -2045,129 +1697,3 @@ Una carica $+q$ è nel punto $x = 0$, una carica $+4q$ nel punto $x = 3\ \text m
 {% include ex-sol.html %}
 Nel punto $x$ le due forze devono avere lo stesso modulo: $k\dfrac{q\,Q}{x^2} = k\dfrac{4q\,Q}{(3-x)^2}$. La carica $Q$ si semplifica, e quindi la risposta non dipende né dal suo valore né dal suo segno: $(3-x)^2 = 4x^2$, cioè $3 - x = 2x$, e $x = 1\ \text m$. Ha senso: il punto è più vicino alla carica più piccola.
 {% include ex-sol-end.html %}
-
-### Il campo elettrico
-
-{% include ex.html diff=1 %}
-Trascina ciascuna grandezza nella colonna giusta.
-
-{% capture _s %}[
-{"t":"forza","c":0},{"t":"campo elettrico","c":0},{"t":"accelerazione","c":0},{"t":"velocità","c":0},
-{"t":"carica","c":1},{"t":"massa","c":1},{"t":"energia cinetica","c":1},{"t":"tempo","c":1}
-]{% endcapture %}
-{% include sort.html id="rie-sort-vett" dati=_s col0="Grandezze vettoriali" col1="Grandezze scalari" %}
-{% include ex-end.html %}
-
-{% include ex.html diff=1 %}
-Collega ciascuna grandezza alla sua formula e alla sua unità di misura.
-
-{% capture _d %}[
-{"l":"Forza fra due cariche","m":"$k\\,\\dfrac{|q_1 q_2|}{r^2}$","r":"N"},
-{"l":"Campo elettrico","m":"$k\\,\\dfrac{|Q|}{r^2}$","r":"N/C"},
-{"l":"Carica di un corpo","m":"$n\\,e$","r":"C"}
-]{% endcapture %}
-{% include match.html id="rie-match-formule" dati=_d col1="Grandezza" col2="Formula" col3="Unità" %}
-{% include ex-end.html %}
-
-{% include ex.html diff=1 %}
-{% include frayer.html id="rie-frayer-campo" termine="Campo elettrico" %}
-{% include ex-end.html %}
-
-{% include ex.html diff=1 %}
-Vero o falso?
-
-{% include tf.html q="Le linee di campo escono dalle cariche negative." ok=false s="No: escono dalle cariche positive ed entrano in quelle negative." %}
-{% include tf.html q="Dove le linee di campo sono più fitte, il campo è più intenso." ok=true s="Sì: la densità delle linee misura l'intensità del campo." %}
-{% include tf.html q="Il campo elettrico in un punto dipende dalla carica di prova che ci mettiamo." ok=false s="No: raddoppiando la carica di prova raddoppia la forza, e il rapporto E = F/|q| resta lo stesso." %}
-{% include ex-end.html %}
-
-{% include ex.html diff=1 %}
-{% include calc-margin.html id="calcElR8" %}
-Quanto vale il campo elettrico a $2\ \text m$ da una carica $Q = +8\times10^{-6}\ \text C$? Verso dove punta?
-
-{% include fill-multi.html testo="$E =$ [18000|18 000] N/C" s="$E = k\dfrac{\lvert Q\rvert}{r^2} = 9\times10^{9}\cdot\dfrac{8\times10^{-6}}{4}\ \text{N/C} = 18\,000\ \text{N/C}$." %}
-
-{% include fill.html prima="Il campo punta" tipo="drop" opts="verso la carica|lontano dalla carica" ok="lontano dalla carica" dopo="." s="La carica è positiva: una carica positiva messa lì ne sarebbe respinta." %}
-<div style="clear:both"></div>
-{% include ex-end.html %}
-
-{% include ex.html diff=2 %}
-Ricava l'unità di misura del campo elettrico in due modi diversi: dalla definizione $E = F/q$, e dalla formula del modulo $E = k\,\dfrac{\lvert Q\rvert}{r^2}$, sapendo che $k$ si misura in $\text N\cdot\text m^2/\text C^2$.
-
-{% capture _u %}[
-{"p":"Unità di E, ricavata da E = F/q","c":"N/C"},
-{"p":"Unità di E, ricavata da E = k·|Q|/r² (k in N·m²/C²)","c":"N/C"}
-]{% endcapture %}
-{% include unitbuild.html id="rie-ub-campo" domande=_u palette="N|C|V|m|J|·|/" soggetto="E" %}
-{% include ex-sol.html %}
-Da $E = F/q$ l'unità è N/C. Dalla formula del modulo: $\dfrac{\text N\cdot\text m^2}{\text C^2}\cdot\dfrac{\text C}{\text m^2} = \dfrac{\text N}{\text C}$: le due strade danno, come deve essere, la stessa unità.
-{% include ex-sol-end.html %}
-
-{% include ex.html diff=2 %}
-{% include calc-margin.html id="calcElR20" %}
-In un punto dello spazio, una carica di prova $q = 2\times10^{-9}\ \text C$ subisce una forza di $6\times10^{-5}\ \text N$. Quanto vale il campo elettrico in quel punto? E quale forza subirebbe, nello stesso punto, una carica di $5\times10^{-9}\ \text C$?
-
-{% include fill-multi.html testo="$E =$ [3] $\times10^{4}$ N/C; $F =$ [1,5|1.5] $\times10^{-4}$ N" s="$E = \dfrac{F}{q} = \dfrac{6\times10^{-5}}{2\times10^{-9}}\ \text{N/C} = 3\times10^{4}\ \text{N/C}$. Il campo non dipende dalla carica di prova, quindi sulla nuova carica la forza è $F = q\,E = 5\times10^{-9}\cdot3\times10^{4}\ \text N = 1{,}5\times10^{-4}\ \text N$." %}
-<div style="clear:both"></div>
-{% include ex-end.html %}
-
-{% include ex.html diff=2 %}
-Due cariche $+Q$ uguali sono a una certa distanza. Quanto vale il campo elettrico nel punto a metà strada? E se una delle due cariche fosse $-Q$?
-{% capture _o %}[
-{"v":"a","t":"zero in entrambi i casi"},
-{"v":"b","t":"zero con due cariche uguali; il doppio del campo di una sola carica, diretto verso $-Q$, con cariche opposte"},
-{"v":"c","t":"il doppio del campo di una sola carica in entrambi i casi"},
-{"v":"d","t":"il doppio con cariche uguali, zero con cariche opposte"}
-]{% endcapture %}
-{% include mcq.html id="rie-mcq-meta" opts=_o ok="b" s="Con due cariche uguali, a metà strada i due campi hanno lo stesso modulo e versi opposti, e si annullano. Con $+Q$ e $-Q$ puntano tutti e due verso $-Q$ (lontano dalla positiva, verso la negativa) e si sommano." %}
-{% include ex-end.html %}
-
-{% include ex.html diff=2 %}
-A $1\ \text m$ da una carica $Q$ il campo vale $E$. A quale distanza dalla carica il campo vale $E/4$?
-{% capture _o %}[
-{"v":"a","t":"$4\\ \\text m$"},
-{"v":"b","t":"$2\\ \\text m$"},
-{"v":"c","t":"$16\\ \\text m$"},
-{"v":"d","t":"$0{,}5\\ \\text m$"}
-]{% endcapture %}
-{% include mcq.html id="rie-mcq-E-quarto" opts=_o ok="b" s="Il campo va come $1/r^2$: per dividerlo per $4$ basta raddoppiare la distanza, perché $2^2 = 4$." %}
-{% include ex-end.html %}
-
-{% include ex.html diff=2 %}
-{% include def-compare.html id="rie-dc-campo"
-   testo="Il campo elettrico in un punto è…"
-   link="#il-vettore-campo-elettrico"
-   label="Confronta con il paragrafo sul vettore campo elettrico" %}
-{% include ex-end.html %}
-
-{% include ex.html diff=2 %}
-Dalla formula del modulo del campo, $E = k\,\dfrac{Q}{r^2}$, isola $r$: ti servirà per trovare a quale distanza da una carica il campo ha un certo valore.
-
-{% include invert.html id="rie-inv-campo-r" variabili="E|k|Q|r" sinistra="E" destra="k*Q/r/r" obiettivo="r" radice="1" %}
-{% include ex-end.html %}
-
-{% include ex.html diff=3 %}
-{% include calc-margin.html id="calcElR9" %}
-Una carica $+Q$ è nel punto $x = 0$ e una carica $+9Q$ nel punto $x = 4\ \text m$. In quale punto fra le due il campo elettrico è zero?
-
-{% include num.html id="rieNumCampoZero" valore="1" unit="m" tol="2" %}
-<div style="clear:both"></div>
-{% include ex-sol.html %}
-I due campi hanno versi opposti; devono avere lo stesso modulo: $k\dfrac{Q}{x^2} = k\dfrac{9Q}{(4-x)^2}$, cioè $(4-x)^2 = 9x^2$, $4 - x = 3x$, $x = 1\ \text m$.
-{% include ex-sol-end.html %}
-
-{% include ex.html diff=3 %}
-{% include calc-margin.html id="calcElR21" %}
-Una carica $Q_1 = +4\times10^{-9}\ \text C$ si trova $3\ \text m$ a sinistra di un punto $P$, e una carica $Q_2 = +3\times10^{-9}\ \text C$ si trova $3\ \text m$ sotto $P$. Quanto vale il modulo del campo elettrico totale in $P$?
-
-{% include num.html id="rieNumCampoPerp" valore="5" unit="N/C" tol="2" %}
-<div style="clear:both"></div>
-{% include ex-sol.html %}
-$E_1 = 9\times10^{9}\cdot\dfrac{4\times10^{-9}}{9}\ \text{N/C} = 4\ \text{N/C}$, verso destra; $E_2 = 9\times10^{9}\cdot\dfrac{3\times10^{-9}}{9}\ \text{N/C} = 3\ \text{N/C}$, verso l'alto. I due vettori sono perpendicolari: il parallelogramma è un rettangolo, e il campo totale è la sua diagonale, $E = \sqrt{4^2 + 3^2}\ \text{N/C} = 5\ \text{N/C}$.
-{% include ex-sol-end.html %}
-
-{% include ex.html diff=3 %}
-Perché due linee di campo elettrico non si incrociano mai? E perché in un campo uniforme sono parallele ed equidistanti?
-{% capture _r %}In ogni punto il campo elettrico è un solo vettore, con una sola direzione: se due linee si incrociassero, nel punto d'incrocio il campo avrebbe due direzioni diverse. In un campo uniforme il vettore ha la stessa direzione dappertutto, quindi le linee sono parallele; e ha lo stesso modulo dappertutto, quindi le linee sono ugualmente fitte, cioè equidistanti.{% endcapture %}
-{% include risposta-aperta.html id="ra-rie-linee" tipo="spiega" domanda="Spiegalo con le tue parole." risposta=_r %}
-{% include ex-end.html %}

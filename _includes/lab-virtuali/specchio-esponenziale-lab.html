@@ -1,0 +1,170 @@
+{% comment %}
+Il grafico di y = (1/n)^x = n^(-x) come specchio di y = n^x rispetto all'asse y.
+Uno slider sceglie la base fra 1/2, 1/3, …, 1/8 (cioè n da 2 a 8, passo 1); la
+curva tratteggiata ha la base capovolta, n. L'immagine fissa è il grafico di
+y = (1/n)^x, in blu, con i punti per x = -3, -2, -1, 0, 1 (quelli
+che stanno nel riquadro), il grafico di y = n^x tratteggiato in arancione con i
+punti simmetrici, e i trattini grigi che uniscono ogni coppia di punti
+simmetrici (alla stessa altezza). L'asintoto y = 0 è tratteggiato in viola,
+con il commento fisso «si avvicina a zero senza mai raggiungerlo: y = 0 è un
+asintoto orizzontale» e una freccia verso la coda di destra.
+Mentre lo studente sposta lo slider (e per 5 secondi dopo l'ultimo movimento)
+compaiono delle frecce, che si muovono con la curva: quando la base diventa più
+piccola (slider verso destra), sui punti con x < 0 la curva blu «si alza», sul
+punto con x = 1 «si abbassa», il punto (0;1) «resta fermo», e la curva
+«decresce più rapidamente»; quando la base diventa più grande, le scritte
+opposte. All'apertura, con la base 1/2, le frecce non ci sono.
+Il pulsante «Specchia» mostra come si costruisce il grafico blu: una copia di
+y = n^x si ribalta lentamente attorno all'asse y (evidenziato come uno
+specchio), e ogni punto (x; n^x) scorre orizzontalmente fino a (-x; n^x).
+Nel codice la variabile a è il denominatore n della base.
+Assi fissi: x da -4 a 4, y da 0 a 10. Nessun parametro.
+In stampa resta l'immagine fissa con la base 1/2, senza frecce.
+{% endcomment %}
+<div class="spe-widget" id="spe-esp">
+  <svg class="spe-svg" viewBox="0 0 540 330" role="img" aria-label="Il grafico di y uguale a un mezzo alla x, con quello di y uguale a 2 alla x tratteggiato: sono simmetrici rispetto all'asse y. Con lo slider si sceglie la base, da un mezzo a un ottavo"></svg>
+  <div class="spe-ctrl">
+    <label for="spe-a">base</label>
+    <input type="range" id="spe-a" min="2" max="8" step="1" value="2">
+    <span class="spe-val">1/2</span>
+    <button type="button" class="spe-go">Specchia ⇆</button>
+  </div>
+</div>
+<style>
+.spe-widget { margin: .6rem auto; max-width: 540px; }
+.spe-svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.spe-ctrl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; margin-top: .3rem; }
+.spe-ctrl input { width: min(50%, 240px); accent-color: #2563eb; }
+.spe-val { font-weight: 700; color: #2563eb; min-width: 2.2rem; font-size: 1.1rem; }
+.spe-go { border: 1px solid #2563eb; background: #2563eb; color: #fff; border-radius: 6px; padding: .2rem .8rem; cursor: pointer; font: inherit; font-weight: 600; }
+.spe-go:disabled { opacity: .5; cursor: default; }
+@media print { .spe-ctrl { display: none; } }
+</style>
+<script>
+(function(){
+  var W = document.getElementById('spe-esp'); if (!W) return;
+  var svg = W.querySelector('svg'), sl = W.querySelector('input'), out = W.querySelector('.spe-val'), go = W.querySelector('.spe-go');
+  var NS = 'http://www.w3.org/2000/svg', L = 40, R = 510, T = 20, B = 300, xmin = -4, xmax = 4, ymax = 10;
+  var CA = '#c2410c', CB = '#2563eb', CF = '#1d4ed8', CP = '#0e7490', CV = '#7c3aed';
+  function X(x) { return L + (x - xmin) / (xmax - xmin) * (R - L); }
+  function Y(y) { return B - y / ymax * (B - T); }
+  function el(n, at, txt, par) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; (par || svg).appendChild(e); return e; }
+  // testo con un bordo bianco, che resta leggibile anche sopra le curve
+  function scritta(x, y, s, col, anchor, extra, par) {
+    var at = { x: x, y: y, 'font-size': 14, fill: col, 'text-anchor': anchor || 'start', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' };
+    for (var k in (extra || {})) at[k] = extra[k];
+    return el('text', at, s, par);
+  }
+  function freccia(x1, y1, x2, y2, c, par) {
+    var an = Math.atan2(y2 - y1, x2 - x1), h = 8;
+    el('line', { x1: x1, y1: y1, x2: x2 - h * .7 * Math.cos(an), y2: y2 - h * .7 * Math.sin(an), stroke: c, 'stroke-width': 2, 'stroke-linecap': 'round' }, undefined, par);
+    el('path', { d: 'M' + x2 + ',' + y2 + ' L' + (x2 - h * Math.cos(an) + h * .55 * Math.sin(an)) + ',' + (y2 - h * Math.sin(an) - h * .55 * Math.cos(an))
+      + ' L' + (x2 - h * Math.cos(an) - h * .55 * Math.sin(an)) + ',' + (y2 - h * Math.sin(an) + h * .55 * Math.cos(an)) + ' z', fill: c }, undefined, par);
+  }
+  // parte fissa: griglia, specchio, assi, tacche
+  for (var k = -4; k <= 4; k++) el('line', { x1: X(k), y1: T, x2: X(k), y2: B, stroke: '#eef2f7' });
+  for (var k = 1; k <= 10; k++) el('line', { x1: L, y1: Y(k), x2: R, y2: Y(k), stroke: '#eef2f7' });
+  var x0 = X(0);
+  var specchio = el('line', { x1: x0, y1: T, x2: x0, y2: B, stroke: CP, 'stroke-width': 10, opacity: 0 });
+  el('line', { x1: L - 6, y1: B, x2: R + 12, y2: B, stroke: '#334155', 'stroke-width': 1.6 });
+  el('path', { d: 'M' + (R + 16) + ',' + B + ' l-9,-4.5 v9 z', fill: '#334155' });
+  el('line', { x1: x0, y1: B + 6, x2: x0, y2: T - 8, stroke: '#334155', 'stroke-width': 1.6 });
+  el('path', { d: 'M' + x0 + ',' + (T - 12) + ' l-4.5,9 h9 z', fill: '#334155' });
+  el('text', { x: R + 14, y: B - 8, 'font-size': 15, 'font-style': 'italic', 'text-anchor': 'end', fill: '#334155' }, 'x');
+  el('text', { x: x0 + 9, y: T - 2, 'font-size': 15, 'font-style': 'italic', fill: '#334155' }, 'y');
+  for (var k = -4; k <= 4; k++) if (k) el('text', { x: X(k), y: B + 19, 'font-size': 14, 'text-anchor': 'middle', fill: '#334155' }, String(k).replace('-', '−'));
+  for (var k = 2; k <= 10; k += 2) el('text', { x: x0 - 7, y: Y(k) + 5, 'font-size': 14, 'text-anchor': 'end', fill: '#334155' }, k);
+  el('text', { x: x0 - 7, y: Y(1) + 5, 'font-size': 14, 'text-anchor': 'end', fill: '#334155' }, '1');
+  // asintoto y = 0, tratteggiato sopra l'asse x
+  el('line', { x1: L - 6, y1: B, x2: R + 4, y2: B, stroke: CV, 'stroke-width': 3.2, 'stroke-dasharray': '9 6' });
+  var g = el('g', {});
+  // commento fisso sull'asintoto, a destra, con la freccia verso la coda
+  var gc = el('g', {});
+  ['si avvicina a zero', 'senza mai raggiungerlo:', 'y = 0 è un asintoto', 'orizzontale'].forEach(function(s, i) {
+    scritta(R - 4, Y(2.6) + 15 * i, s, CV, 'end', { 'font-size': 13 }, gc);
+  });
+  freccia(X(3.0), Y(2.6) + 50, X(3.3), B - 7, CV, gc);
+  var a = 2, s = -1, anim = null;   // s: fattore che ribalta le x, da 1 (copia di a^x) a -1 (a^(-x))
+  var frecce = false, verso = 0, prec = 2, timer = null;
+  function curva(fx, col, w, dash) {
+    var d = '', primo = true;
+    for (var i = 0; i <= 400; i++) {
+      var x = xmin + (xmax - xmin) * i / 400, p = fx(x);
+      if (!p || p[1] > ymax * 1.03 || p[0] < xmin - .1 || p[0] > xmax + .1) { primo = true; continue; }
+      d += (primo ? 'M' : 'L') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); primo = false;
+    }
+    var at = { d: d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round' };
+    if (dash) at['stroke-dasharray'] = dash;
+    el('path', at, undefined, g);
+  }
+  function etichetta(x, y, base, col, anchor, esp) {
+    var t = el('text', { x: x, y: y, 'font-size': 17, 'font-style': 'italic', 'text-anchor': anchor, fill: col, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, undefined, g);
+    t.appendChild(document.createTextNode('y = ' + base));
+    var sup = document.createElementNS(NS, 'tspan'); sup.setAttribute('dy', '-8'); sup.setAttribute('font-size', '12'); sup.textContent = esp; t.appendChild(sup);
+  }
+  function num(v) { return String(v).replace('.', ','); }
+  function disegna() {
+    while (g.firstChild) g.removeChild(g.firstChild);
+    var fine = s <= -0.999;
+    // trattini fra i punti simmetrici
+    [-1, 1, 2, 3].forEach(function(x) {
+      var y = Math.pow(a, x); if (y > ymax) return;
+      if (s < 0.999) el('line', { x1: X(x), y1: Y(y), x2: X(s * x), y2: Y(y), stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, undefined, g);
+    });
+    curva(function(x) { return [x, Math.pow(a, x)]; }, CA, 2.4, '7 5');
+    if (s < 0.999) curva(function(x) { return [s * x, Math.pow(a, x)]; }, fine ? CB : '#60a5fa', 3);
+    [-1, 0, 1, 2, 3].forEach(function(x) {
+      var y = Math.pow(a, x); if (y > ymax) return;
+      el('circle', { cx: X(x), cy: Y(y), r: 5, fill: x === 0 ? CP : '#fff', stroke: x === 0 ? CP : CA, 'stroke-width': 2 }, undefined, g);
+      if (s < 0.999 && x !== 0) el('circle', { cx: X(s * x), cy: Y(y), r: 5, fill: '#fff', stroke: CB, 'stroke-width': 2 }, undefined, g);
+    });
+    etichetta(X(Math.log(6.5) / Math.log(a)) + 10, Y(6.5), num(a), CA, 'start', 'x');
+    if (fine) etichetta(X(-Math.log(8.5) / Math.log(a)) - 10, Y(8.5), '(1/' + num(a) + ')', CB, 'end', 'x');
+    scritta(X(0) + 9, Y(1) + 19, '(0;1)', CP, 'start', {}, g);
+    specchio.setAttribute('opacity', s < 0.999 && !fine ? 0.18 : 0);
+    // frecce mentre si scorre la base (solo sull'immagine fissa)
+    if (fine && frecce && verso) {
+      var sale = verso > 0;
+      [-3, -2, -1, 1].forEach(function(x) {
+        var y = Math.pow(a, -x); if (y > ymax) return;
+        var su = (x < 0) === sale, fx = X(x) + 11, fy = Y(y);
+        if (su) freccia(fx, fy - 6, fx, fy - 32, CF, g); else freccia(fx, fy - 32, fx, fy - 6, CF, g);
+      });
+      var b = { 'font-weight': 700, 'font-size': 15 };
+      scritta(X(-1) + 19, Y(a) - 16, sale ? 'si alza' : 'si abbassa', CF, 'start', b, g);
+      scritta(X(1) + 17, Y(1 / a) - 4, sale ? 'si abbassa' : 'si alza', CF, 'start', b, g);
+      var xd = X(-Math.log(5) / Math.log(a)) - 12;
+      scritta(xd, Y(5), 'La curva decresce', CF, 'end', b, g);
+      scritta(xd, Y(5) + 17, sale ? 'più rapidamente!' : 'meno rapidamente', CF, 'end', b, g);
+      scritta(X(-1.05), B - 8, 'resta fermo', CP, 'end', b, g);
+      freccia(X(-1.0), B - 14, X(0) - 9, Y(1) + 4, CP, g);
+    }
+    out.textContent = '1/' + num(a);
+  }
+  function leggi() { return Math.round(parseFloat(sl.value)); }
+  sl.addEventListener('input', function() {
+    var v = leggi();
+    if (anim) { cancelAnimationFrame(anim); anim = null; go.disabled = false; }
+    if (v > prec) verso = 1; else if (v < prec) verso = -1;
+    prec = v; a = v; s = -1; frecce = true;
+    clearTimeout(timer);
+    timer = setTimeout(function() { frecce = false; disegna(); }, 5000);
+    disegna();
+  });
+  go.onclick = function() {
+    if (anim) return;
+    frecce = false; clearTimeout(timer);
+    go.disabled = true; var t0 = null, dur = 2200;
+    function passo(t) {
+      if (t0 === null) t0 = t;
+      var u = Math.min(1, (t - t0) / dur), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      s = 1 - 2 * e; disegna();
+      if (u < 1) anim = requestAnimationFrame(passo); else { anim = null; go.disabled = false; }
+    }
+    anim = requestAnimationFrame(passo);
+  };
+  disegna();
+  window.addEventListener('beforeprint', function() { var a0 = a, f0 = frecce; a = 2; s = -1; frecce = false; disegna(); a = a0; frecce = f0; });
+  window.addEventListener('afterprint', disegna);
+})();
+</script>

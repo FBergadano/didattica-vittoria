@@ -1,0 +1,91 @@
+{% comment %}
+Esercizio «Qual è il grafico giusto?»: quattro piccoli grafici, tutti ottenuti
+trasformando y = base^x; lo studente tocca quello della funzione richiesta (la
+domanda si scrive nel testo, prima dell'include). Ogni grafico ha la sua curva
+arancione e il suo asintoto tratteggiato in viola, su una griglia con x da −4
+a 4 e y da −5 a 8 (la scala verticale è un po' compressa, per non occupare troppo spazio); il grafico di partenza non c'è, perché qui si guarda il
+risultato, non come si costruisce. Risposta giusta: riquadro verde e
+spiegazione; sbagliata: riquadro rosso e si può riprovare.
+Esito: _lvEsito('sgr', id, giusto) alla prima scelta.
+
+Parametri:
+  id      (obbligatorio) identificativo, diverso per ogni esercizio della pagina
+  base    base dell'esponenziale (default 2)
+  scelte  i quattro grafici, separati da ";": ognuno è una o più trasformazioni
+          separate da "+", applicate nell'ordine a f(x) = base^x
+          (su2, giu2, dx1, sx1, mx, my, abs: vedi punti-trasformati.html)
+  ok      il numero (da 1 a 4) del grafico giusto
+  s       spiegazione mostrata quando la risposta è giusta (Markdown/LaTeX)
+{% endcomment %}
+{%- assign _sgr_id = include.id | default: 'sgr' -%}
+<div class="sgr-widget" id="sgr-{{ _sgr_id }}" data-base="{{ include.base | default: 2 }}" data-scelte="{{ include.scelte }}" data-ok="{{ include.ok }}">
+  <div class="sgr-griglia"></div>
+  <p class="sgr-msg" aria-live="polite"></p>
+  <div class="sgr-s" hidden>{{ include.s }}</div>
+</div>
+<style>
+.sgr-widget { margin: .6rem auto; max-width: 480px; }
+.sgr-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.sgr-card { border: 2px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 2px; cursor: pointer; position: relative; font: inherit; }
+.sgr-card svg { width: 100%; height: auto; display: block; }
+.sgr-card .sgr-l { position: absolute; top: 3px; left: 7px; font-weight: 700; color: #475569; }
+.sgr-card.ok { border-color: #16a34a; background: #f0fdf4; }
+.sgr-card.err { border-color: #dc2626; background: #fef2f2; }
+.sgr-msg { min-height: 1.4em; margin: .4rem .2rem 0; text-align: center; font-size: .95rem; }
+.sgr-msg.ok { color: #15803d; } .sgr-msg.err { color: #b91c1c; }
+.sgr-s { margin: .2rem .3rem 0; font-size: .95rem; color: #334155; }
+</style>
+<script>
+(function(){
+  var W = document.getElementById('sgr-{{ _sgr_id }}'); if (!W || W.dataset.pronto) return; W.dataset.pronto = 1;
+  var ID = '{{ _sgr_id }}', NS = 'http://www.w3.org/2000/svg', base = parseFloat(W.dataset.base), OK = parseInt(W.dataset.ok, 10) - 1;
+  var msg = W.querySelector('.sgr-msg'), sp = W.querySelector('.sgr-s'), gr = W.querySelector('.sgr-griglia');
+  function op(o) {
+    var m = /^([a-z]+)(\d*(?:\.\d+)?)$/.exec(o.trim()), k = m[1], n = m[2] ? parseFloat(m[2]) : 0;
+    return function(g) { return { su: function(x) { return g(x) + n; }, giu: function(x) { return g(x) - n; },
+      dx: function(x) { return g(x - n); }, sx: function(x) { return g(x + n); },
+      mx: function(x) { return -g(x); }, my: function(x) { return g(-x); },
+      abs: function(x) { return Math.abs(g(x)); } }[k]; };
+  }
+  var xmin = -4, xmax = 4, ymin = -5, ymax = 8, U = 17, V = 11, M = 6, WW = (xmax - xmin) * U + 2 * M, HH = (ymax - ymin) * V + 2 * M;
+  function X(x) { return M + (x - xmin) * U; }
+  function Y(y) { return M + (ymax - y) * V; }
+  function el(n, at, txt, par) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; par.appendChild(e); return e; }
+  var risposto = false;
+  W.dataset.scelte.split(';').forEach(function(sc, i) {
+    var g = function(x) { return Math.pow(base, x); };
+    sc.split('+').forEach(function(o) { g = op(o)(g); });
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sgr-card';
+    b.setAttribute('aria-label', 'Grafico ' + 'ABCD'[i]);
+    var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 ' + WW + ' ' + HH); b.appendChild(s);
+    var cid = 'sgr-clip-' + ID + '-' + i, cp = el('clipPath', { id: cid }, undefined, el('defs', {}, undefined, s));
+    el('rect', { x: M, y: M, width: WW - 2 * M, height: HH - 2 * M }, undefined, cp);
+    for (var x = xmin; x <= xmax; x++) el('line', { x1: X(x), y1: M, x2: X(x), y2: HH - M, stroke: '#eef2f7' }, undefined, s);
+    for (var y = ymin; y <= ymax; y++) el('line', { x1: M, y1: Y(y), x2: WW - M, y2: Y(y), stroke: '#eef2f7' }, undefined, s);
+    el('line', { x1: M, y1: Y(0), x2: WW - M, y2: Y(0), stroke: '#334155', 'stroke-width': 1.3 }, undefined, s);
+    el('line', { x1: X(0), y1: HH - M, x2: X(0), y2: M, stroke: '#334155', 'stroke-width': 1.3 }, undefined, s);
+    [-4, -2, 2, 4].forEach(function(x) { el('text', { x: X(x), y: Y(0) + 11, 'font-size': 9, 'text-anchor': 'middle', fill: '#64748b' }, String(x).replace('-', '−'), s); });
+    [-4, -2, 2, 4, 6].forEach(function(y) { el('text', { x: X(0) - 3, y: Y(y) + 3, 'font-size': 9, 'text-anchor': 'end', fill: '#64748b' }, String(y).replace('-', '−'), s); });
+    var a = g(-40), c = g(40), asi = Math.abs(a) < 50 ? a : (Math.abs(c) < 50 ? c : null);
+    if (asi !== null) el('line', { x1: M, y1: Y(asi), x2: WW - M, y2: Y(asi), stroke: '#7c3aed', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }, undefined, s);
+    var d = '', primo = true;
+    for (var k = 0; k <= 300; k++) {
+      var xx = xmin + (xmax - xmin) * k / 300, yy = g(xx);
+      if (!isFinite(yy) || yy > ymax + 2 || yy < ymin - 2) { primo = true; continue; }
+      d += (primo ? 'M' : 'L') + X(xx).toFixed(1) + ',' + Y(yy).toFixed(1); primo = false;
+    }
+    el('path', { d: d, fill: 'none', stroke: '#c2410c', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'clip-path': 'url(#' + cid + ')' }, undefined, s);
+    var l = document.createElement('span'); l.className = 'sgr-l'; l.textContent = 'ABCD'[i]; b.appendChild(l);
+    b.onclick = function() {
+      if (W.querySelector('.sgr-card.ok')) return;
+      var giusto = i === OK;
+      if (!risposto) { risposto = true; try { window._lvEsito && _lvEsito('sgr', ID, giusto); } catch (e) {} }
+      b.classList.add(giusto ? 'ok' : 'err');
+      msg.className = 'sgr-msg ' + (giusto ? 'ok' : 'err');
+      msg.textContent = giusto ? 'Giusto!' : 'No, non è questo: guarda dove taglia gli assi e dov\'è l\'asintoto, e riprova.';
+      if (giusto) { sp.hidden = false; if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([sp]).catch(function() {}); }
+    };
+    gr.appendChild(b);
+  });
+})();
+</script>

@@ -1,0 +1,291 @@
+% ============================================================
+%  CENTOMILA MILIARDI DI SONETTI
+%  Da ritagliare, sul modello di «Cent mille milliards de poèmes»
+%  di Raymond Queneau (1961). Dieci sonetti di pubblico dominio della
+%  letteratura italiana, uno per pagina, con le 14 strisce sempre nella
+%  stessa posizione: impilate e rilegate a sinistra, ogni verso si può
+%  sfogliare indipendentemente dagli altri.
+%  Testi da it.wikisource.org (vedi la prima pagina).
+%  File generato da uno script: per cambiare un sonetto, cambia i versi
+%  nel blocco \sonetto{...} corrispondente.
+%  Compilare con XeLaTeX (o LuaLaTeX).
+% ============================================================
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=0pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{EBGaramond12}[
+  Path = /usr/share/fonts/truetype/ebgaramond/, Extension = .ttf,
+  UprightFont = *-Regular, ItalicFont = *-Italic, BoldFont = *-Bold,
+  SmallCapsFont = EBGaramondSC12-Regular]
+\usepackage{polyglossia}
+\setmainlanguage{italian}
+\usepackage{tikz}
+\usepackage{pifont}
+\usepackage{amsmath}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ── geometria comune a tutte le pagine dei sonetti (in cm, dall'angolo in alto a sinistra)
+\newcommand{\Xa}{1.2}     % bordo sinistro del rettangolo da ritagliare
+\newcommand{\Xd}{4.4}     % linea della rilegatura: fin qui NON si taglia
+\newcommand{\Xb}{19.8}    % bordo destro
+\newcommand{\Ya}{3.6}     % bordo superiore (prima striscia)
+\newcommand{\Hstr}{1.6}      % altezza di una striscia
+
+% \verso{n}{testo}: la striscia numero n (da 1 a 14)
+\newcommand{\verso}[2]{%
+  \node[anchor=west,font=\fontsize{8}{9}\selectfont\color{black!45}] at ($(\Xd cm+0.25cm,-\Ya cm-#1*\Hstr cm+0.5*\Hstr cm)$) {#1};
+  \node[anchor=west,font=\fontsize{14.5}{16}\selectfont] at ($(\Xd cm+0.9cm,-\Ya cm-#1*\Hstr cm+0.5*\Hstr cm)$) {#2};
+}
+% \sonetto{numero}{autore}{titolo}{opera}{versi \verso{..}{..} ...}
+\newcommand{\sonetto}[5]{%
+  \newpage
+  \begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)}]
+    \usetikzlibrary{calc}
+    % rettangolo da ritagliare
+    \draw[black!60,line width=0.6pt] (\Xa,-\Ya) rectangle (\Xb,{-\Ya-14*\Hstr});
+    % fascia della rilegatura
+    \fill[black!5] (\Xa,-\Ya) rectangle (\Xd,{-\Ya-14*\Hstr});
+    \draw[black!60,line width=0.6pt] (\Xd,-\Ya) -- (\Xd,{-\Ya-14*\Hstr});
+    % linee di taglio fra una striscia e l'altra (13), dal bordo destro fino alla rilegatura
+    \foreach \k in {1,...,13} {
+      \draw[dashed,black!55,line width=0.5pt] (\Xd,{-\Ya-\k*\Hstr}) -- (\Xb,{-\Ya-\k*\Hstr});
+      \node[black!55,rotate=180,font=\small] at (\Xb-0.35,{-\Ya-\k*\Hstr+0.17}) {\ding{34}};
+    }
+    % le tre separazioni fra le strofe (dopo i versi 4, 8 e 11): un trattino nella rilegatura
+    \foreach \k in {4,8,11} \draw[black!40,line width=1.2pt] (\Xd-0.45,{-\Ya-\k*\Hstr}) -- (\Xd-0.05,{-\Ya-\k*\Hstr});
+    % nella rilegatura: numero del sonetto, autore e titolo (scritti in verticale)
+    \node[font=\fontsize{30}{30}\selectfont\bfseries\color{black!70}] at ({(\Xa+\Xd)/2},{-\Ya-1.0}) {#1};
+    \node[rotate=90,anchor=center,align=center,font=\fontsize{10.5}{13}\selectfont] at ({(\Xa+\Xd)/2},{-\Ya-8*\Hstr}) {\textsc{#2}\\[2pt]\textit{#3}\\[1pt]{\footnotesize #4}};
+    \node[rotate=90,font=\fontsize{7}{8}\selectfont\color{black!50}] at ({\Xd-0.25},{-\Ya-12.8*\Hstr}) {non tagliare};
+    #5
+  \end{tikzpicture}
+  \null
+}
+\usetikzlibrary{calc}
+
+\begin{document}
+
+% ============================================================
+\begin{minipage}{17cm}
+\vspace*{1.6cm}
+\hspace*{2cm}\begin{minipage}{17cm}
+{\fontsize{30}{34}\selectfont\scshape Centomila miliardi di sonetti}
+
+\medskip
+{\large\itshape da ritagliare, sul modello di Raymond Queneau}
+
+\bigskip\bigskip
+Nel 1961 Raymond Queneau pubblicò \emph{Cent mille milliards de poèmes}: dieci sonetti, uno per pagina, stampati su pagine tagliate in quattordici strisce, una per verso. Sfogliando le strisce una alla volta, per ciascuno dei quattordici versi si può scegliere uno qualunque dei dieci sonetti. Le poesie che si possono comporre sono quindi
+\[
+\underbrace{10\cdot10\cdot\ldots\cdot10}_{14\ \text{volte}}=10^{14}=100\,000\,000\,000\,000,
+\]
+centomila miliardi. Leggendone una al minuto, giorno e notte, ci vorrebbero circa $190$ milioni di anni per leggerle tutte.
+
+Queneau aveva scritto i suoi dieci sonetti apposta, con le stesse rime e con versi che si reggono da soli. Qui invece i sonetti sono dieci capolavori della letteratura italiana, dal Duecento all'Ottocento: le rime non sempre torneranno, e qualche combinazione suonerà strana. Fa parte del gioco: cerca le combinazioni più belle, e quelle più assurde.
+
+
+\bigskip
+{\large\scshape I dieci sonetti}
+
+\smallskip
+{\small
+\begin{tabular}{@{}r@{\quad}l@{\quad}l@{}}
+1 & \textsc{Dante Alighieri} & \textit{Tanto gentile e tanto onesta pare} (Vita nuova, XXVI)\\
+2 & \textsc{Guido Cavalcanti} & \textit{Chi è questa che ven, ch’ogn’om la mira} (Rime)\\
+3 & \textsc{Cecco Angiolieri} & \textit{S’i’ fosse foco, arderei ’l mondo} (Rime)\\
+4 & \textsc{Francesco Petrarca} & \textit{Voi ch’ascoltate in rime sparse il suono} (Canzoniere, I)\\
+5 & \textsc{Francesco Petrarca} & \textit{Solo et pensoso i piú deserti campi} (Canzoniere, XXXV)\\
+6 & \textsc{Francesco Petrarca} & \textit{Erano i capei d’oro a l’aura sparsi} (Canzoniere, XC)\\
+7 & \textsc{Michelangelo Buonarroti} & \textit{Giunto è già ’l corso della vita mia} (Rime, 285)\\
+8 & \textsc{Ugo Foscolo} & \textit{Alla sera} (Sonetti)\\
+9 & \textsc{Ugo Foscolo} & \textit{A Zacinto} (Sonetti)\\
+10 & \textsc{Giosuè Carducci} & \textit{Il bove} (Rime nuove, II)\\
+\end{tabular}
+
+\smallskip
+I testi sono di pubblico dominio e vengono da Wikisource (\texttt{it.wikisource.org}), con la grafia delle edizioni lì trascritte.}
+\end{minipage}
+\end{minipage}
+
+% ---------------- 1. Dante Alighieri, Tanto gentile e tanto onesta pare
+\sonetto{1}{Dante Alighieri}{Tanto gentile e tanto onesta pare}{Vita nuova, XXVI}{%
+    \verso{1}{Tanto gentile e tanto onesta pare}
+    \verso{2}{la donna mia quand’ella altrui saluta,}
+    \verso{3}{ch’ogne lingua deven tremando muta,}
+    \verso{4}{e li occhi no l’ardiscon di guardare.}
+    \verso{5}{Ella si va, sentendosi laudare,}
+    \verso{6}{benignamente d’umiltà vestuta;}
+    \verso{7}{e par che sia una cosa venuta}
+    \verso{8}{da cielo in terra a miracol mostrare.}
+    \verso{9}{Mostrasi sì piacente a chi la mira,}
+    \verso{10}{che dà per li occhi una dolcezza al core,}
+    \verso{11}{che ’ntender no la può chi no la prova:}
+    \verso{12}{e par che de la sua labbia si mova}
+    \verso{13}{un spirito soave pien d’amore,}
+    \verso{14}{che va dicendo a l’anima: sospira}
+}
+
+% ---------------- 2. Guido Cavalcanti, Chi è questa che ven, ch’ogn’om la mira
+\sonetto{2}{Guido Cavalcanti}{Chi è questa che ven, ch’ogn’om la mira}{Rime}{%
+    \verso{1}{Chi è questa che ven ch’ogn’om la mira}
+    \verso{2}{e fa tremar di chiaritate l’a’re,}
+    \verso{3}{e mena seco amor sì che parlare}
+    \verso{4}{null’omo pote, ma ciascun sospira?}
+    \verso{5}{O Deo, che sembra quando li occhi gira}
+    \verso{6}{dica’l Amor, ch’i’ no ’l savria contare:}
+    \verso{7}{cotanto d’umiltà donna mi pare,}
+    \verso{8}{ch’ogn’altra ver di lei i’ la chiam’ira.}
+    \verso{9}{Non si poria contar la sua piagenza,}
+    \verso{10}{ch’a lei s’inchina ogni gentil virtute,}
+    \verso{11}{e la beltate per sua dea la mostra.}
+    \verso{12}{Non fu sì alta già la mente nostra}
+    \verso{13}{e non si pose in noi tanta salute,}
+    \verso{14}{che propriamente n’aviam canoscenza.}
+}
+
+% ---------------- 3. Cecco Angiolieri, S’i’ fosse foco, arderei ’l mondo
+\sonetto{3}{Cecco Angiolieri}{S’i’ fosse foco, arderei ’l mondo}{Rime}{%
+    \verso{1}{S’i’ fosse foco, arderei ’l mondo;}
+    \verso{2}{s’i’ fosse vento, lo tempesterei;}
+    \verso{3}{s’i’ fosse acqua, i’ l’annegherei;}
+    \verso{4}{s’i’ fosse Dio, mandereil’ en profondo;}
+    \verso{5}{s’i’ fosse papa, sare’ allor giocondo,}
+    \verso{6}{ché tutt’i cristiani imbrigherei;}
+    \verso{7}{s’i’ fosse ’mperator, sa’ che farei?}
+    \verso{8}{A tutti mozzarei lo capo a tondo.}
+    \verso{9}{S’i’ fosse morte, andarei da mio padre;}
+    \verso{10}{s’i’ fosse vita, fuggirei da lui:}
+    \verso{11}{similemente faria da mi’ madre.}
+    \verso{12}{S’i’ fosse Cecco, com’i’ sono e fui,}
+    \verso{13}{torrei le donne giovani e leggiadre:}
+    \verso{14}{e vecchie e laide lasserei altrui.}
+}
+
+% ---------------- 4. Francesco Petrarca, Voi ch’ascoltate in rime sparse il suono
+\sonetto{4}{Francesco Petrarca}{Voi ch’ascoltate in rime sparse il suono}{Canzoniere, I}{%
+    \verso{1}{Voi ch’ascoltate in rime sparse il suono}
+    \verso{2}{di quei sospiri ond’io nudriva ’l core}
+    \verso{3}{in sul mio primo giovenile errore}
+    \verso{4}{quand’era in parte altr’uom da quel ch’i’ sono,}
+    \verso{5}{del vario stile in ch’io piango et ragiono}
+    \verso{6}{fra le vane speranze e ’l van dolore,}
+    \verso{7}{ove sia chi per prova intenda amore,}
+    \verso{8}{spero trovar pietà, nonché perdono.}
+    \verso{9}{Ma ben veggio or sì come al popol tutto}
+    \verso{10}{favola fui gran tempo, onde sovente}
+    \verso{11}{di me medesmo meco mi vergogno;}
+    \verso{12}{et del mio vaneggiar vergogna è ’l frutto,}
+    \verso{13}{e ’l pentersi, e ’l conoscer chiaramente}
+    \verso{14}{che quanto piace al mondo è breve sogno.}
+}
+
+% ---------------- 5. Francesco Petrarca, Solo et pensoso i piú deserti campi
+\sonetto{5}{Francesco Petrarca}{Solo et pensoso i piú deserti campi}{Canzoniere, XXXV}{%
+    \verso{1}{Solo et pensoso i piú deserti campi}
+    \verso{2}{vo mesurando a passi tardi et lenti,}
+    \verso{3}{et gli occhi porto per fuggire intenti}
+    \verso{4}{ove vestigio human l’arena stampi.}
+    \verso{5}{Altro schermo non trovo che mi scampi}
+    \verso{6}{dal manifesto accorger de le genti,}
+    \verso{7}{perché negli atti d’alegrezza spenti}
+    \verso{8}{di fuor si legge com’io dentro avampi:}
+    \verso{9}{sì ch’io mi credo omai che monti et piagge}
+    \verso{10}{et fiumi et selve sappian di che tempre}
+    \verso{11}{sia la mia vita, ch’è celata altrui.}
+    \verso{12}{Ma pur sí aspre vie né sí selvagge}
+    \verso{13}{cercar non so ch’Amor non venga sempre}
+    \verso{14}{ragionando con meco, et io co’llui.}
+}
+
+% ---------------- 6. Francesco Petrarca, Erano i capei d’oro a l’aura sparsi
+\sonetto{6}{Francesco Petrarca}{Erano i capei d’oro a l’aura sparsi}{Canzoniere, XC}{%
+    \verso{1}{Erano i capei d’oro a l’aura sparsi}
+    \verso{2}{che ’n mille dolci nodi gli avolgea,}
+    \verso{3}{e ’l vago lume oltra misura ardea}
+    \verso{4}{di quei begli occhi, ch’or ne son sì scarsi;}
+    \verso{5}{e ’l viso di pietosi color’ farsi,}
+    \verso{6}{non so se vero o falso, mi parea:}
+    \verso{7}{i’ che l’esca amorosa al petto avea,}
+    \verso{8}{qual meraviglia se di sùbito arsi?}
+    \verso{9}{Non era l’andar suo cosa mortale,}
+    \verso{10}{ma d’angelica forma; e le parole}
+    \verso{11}{sonavan altro che, pur voce umana;}
+    \verso{12}{uno spirto celeste, un vivo sole}
+    \verso{13}{fu quel ch’i’ vidi: e se non fosse or tale,}
+    \verso{14}{piagha per allentar d’arco non sana}
+}
+
+% ---------------- 7. Michelangelo Buonarroti, Giunto è già ’l corso della vita mia
+\sonetto{7}{Michelangelo Buonarroti}{Giunto è già ’l corso della vita mia}{Rime, 285}{%
+    \verso{1}{Giunto è già ’l corso della vita mia,}
+    \verso{2}{con tempestoso mar, per fragil barca,}
+    \verso{3}{al comun porto, ov’a render si varca}
+    \verso{4}{conto e ragion d’ogni opra trista e pia.}
+    \verso{5}{Onde l’affettüosa fantasia}
+    \verso{6}{che l’arte mi fece idol e monarca}
+    \verso{7}{conosco or ben com’era d’error carca}
+    \verso{8}{e quel c’a mal suo grado ogn’uom desia.}
+    \verso{9}{Gli amorosi pensier, già vani e lieti,}
+    \verso{10}{che fien or, s’a duo morte m’avvicino?}
+    \verso{11}{D’una so ’l certo, e l’altra mi minaccia.}
+    \verso{12}{Né pinger né scolpir fie più che quieti}
+    \verso{13}{l’anima, volta a quell’amor divino}
+    \verso{14}{c’aperse, a prender noi, ’n croce le braccia.}
+}
+
+% ---------------- 8. Ugo Foscolo, Alla sera
+\sonetto{8}{Ugo Foscolo}{Alla sera}{Sonetti}{%
+    \verso{1}{Forse perchè della fatal quïete}
+    \verso{2}{Tu sei l’immago a me sì cara, vieni,}
+    \verso{3}{O Sera! E quando ti corteggian liete}
+    \verso{4}{Le nubi estive e i zeffiri sereni,}
+    \verso{5}{E quando dal nevoso aere inquiete}
+    \verso{6}{Tenebre, e lunghe, all’universo meni,}
+    \verso{7}{Sempre scendi invocata, e le secrete}
+    \verso{8}{Vie del mio cor soavemente tieni.}
+    \verso{9}{Vagar mi fai co’ miei pensier su l’orme}
+    \verso{10}{Che vanno al nulla eterno; e intanto fugge}
+    \verso{11}{Questo reo tempo, e van con lui le torme}
+    \verso{12}{Delle cure, onde meco egli si strugge;}
+    \verso{13}{E mentre io guardo la tua pace, dorme}
+    \verso{14}{Quello spirto guerrier ch’entro mi rugge.}
+}
+
+% ---------------- 9. Ugo Foscolo, A Zacinto
+\sonetto{9}{Ugo Foscolo}{A Zacinto}{Sonetti}{%
+    \verso{1}{Nè più mai toccherò le sacre sponde}
+    \verso{2}{Ove il mio corpo fanciulletto giacque,}
+    \verso{3}{Zacinto mia, che te specchi nell’onde}
+    \verso{4}{Del greco mar, da cui vergine nacque}
+    \verso{5}{Venere, e fea quelle isole feconde}
+    \verso{6}{Col suo primo sorriso, onde non tacque}
+    \verso{7}{Le tue limpide nubi e le tue fronde}
+    \verso{8}{L’inclito verso di Colui che l’acque}
+    \verso{9}{Cantò fatali, ed il diverso esiglio}
+    \verso{10}{Per cui bello di fama e di sventura}
+    \verso{11}{Baciò la sua petrosa Itaca Ulisse.}
+    \verso{12}{Tu non altro che il canto avrai del figlio,}
+    \verso{13}{O materna mia terra; a noi prescrisse}
+    \verso{14}{Il fato illacrimata sepoltura.}
+}
+
+% ---------------- 10. Giosuè Carducci, Il bove
+\sonetto{10}{Giosuè Carducci}{Il bove}{Rime nuove, II}{%
+    \verso{1}{T’amo, o pio bove; e mite un sentimento}
+    \verso{2}{Di vigore e di pace al cor m’infondi,}
+    \verso{3}{O che solenne come un monumento}
+    \verso{4}{Tu guardi i campi liberi e fecondi,}
+    \verso{5}{O che al giogo inchinandoti contento}
+    \verso{6}{L’agil opra de l’uom grave secondi:}
+    \verso{7}{Ei t’esorta e ti punge, e tu co ’l lento}
+    \verso{8}{Giro de’ pazïenti occhi rispondi.}
+    \verso{9}{Da la larga narice umida e nera}
+    \verso{10}{Fuma il tuo spirto, e come un inno lieto}
+    \verso{11}{Il mugghio nel sereno aer si perde;}
+    \verso{12}{E del grave occhio glauco entro l’austera}
+    \verso{13}{Dolcezza si rispecchia ampïo e quïeto}
+    \verso{14}{Il divino del pian silenzio verde.}
+}
+
+\end{document}

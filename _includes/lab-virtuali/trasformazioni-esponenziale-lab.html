@@ -1,0 +1,124 @@
+{% comment %}
+Le trasformazioni del grafico di y = 2^x. Il grafico di partenza resta sempre
+tratteggiato in grigio; lo studente sceglie una trasformazione fra
+  y = 2^x − 1     (giù di 1)
+  y = 2^(x−1)     (a destra di 1)
+  y = −2^x        (simmetrico rispetto all'asse x)
+  y = 2^(−x)      (simmetrico rispetto all'asse y)
+  y = |2^x − 4|   (giù di 4, poi la parte sotto l'asse x si ribalta sopra)
+e la curva arancione si trasforma lentamente. Si muovono insieme a lei il
+punto (0;1) del grafico di partenza (pallino verde acqua, con le coordinate
+alla fine) e l'asintoto (tratteggiato in viola). Sotto il grafico, una frase
+spiega che cosa è successo. Assi fissi: x da −4 a 4, y da −6 a 9.
+Nessun parametro. In stampa resta il grafico di y = 2^x.
+{% endcomment %}
+<div class="tre-widget" id="tre-esp">
+  <div class="tre-ctrl">
+    <button type="button" class="tre-b" data-k="giu">$y=2^x-1$</button>
+    <button type="button" class="tre-b" data-k="destra">$y=2^{x-1}$</button>
+    <button type="button" class="tre-b" data-k="mx">$y=-2^x$</button>
+    <button type="button" class="tre-b" data-k="my">$y=2^{-x}$</button>
+    <button type="button" class="tre-b" data-k="abs">$y=\lvert 2^x-4\rvert$</button>
+  </div>
+  <svg class="tre-svg" viewBox="0 0 540 360" role="img" aria-label="Il grafico di y uguale a 2 alla x e quello della funzione trasformata scelta, con il suo asintoto"></svg>
+  <p class="tre-cap">Scegli una trasformazione: il grafico di $y=2^x$, tratteggiato in grigio, resta lì per confronto.</p>
+</div>
+<style>
+.tre-widget { margin: .6rem auto; max-width: 540px; }
+.tre-svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.tre-ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-bottom: .3rem; }
+.tre-b { border: 1px solid #94a3b8; background: #fff; border-radius: 6px; padding: .15rem .6rem; cursor: pointer; font: inherit; }
+.tre-b.on { background: #c2410c; border-color: #c2410c; color: #fff; }
+.tre-cap { min-height: 3.2em; margin: .4rem .3rem 0; font-size: .95rem; color: #334155; }
+@media print { .tre-ctrl, .tre-cap { display: none; } }
+</style>
+<script>
+(function(){
+  var W = document.getElementById('tre-esp'); if (!W) return;
+  var svg = W.querySelector('svg'), cap = W.querySelector('.tre-cap');
+  var NS = 'http://www.w3.org/2000/svg', L = 40, R = 510, T = 16, B = 330, xmin = -4, xmax = 4, ymin = -6, ymax = 9;
+  var CA = '#c2410c', CV = '#7c3aed', CP = '#0e7490';
+  function X(x) { return L + (x - xmin) / (xmax - xmin) * (R - L); }
+  function Y(y) { return B - (y - ymin) / (ymax - ymin) * (B - T); }
+  function el(n, at, txt, par) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; (par || svg).appendChild(e); return e; }
+  var cid = 'tre-clip';
+  var defs = el('defs', {}), cp = el('clipPath', { id: cid }, undefined, defs);
+  el('rect', { x: L, y: T, width: R - L, height: B - T }, undefined, cp);
+  // parte fissa: griglia, assi, tacche
+  for (var k = -4; k <= 4; k++) el('line', { x1: X(k), y1: T, x2: X(k), y2: B, stroke: '#eef2f7' });
+  for (var k = ymin; k <= ymax; k++) el('line', { x1: L, y1: Y(k), x2: R, y2: Y(k), stroke: '#eef2f7' });
+  var x0 = X(0), y0 = Y(0);
+  el('line', { x1: L - 6, y1: y0, x2: R + 12, y2: y0, stroke: '#334155', 'stroke-width': 1.6 });
+  el('path', { d: 'M' + (R + 16) + ',' + y0 + ' l-9,-4.5 v9 z', fill: '#334155' });
+  el('line', { x1: x0, y1: B + 4, x2: x0, y2: T - 6, stroke: '#334155', 'stroke-width': 1.6 });
+  el('path', { d: 'M' + x0 + ',' + (T - 10) + ' l-4.5,9 h9 z', fill: '#334155' });
+  el('text', { x: R + 14, y: y0 - 8, 'font-size': 15, 'font-style': 'italic', 'text-anchor': 'end', fill: '#334155' }, 'x');
+  el('text', { x: x0 + 9, y: T, 'font-size': 15, 'font-style': 'italic', fill: '#334155' }, 'y');
+  for (var k = -4; k <= 4; k++) if (k) el('text', { x: X(k), y: y0 + 17, 'font-size': 13, 'text-anchor': 'middle', fill: '#334155' }, String(k).replace('-', '−'));
+  for (var k = -6; k <= 8; k += 2) if (k) el('text', { x: x0 - 6, y: Y(k) + 5, 'font-size': 13, 'text-anchor': 'end', fill: '#334155' }, String(k).replace('-', '−'));
+  // il grafico di partenza, tratteggiato
+  var g0 = el('g', { 'clip-path': 'url(#' + cid + ')' });
+  var g = el('g', {}), gc = el('g', { 'clip-path': 'url(#' + cid + ')' }, undefined, g);
+  function curva(fx, col, w, dash, par) {
+    var d = '', primo = true;
+    for (var i = 0; i <= 500; i++) {
+      var x = xmin + (xmax - xmin) * i / 500, p = fx(x);
+      if (!p || p[1] > ymax + 1 || p[1] < ymin - 1) { primo = true; continue; }
+      d += (primo ? 'M' : 'L') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); primo = false;
+    }
+    var at = { d: d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round' };
+    if (dash) at['stroke-dasharray'] = dash;
+    el('path', at, undefined, par);
+  }
+  curva(function(x) { return [x, Math.pow(2, x)]; }, '#94a3b8', 2.2, '6 5', g0);
+  var due = function(x) { return Math.pow(2, x); };
+  // ogni trasformazione: f(t) restituisce { p: x -> [X, y], asi: y dell'asintoto, pt: [x, y] del punto (0;1) }
+  var TR = {
+    giu: { f: function(t) { return { p: function(x) { return [x, due(x) - t]; }, asi: -t, pt: [0, 1 - t] }; },
+      cap: 'Il grafico scende di 1: il punto (0;1) va in (0;0), l’asintoto in y = −1.' },
+    destra: { f: function(t) { return { p: function(x) { return [x, due(x - t)]; }, asi: 0, pt: [t, 1] }; },
+      cap: 'Il grafico va di 1 verso destra (non verso sinistra!): il punto (0;1) va in (1;1). L’asintoto resta y = 0.' },
+    mx: { f: function(t) { return { p: function(x) { return [x, (1 - 2 * t) * due(x)]; }, asi: 0, pt: [0, 1 - 2 * t] }; },
+      cap: 'Il grafico si ribalta rispetto all’asse x: il punto (0;1) va in (0;−1).' },
+    my: { f: function(t) { return { p: function(x) { return [(1 - 2 * t) * x, due(x)]; }, asi: 0, pt: [0, 1] }; },
+      cap: 'Il grafico si ribalta rispetto all’asse y: è il grafico di (1/2)ˣ.' },
+    abs: { f: function(t) {
+        if (t <= .5) { var u = 2 * t; return { p: function(x) { return [x, due(x) - 4 * u]; }, asi: -4 * u, pt: [0, 1 - 4 * u] }; }
+        var s = 2 * (t - .5);
+        return { p: function(x) { var y = due(x) - 4; return [x, y >= 0 ? y : y * (1 - 2 * s)]; }, asi: -4 * (1 - 2 * s), pt: [0, -3 * (1 - 2 * s)] };
+      },
+      cap: 'Prima il grafico scende di 4, poi la parte sotto l’asse x si ribalta sopra: il punto (0;1) va in (0;−3) e poi in (0;3), l’asintoto in y = 4.' }
+  };
+  var anim = null;
+  function disegna(st) {
+    while (gc.firstChild) gc.removeChild(gc.firstChild);
+    while (g.lastChild && g.lastChild !== gc) g.removeChild(g.lastChild);
+    el('line', { x1: L, y1: Y(st.asi), x2: R, y2: Y(st.asi), stroke: CV, 'stroke-width': 2.6, 'stroke-dasharray': '9 6' }, undefined, gc);
+    curva(st.p, CA, 3, null, gc);
+    el('circle', { cx: X(st.pt[0]), cy: Y(st.pt[1]), r: 5.5, fill: CP, stroke: '#fff', 'stroke-width': 1.5 }, undefined, g);
+    if (st.lab) el('text', { x: X(st.pt[0]) + 9, y: Y(st.pt[1]) - 8, 'font-size': 14, 'font-weight': 700, fill: CP }, st.lab, g);
+    el('text', { x: L + 4, y: Y(st.asi) - 6, 'font-size': 13, fill: CV }, 'asintoto y = ' + (Math.round(st.asi * 100) / 100).toString().replace('-', '−').replace('.', ','), g);
+  }
+  function coord(p) { function n(v) { v = Math.round(v * 100) / 100; return String(v).replace('-', '−').replace('.', ','); } return '(' + n(p[0]) + ';' + n(p[1]) + ')'; }
+  function parti(k) {
+    if (anim) cancelAnimationFrame(anim);
+    W.querySelectorAll('.tre-b').forEach(function(b) { b.classList.toggle('on', b.dataset.k === k); });
+    cap.textContent = '…';
+    var tr = TR[k], t0 = null, dur = k === 'abs' ? 3600 : 2000;
+    function passo(t) {
+      if (t0 === null) t0 = t;
+      var u = Math.min(1, (t - t0) / dur), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      if (k === 'abs') e = u;   // in due tempi: meglio a velocità costante
+      var st = tr.f(e);
+      if (u >= 1) st.lab = coord(st.pt);
+      disegna(st);
+      if (u < 1) anim = requestAnimationFrame(passo); else { anim = null; cap.textContent = tr.cap; }
+    }
+    anim = requestAnimationFrame(passo);
+  }
+  W.querySelectorAll('.tre-b').forEach(function(b) { b.onclick = function() { parti(b.dataset.k); }; });
+  var inizio = { p: function(x) { return [x, due(x)]; }, asi: 0, pt: [0, 1], lab: '(0;1)' };
+  disegna(inizio);
+  window.addEventListener('beforeprint', function() { if (anim) cancelAnimationFrame(anim); disegna(inizio); });
+})();
+</script>

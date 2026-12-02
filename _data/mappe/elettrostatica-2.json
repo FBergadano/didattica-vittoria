@@ -36,11 +36,11 @@
  "nodi": [
   {
    "id": "n1",
-   "x": 300,
+   "x": 250,
    "y": 2,
-   "w": 400,
+   "w": 500,
    "h": 32,
-   "testo": "L'energia elettrica",
+   "testo": "Campo ed energia elettrica",
    "colore": "azzurro",
    "stile": "titolo"
   },
@@ -49,33 +49,43 @@
    "x": 6,
    "y": 88,
    "w": 988,
-   "h": 160,
+   "h": 165,
+   "testo": "",
+   "colore": "viola",
+   "stile": "gruppo"
+  },
+  {
+   "id": "n3",
+   "x": 6,
+   "y": 263,
+   "w": 988,
+   "h": 135,
    "testo": "",
    "colore": "arancio",
    "stile": "gruppo"
   },
   {
-   "id": "n3",
+   "id": "n4",
    "x": 167,
    "y": 38,
    "w": 406,
-   "h": 218,
-   "testo": "",
-   "colore": "grigio",
-   "stile": "cornice"
-  },
-  {
-   "id": "n4",
-   "x": 592,
-   "y": 38,
-   "w": 406,
-   "h": 218,
+   "h": 368,
    "testo": "",
    "colore": "grigio",
    "stile": "cornice"
   },
   {
    "id": "n5",
+   "x": 592,
+   "y": 38,
+   "w": 406,
+   "h": 368,
+   "testo": "",
+   "colore": "grigio",
+   "stile": "cornice"
+  },
+  {
+   "id": "n6",
    "x": 175,
    "y": 44,
    "w": 390,
@@ -85,94 +95,130 @@
    "stile": "testata"
   },
   {
-   "id": "n6",
+   "id": "n7",
    "x": 600,
    "y": 44,
    "w": 390,
    "h": 36,
-   "testo": "**Una carica sola** $Q$: il potenziale che genera",
+   "testo": "**Una carica sola** $Q$: il campo che genera",
    "colore": "grigio",
    "stile": "testata"
   },
   {
-   "id": "n7",
+   "id": "n8",
    "x": 14,
    "y": 96,
    "w": 148,
-   "h": 144,
-   "testo": "Grandezze scalari\n(numeri con segno)",
+   "h": 149,
+   "testo": "Grandezze vettoriali\n(frecce)\ncon più cariche: somma **vettoriale**",
+   "colore": "viola",
+   "stile": "etichetta"
+  },
+  {
+   "id": "n9",
+   "x": 14,
+   "y": 271,
+   "w": 148,
+   "h": 119,
+   "testo": "Grandezze scalari\n(numeri con segno)\ncon più cariche: somma **algebrica**",
    "colore": "arancio",
    "stile": "etichetta"
   },
   {
-   "id": "n8",
+   "id": "n10",
    "x": 175,
    "y": 96,
    "w": 390,
-   "h": 144,
+   "h": 149,
+   "testo": "**Forza elettrica** (legge di Coulomb)\n$F = k\\,\\dfrac{\\lvert Q\\, q\\rvert}{r^2}$\nrepulsiva fra cariche dello stesso segno, attrattiva fra segni opposti\n$[F] = \\text N$",
+   "colore": "bianco"
+  },
+  {
+   "id": "n11",
+   "x": 600,
+   "y": 96,
+   "w": 390,
+   "h": 149,
+   "testo": "**Campo elettrico** $\\vec E$\n$E = k\\,\\dfrac{\\lvert Q\\rvert}{r^2}$    $\\vec E = \\dfrac{\\vec F}{q}$\nnon dipende dalla carica di prova $q$\nsi allontana dalle cariche positive, punta verso le negative\n$[E] = \\text{N/C}$",
+   "colore": "bianco"
+  },
+  {
+   "id": "d12",
+   "x": 906,
+   "y": 100,
+   "w": 80,
+   "h": 80,
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 82 82\"><circle cx=\"41\" cy=\"41\" r=\"11\" fill=\"#fecdd3\" stroke=\"#be123c\" stroke-width=\"1.5\"/><text x=\"41\" y=\"45.3\" font-size=\"12\" text-anchor=\"middle\" fill=\"#be123c\" font-weight=\"700\">+</text><line x1=\"56.0\" y1=\"41.0\" x2=\"75.0\" y2=\"41.0\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"79.0,41.0 74.0,38.2 74.0,43.8\" fill=\"#7c3aed\"/><line x1=\"51.6\" y1=\"51.6\" x2=\"65.0\" y2=\"65.0\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"67.9,67.9 66.3,62.4 62.4,66.3\" fill=\"#7c3aed\"/><line x1=\"41.0\" y1=\"56.0\" x2=\"41.0\" y2=\"75.0\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"41.0,79.0 43.8,74.0 38.2,74.0\" fill=\"#7c3aed\"/><line x1=\"30.4\" y1=\"51.6\" x2=\"17.0\" y2=\"65.0\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"14.1,67.9 19.6,66.3 15.7,62.4\" fill=\"#7c3aed\"/><line x1=\"26.0\" y1=\"41.0\" x2=\"7.0\" y2=\"41.0\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"3.0,41.0 8.0,43.8 8.0,38.3\" fill=\"#7c3aed\"/><line x1=\"30.4\" y1=\"30.4\" x2=\"17.0\" y2=\"17.0\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"14.1,14.1 15.7,19.6 19.6,15.7\" fill=\"#7c3aed\"/><line x1=\"41.0\" y1=\"26.0\" x2=\"41.0\" y2=\"7.0\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"41.0,3.0 38.2,8.0 43.7,8.0\" fill=\"#7c3aed\"/><line x1=\"51.6\" y1=\"30.4\" x2=\"65.0\" y2=\"17.0\" stroke=\"#7c3aed\" stroke-width=\"1.4\"/><polygon points=\"67.9,14.1 62.4,15.7 66.3,19.6\" fill=\"#7c3aed\"/></svg>"
+  },
+  {
+   "id": "n13",
+   "x": 175,
+   "y": 271,
+   "w": 390,
+   "h": 119,
    "testo": "**Energia potenziale elettrica** $U$\n$U = k\\,\\dfrac{Q\\,q}{r}$ (cariche con il loro segno)\nnegativa se si attraggono, positiva se si respingono; zero a distanza infinita\n$[U] = \\text J$",
    "colore": "bianco"
   },
   {
-   "id": "n9",
+   "id": "n14",
    "x": 600,
-   "y": 96,
+   "y": 271,
    "w": 390,
-   "h": 144,
-   "testo": "**Potenziale elettrico** $V$\n$V = \\dfrac{U}{q} = k\\,\\dfrac{Q}{r}$ ($Q$ con il suo segno)\nnon dipende dalla carica di prova\n$U = q\\,V$\n$[V] = \\text V = \\text{J/C}$ (volt)",
+   "h": 119,
+   "testo": "**Potenziale elettrico** $V$\n$V = \\dfrac{U}{q} = k\\,\\dfrac{Q}{r}$ ($Q$ con il suo segno)\nnon dipende dalla carica di prova; $U = q\\,V$\n$[V] = \\text V = \\text{J/C}$ (volt)",
    "colore": "bianco"
   },
   {
-   "id": "n10",
+   "id": "n15",
    "x": 10,
-   "y": 272,
-   "w": 300,
+   "y": 414,
+   "w": 320,
    "h": 135,
-   "testo": "**Sovrapposizione degli effetti**\nogni carica contribuisce come se le altre non ci fossero\n$U_{tot} = U_1 + U_2 + \\cdots$\n$V_{tot} = V_1 + V_2 + \\cdots$\nsomma **algebrica** (con i segni)",
-   "colore": "verde"
-  },
-  {
-   "id": "n11",
-   "x": 320,
-   "y": 272,
-   "w": 300,
-   "h": 135,
-   "testo": "**Superfici equipotenziali**\npunti con lo stesso $V$\nsempre $\\perp$ alle linee di campo\nper una carica: sfere concentriche\nfra due lastre: piani paralleli alle lastre",
+   "testo": "**Linee di campo**\ntangenti a $\\vec E$; escono da +, entrano in −\nnon si incrociano mai; più fitte dove $E$ è più intenso\n**campo uniforme** fra due lastre con segni opposti: linee parallele ed equidistanti, dalla + alla −",
    "colore": "azzurro"
   },
   {
-   "id": "n12",
-   "x": 630,
-   "y": 272,
-   "w": 360,
+   "id": "n16",
+   "x": 340,
+   "y": 414,
+   "w": 320,
+   "h": 135,
+   "testo": "**Superfici equipotenziali**\npunti con lo stesso $V$; sempre $\\perp$ alle linee di campo\nper una carica: sfere concentriche\nfra due lastre: piani paralleli alle lastre",
+   "colore": "azzurro"
+  },
+  {
+   "id": "n17",
+   "x": 670,
+   "y": 414,
+   "w": 320,
    "h": 135,
    "testo": "**Differenza di potenziale** (tensione)\n$\\Delta V = V_{arrivo} - V_{partenza}$, in volt\n$\\Delta U = q\\,\\Delta V$\nsenza differenza di potenziale una carica lasciata libera non si muove",
    "colore": "viola"
   },
   {
-   "id": "n13",
+   "id": "n18",
    "x": 10,
-   "y": 429,
-   "w": 300,
-   "h": 274,
+   "y": 559,
+   "w": 320,
+   "h": 144,
    "testo": "**Una carica in un campo**\n$\\vec F = q\\,\\vec E$ (verso opposto a $\\vec E$ se $q<0$)\n$\\vec a = \\dfrac{q}{m}\\,\\vec E$: dipende dalla particella\nil peso di elettroni e protoni si trascura",
    "colore": "giallo"
   },
   {
-   "id": "n14",
-   "x": 320,
-   "y": 429,
-   "w": 300,
-   "h": 274,
+   "id": "n19",
+   "x": 340,
+   "y": 559,
+   "w": 320,
+   "h": 144,
    "testo": "**Il moto con l'energia**\n$K + U$ resta costante\nogni carica va verso $U$ più bassa: le positive verso $V$ più basso, le negative verso $V$ più alto\npartendo da ferma: $K = \\lvert q\\rvert\\,\\lvert\\Delta V\\rvert$",
    "colore": "giallo"
   },
   {
-   "id": "n15",
-   "x": 630,
-   "y": 429,
-   "w": 360,
-   "h": 274,
+   "id": "n20",
+   "x": 670,
+   "y": 559,
+   "w": 320,
+   "h": 144,
    "testo": "**Esperimento di Millikan**\ngoccioline d'olio cariche ferme fra due lastre: $\\lvert q\\rvert\\,E = m\\,g$\nle cariche misurate sono sempre multipli interi di $e$: la carica è quantizzata",
    "colore": "rosa"
   }
@@ -180,16 +226,24 @@
  "frecce": [
   {
    "id": "f1",
-   "da": "n8",
-   "a": "n9",
+   "da": "n10",
+   "a": "n11",
+   "tipo": "freccia",
+   "colore": "viola",
+   "testo": "$\\div\\, q$"
+  },
+  {
+   "id": "f2",
+   "da": "n13",
+   "a": "n14",
    "tipo": "freccia",
    "colore": "arancio",
    "testo": "$\\div\\, q$"
   },
   {
-   "id": "f2",
-   "da": "n9",
-   "a": "n12",
+   "id": "f3",
+   "da": "n14",
+   "a": "n17",
    "tipo": "tratteggiata",
    "colore": "viola"
   }

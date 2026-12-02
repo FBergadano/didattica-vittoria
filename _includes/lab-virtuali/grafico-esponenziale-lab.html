@@ -1,15 +1,26 @@
 {% comment %}
-Grafico interattivo di y = a^x: uno slider fa scorrere la base a da 2 a 4
+Grafico interattivo di y = a^x: uno slider fa scorrere la base a da 2 a 8
 (passo 0,1). La curva si aggiorna mentre si trascina; sono evidenziati i punti
 con x = -1, 0, 1, 2, 3 (quelli che stanno nel riquadro) e il punto (0;1), che
 non si muove mai. Assi fissi: x da -4 a 3, y da 0 a 10. Nessun parametro.
-In stampa resta il grafico con a = 2.
+Mentre lo studente sposta lo slider (e per 5 secondi dopo l'ultimo
+movimento) compaiono delle frecce, che si muovono con la curva: sui punti con
+x > 0 indicano che, aumentando la base, il grafico «si alza», sul punto con
+x = -1 che «si abbassa» (al contrario se la base diminuisce); un'altra freccia
+indica che il punto (0;1) «resta fermo». All'apertura, con a = 2, le frecce
+non ci sono. Fisso sul grafico, sopra la coda di sinistra, il commento
+«si avvicina a zero senza mai raggiungerlo: y = 0 è un asintoto
+orizzontale», con una freccia verso la coda; l'asintoto y = 0 è tratteggiato in viola
+sopra l'asse x.
+Insieme alle frecce, a destra, compare «La curva cresce più rapidamente!»
+(«meno rapidamente» se la base diminuisce).
+In stampa resta il grafico con a = 2, senza frecce.
 {% endcomment %}
 <div class="gel-widget" id="gel-esp">
-  <svg class="gel-svg" viewBox="0 0 540 330" role="img" aria-label="Grafico di y uguale a alla x, con la base a scelta con lo slider fra 2 e 4"></svg>
+  <svg class="gel-svg" viewBox="0 0 540 330" role="img" aria-label="Grafico di y uguale a alla x, con la base a scelta con lo slider fra 2 e 8"></svg>
   <div class="gel-ctrl">
     <label for="gel-a">base $a$</label>
-    <input type="range" id="gel-a" min="2" max="4" step="0.1" value="2">
+    <input type="range" id="gel-a" min="2" max="8" step="0.1" value="2">
     <span class="gel-val">2</span>
   </div>
 </div>
@@ -42,7 +53,27 @@ In stampa resta il grafico con a = 2.
   for (var k = -4; k <= 3; k++) if (k) el('text', { x: X(k), y: B + 19, 'font-size': 14, 'text-anchor': 'middle', fill: '#334155' }, String(k).replace('-', '−'));
   for (var k = 2; k <= 10; k += 2) el('text', { x: x0 - 7, y: Y(k) + 5, 'font-size': 14, 'text-anchor': 'end', fill: '#334155' }, k);
   el('text', { x: x0 - 7, y: Y(1) + 5, 'font-size': 14, 'text-anchor': 'end', fill: '#334155' }, '1');
+  // asintoto y = 0, tratteggiato sopra l'asse x
+  el('line', { x1: L - 6, y1: B, x2: R + 4, y2: B, stroke: '#7c3aed', 'stroke-width': 3.2, 'stroke-dasharray': '9 6' });
+  // commento fisso sull'asintoto, con la freccia verso la coda di sinistra
+  ['si avvicina a zero', 'senza mai raggiungerlo:', 'y = 0 è un asintoto orizzontale'].forEach(function(s, i) {
+    el('text', { x: L + 6, y: Y(3) + 15 * i, 'font-size': 13, fill: '#7c3aed' }, s);
+  });
+  (function() {
+    var x1 = X(-3.45), y1 = Y(3) + 36, x2 = X(-3.3), y2 = Y(0) - 7, an = Math.atan2(y2 - y1, x2 - x1), h = 8;
+    el('line', { x1: x1, y1: y1, x2: x2 - h * .7 * Math.cos(an), y2: y2 - h * .7 * Math.sin(an), stroke: '#7c3aed', 'stroke-width': 1.8 });
+    el('path', { d: 'M' + x2 + ',' + y2 + ' L' + (x2 - h * Math.cos(an) + h * .55 * Math.sin(an)) + ',' + (y2 - h * Math.sin(an) - h * .55 * Math.cos(an))
+      + ' L' + (x2 - h * Math.cos(an) - h * .55 * Math.sin(an)) + ',' + (y2 - h * Math.sin(an) + h * .55 * Math.cos(an)) + ' z', fill: '#7c3aed' });
+  })();
   var g = el('g', {});
+  function freccia(x1, y1, x2, y2, c) {
+    var an = Math.atan2(y2 - y1, x2 - x1), h = 8;
+    el('line', { x1: x1, y1: y1, x2: x2 - h * .7 * Math.cos(an), y2: y2 - h * .7 * Math.sin(an), stroke: c, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, undefined, g);
+    el('path', { d: 'M' + x2 + ',' + y2 + ' L' + (x2 - h * Math.cos(an) + h * .55 * Math.sin(an)) + ',' + (y2 - h * Math.sin(an) - h * .55 * Math.cos(an))
+      + ' L' + (x2 - h * Math.cos(an) - h * .55 * Math.sin(an)) + ',' + (y2 - h * Math.sin(an) + h * .55 * Math.cos(an)) + ' z', fill: c }, undefined, g);
+  }
+  // frecce: visibili mentre si scorre e per 5 s dopo; verso: +1 base in aumento, -1 in diminuzione
+  var frecce = false, verso = 0, prec = 2, timer = null;
   function disegna(a) {
     while (g.firstChild) g.removeChild(g.firstChild);
     var d = '', primo = true;
@@ -56,16 +87,38 @@ In stampa resta il grafico con a = 2.
       var y = Math.pow(a, x); if (y > ymax) return;
       el('circle', { cx: X(x), cy: Y(y), r: 5, fill: x === 0 ? '#0e7490' : '#fff', stroke: '#0e7490', 'stroke-width': 2 }, undefined, g);
     });
-    el('text', { x: X(0) + 10, y: Y(1) + 19, 'font-size': 14, fill: '#0e7490' }, '(0;1)', g);
-    var lab = el('text', { x: X(1.6), y: Y(Math.min(9, Math.pow(a, 1.6))) - 12, 'font-size': 18, 'font-style': 'italic', 'text-anchor': 'end', fill: '#c2410c' }, undefined, g);
+    el('text', { x: X(0) - 9, y: Y(1) - 9, 'font-size': 14, 'text-anchor': 'end', fill: '#0e7490' }, '(0;1)', g);
+    if (frecce && verso) {
+      ['La curva cresce', verso > 0 ? 'più rapidamente!' : 'meno rapidamente'].forEach(function(s, i) {
+        el('text', { x: R - 2, y: Y(2.2) + 16 * i, 'font-size': 14, 'font-weight': 700, 'text-anchor': 'end', fill: '#2563eb' }, s, g);
+      });
+      var cb = '#2563eb', sale = verso > 0;
+      [-1, 1, 2, 3].forEach(function(x) {
+        var y = Math.pow(a, x); if (y > ymax) return;
+        var su = (x > 0) === sale, fx = X(x) - 12, fy = Y(y);
+        if (su) freccia(fx, fy - 6, fx, fy - 32, cb); else freccia(fx, fy - 32, fx, fy - 6, cb);
+      });
+      el('text', { x: X(1) - 22, y: Y(a) - 14, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'end', fill: cb }, sale ? 'si alza' : 'si abbassa', g);
+      el('text', { x: X(-1) - 22, y: Y(1 / a) - 14, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'end', fill: cb }, sale ? 'si abbassa' : 'si alza', g);
+      el('text', { x: X(1.05), y: Y(0) - 8, 'font-size': 15, 'font-weight': 700, fill: '#0e7490' }, 'resta fermo', g);
+      freccia(X(1.0), Y(0) - 13, X(0) + 9, Y(1) + 4, '#0e7490');
+    }
+    var xl = Math.log(6.5) / Math.log(a), lab = el('text', { x: X(xl) - 10, y: Y(6.5), 'font-size': 18, 'font-style': 'italic', 'text-anchor': 'end', fill: '#c2410c' }, undefined, g);
     lab.appendChild(document.createTextNode('y = ' + String(a).replace('.', ',')));
     var sup = document.createElementNS(NS, 'tspan'); sup.setAttribute('dy', '-8'); sup.setAttribute('font-size', '12'); sup.textContent = 'x'; lab.appendChild(sup);
     out.textContent = String(a).replace('.', ',');
   }
   function aggiorna() { disegna(Math.round(parseFloat(sl.value) * 10) / 10); }
-  sl.addEventListener('input', aggiorna);
+  sl.addEventListener('input', function() {
+    var a = Math.round(parseFloat(sl.value) * 10) / 10;
+    if (a > prec) verso = 1; else if (a < prec) verso = -1;
+    prec = a; frecce = true;
+    clearTimeout(timer);
+    timer = setTimeout(function() { frecce = false; aggiorna(); }, 5000);
+    aggiorna();
+  });
   aggiorna();
-  window.addEventListener('beforeprint', function() { disegna(2); });
+  window.addEventListener('beforeprint', function() { var f = frecce; frecce = false; disegna(2); frecce = f; });
   window.addEventListener('afterprint', aggiorna);
 })();
 </script>

@@ -1,0 +1,192 @@
+{% comment %}
+Esercizio «Dove vanno i punti?» sulle trasformazioni dei grafici.
+Su una griglia c'è il grafico grigio di f(x) = base^x, con alcuni pallini
+(A, B, C, …) nei punti con le x indicate. Per ogni passo (per esempio
+f(x)+2, poi f(x)−2, poi |f(x)−2|) lo studente tocca la griglia nel punto in cui
+va ciascun pallino: si risponde un pallino alla volta, e il clic si aggancia
+all'incrocio della griglia più vicino. Al primo errore su un pallino compare un
+indizio; al secondo il punto giusto viene segnato (e conta come errore). Finiti
+i pallini di un passo, compaiono la curva trasformata e il suo asintoto
+(tratteggiato in viola), e si passa al passo successivo.
+Esito: _lvEsito('ptr', id, giusto) alla fine dell'ultimo passo; giusto se non
+c'è stato nessun errore. Nessun salvataggio nel browser.
+
+Parametri:
+  id     (obbligatorio) identificativo, diverso per ogni esercizio della pagina
+  base   base dell'esponenziale (default 2)
+  punti  le x dei pallini, separate da virgole (default "0,1,2,3"):
+         conviene sceglierle in modo che tutte le coordinate siano intere
+  passi  i passi, separati da ";". Ogni passo è una o più trasformazioni,
+         separate da "+", applicate nell'ordine a f(x):
+           su2 (sale di 2)        giu2 (scende di 2)
+           dx1 (destra di 1)      sx1 (sinistra di 1)
+           mx  (simmetria rispetto all'asse x: −f)
+           my  (simmetria rispetto all'asse y: f(−x))
+           abs (valore assoluto)
+         es. passi="su2;giu2;giu2+abs" → f(x)+2, poi f(x)−2, poi |f(x)−2|
+{% endcomment %}
+{%- assign _ptr_id = include.id | default: 'ptr' -%}
+<div class="ptr-widget" id="ptr-{{ _ptr_id }}" data-base="{{ include.base | default: 2 }}" data-punti="{{ include.punti | default: '0,1,2,3' }}" data-passi="{{ include.passi }}" data-nosave>
+  <div class="ptr-testa"><span class="ptr-passo"></span> <span class="ptr-f"></span></div>
+  <svg class="ptr-svg" role="img" aria-label="Griglia con il grafico della funzione e i punti da spostare"></svg>
+  <p class="ptr-msg" aria-live="polite"></p>
+  <div class="ptr-bott"><button type="button" class="ptr-avanti" hidden>Avanti →</button><button type="button" class="ptr-rifai" hidden>Ricomincia</button></div>
+</div>
+<style>
+.ptr-widget { margin: .6rem auto; max-width: 520px; }
+.ptr-testa { text-align: center; font-size: 1.05rem; margin-bottom: .2rem; }
+.ptr-passo { color: #64748b; font-size: .9rem; }
+.ptr-svg { width: 100%; height: auto; display: block; touch-action: manipulation; cursor: crosshair; font-family: inherit; }
+.ptr-msg { min-height: 2.6em; margin: .35rem .2rem 0; font-size: .95rem; text-align: center; color: #334155; }
+.ptr-msg.ok { color: #15803d; }
+.ptr-msg.err { color: #b91c1c; }
+.ptr-bott { text-align: center; }
+.ptr-avanti, .ptr-rifai { border: 1px solid #c2410c; background: #c2410c; color: #fff; border-radius: 6px; padding: .25rem .9rem; cursor: pointer; font: inherit; font-weight: 600; }
+.ptr-rifai { background: #fff; color: #c2410c; }
+@media print { .ptr-msg, .ptr-bott { display: none; } }
+</style>
+<script>
+(function(){
+  var W = document.getElementById('ptr-{{ _ptr_id }}'); if (!W || W.dataset.pronto) return; W.dataset.pronto = 1;
+  var ID = '{{ _ptr_id }}', NS = 'http://www.w3.org/2000/svg';
+  var base = parseFloat(W.dataset.base), XS = W.dataset.punti.split(',').map(Number);
+  var PASSI = W.dataset.passi.split(';').map(function(p) { return p.trim().split('+').map(function(o) { return o.trim(); }); });
+  var svg = W.querySelector('svg'), msg = W.querySelector('.ptr-msg'), avanti = W.querySelector('.ptr-avanti'), rifai = W.querySelector('.ptr-rifai');
+  var lPasso = W.querySelector('.ptr-passo'), lF = W.querySelector('.ptr-f');
+  var LET = 'ABCDEFGH';
+  function f(x) { return Math.pow(base, x); }
+  // una trasformazione: come sposta un punto, e come cambia la funzione
+  function op(o) {
+    var m = /^([a-z]+)(\d*(?:\.\d+)?)$/.exec(o), k = m[1], n = m[2] ? parseFloat(m[2]) : 0;
+    return {
+      pt: { su: function(p) { return [p[0], p[1] + n]; }, giu: function(p) { return [p[0], p[1] - n]; },
+            dx: function(p) { return [p[0] + n, p[1]]; }, sx: function(p) { return [p[0] - n, p[1]]; },
+            mx: function(p) { return [p[0], -p[1]]; }, my: function(p) { return [-p[0], p[1]]; },
+            abs: function(p) { return [p[0], Math.abs(p[1])]; } }[k],
+      fn: function(g) { return { su: function(x) { return g(x) + n; }, giu: function(x) { return g(x) - n; },
+            dx: function(x) { return g(x - n); }, sx: function(x) { return g(x + n); },
+            mx: function(x) { return -g(x); }, my: function(x) { return g(-x); },
+            abs: function(x) { return Math.abs(g(x)); } }[k]; },
+      k: k, n: n
+    };
+  }
+  // la formula del passo, in LaTeX: si costruisce applicando le trasformazioni a "f(x)"
+  function formula(ops) {
+    var arg = 'x', est = '', sopra = false;   // est: ciò che sta fuori da f(...), come "{F}+2"
+    var e = '{F}';
+    ops.forEach(function(o) {
+      var n = o.n, nn = String(n).replace('.', '{,}');
+      if (o.k === 'su') { e = e + '+' + nn; sopra = true; }
+      else if (o.k === 'giu') { e = e + '-' + nn; sopra = true; }
+      else if (o.k === 'dx') arg = arg === 'x' ? 'x-' + nn : arg.replace('x', '(x-' + nn + ')');
+      else if (o.k === 'sx') arg = arg === 'x' ? 'x+' + nn : arg.replace('x', '(x+' + nn + ')');
+      else if (o.k === 'my') arg = arg === 'x' ? '-x' : arg.replace(/^x/, '-x');
+      else if (o.k === 'mx') { e = sopra ? '-\\left(' + e + '\\right)' : '-' + e; sopra = true; }
+      else if (o.k === 'abs') { e = '\\left\\lvert ' + e + '\\right\\rvert'; sopra = false; }
+    });
+    return '$y=' + e.replace('{F}', 'f(' + arg + ')') + '$';
+  }
+  var passi = PASSI.map(function(ps) {
+    var ops = ps.map(op), g = f;
+    ops.forEach(function(o) { g = o.fn(g); });
+    return { ops: ops, g: g, tex: formula(ops), punti: XS.map(function(x) { var p = [x, f(x)]; ops.forEach(function(o) { p = o.pt(p); }); return p; }) };
+  });
+  // finestra: tutti i punti di partenza e di arrivo, più un po' di margine
+  var allP = XS.map(function(x) { return [x, f(x)]; });
+  passi.forEach(function(p) { allP = allP.concat(p.punti); });
+  var xmin = Math.min(-3, Math.min.apply(null, allP.map(function(p) { return p[0]; })) - 1);
+  var xmax = Math.max(3, Math.max.apply(null, allP.map(function(p) { return p[0]; })) + 1);
+  var ymin = Math.min(-1, Math.min.apply(null, allP.map(function(p) { return p[1]; })) - 1);
+  var ymax = Math.max(2, Math.max.apply(null, allP.map(function(p) { return p[1]; })) + 1);
+  var U = 30, M = 22, WW = (xmax - xmin) * U + 2 * M, HH = (ymax - ymin) * U + 2 * M;
+  svg.setAttribute('viewBox', '0 0 ' + WW + ' ' + HH);
+  W.style.maxWidth = Math.min(520, WW + 20) + 'px';
+  function X(x) { return M + (x - xmin) * U; }
+  function Y(y) { return M + (ymax - y) * U; }
+  function el(n, at, txt, par) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; (par || svg).appendChild(e); return e; }
+  var cid = 'ptr-clip-' + ID, cp = el('clipPath', { id: cid }, undefined, el('defs', {}));
+  el('rect', { x: M, y: M, width: WW - 2 * M, height: HH - 2 * M }, undefined, cp);
+  for (var x = xmin; x <= xmax; x++) el('line', { x1: X(x), y1: M, x2: X(x), y2: HH - M, stroke: '#e2e8f0' });
+  for (var y = ymin; y <= ymax; y++) el('line', { x1: M, y1: Y(y), x2: WW - M, y2: Y(y), stroke: '#e2e8f0' });
+  el('line', { x1: M, y1: Y(0), x2: WW - M + 8, y2: Y(0), stroke: '#334155', 'stroke-width': 1.5 });
+  el('line', { x1: X(0), y1: HH - M, x2: X(0), y2: M - 8, stroke: '#334155', 'stroke-width': 1.5 });
+  for (var x = xmin; x <= xmax; x++) if (x) el('text', { x: X(x), y: Y(0) + 14, 'font-size': 11, 'text-anchor': 'middle', fill: '#64748b' }, String(x).replace('-', '−'));
+  for (var y = ymin; y <= ymax; y++) if (y) el('text', { x: X(0) - 5, y: Y(y) + 4, 'font-size': 11, 'text-anchor': 'end', fill: '#64748b' }, String(y).replace('-', '−'));
+  function curva(g, col, w, dash, par) {
+    var d = '', primo = true, N = 400;
+    for (var i = 0; i <= N; i++) {
+      var x = xmin + (xmax - xmin) * i / N, y = g(x);
+      if (!isFinite(y) || y > ymax + 2 || y < ymin - 2) { primo = true; continue; }
+      d += (primo ? 'M' : 'L') + X(x).toFixed(1) + ',' + Y(y).toFixed(1); primo = false;
+    }
+    var at = { d: d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round', 'clip-path': 'url(#' + cid + ')' };
+    if (dash) at['stroke-dasharray'] = dash;
+    el('path', at, undefined, par);
+  }
+  function asintoto(g) { var a = g(-40), b = g(40); return Math.abs(a) < 50 ? a : (Math.abs(b) < 50 ? b : null); }
+  function coord(p) { return '(' + String(p[0]).replace('-', '−') + ';' + String(p[1]).replace('-', '−') + ')'; }
+  function tipografa(e) { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([e]).catch(function() {}); }
+  // il grafico di partenza, grigio, con i pallini
+  var g0 = el('g', {});
+  curva(f, '#94a3b8', 2.4, null, g0);
+  XS.forEach(function(x, i) {
+    el('circle', { cx: X(x), cy: Y(f(x)), r: 5, fill: '#94a3b8' }, undefined, g0);
+    el('text', { x: X(x) - 8, y: Y(f(x)) - 7, 'font-size': 12, 'font-weight': 700, 'text-anchor': 'end', fill: '#64748b', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }, LET[i], g0);
+  });
+  var gT = el('g', {}), gP = el('g', {}), segno = el('circle', { r: 11, fill: 'none', stroke: '#c2410c', 'stroke-width': 2.5, opacity: 0 });
+  var iP = 0, iQ = 0, tent = 0, errori = 0, attivo = true;
+  function iniziaPasso() {
+    while (gT.firstChild) gT.removeChild(gT.firstChild);
+    while (gP.firstChild) gP.removeChild(gP.firstChild);
+    iQ = 0; tent = 0; attivo = true; avanti.hidden = true; rifai.hidden = true;
+    lPasso.textContent = passi.length > 1 ? 'Passo ' + (iP + 1) + ' di ' + passi.length + ':' : '';
+    lF.textContent = passi[iP].tex; tipografa(lF);
+    chiedi();
+  }
+  function chiedi() {
+    var p = [XS[iQ], f(XS[iQ])];
+    segno.setAttribute('cx', X(p[0])); segno.setAttribute('cy', Y(p[1])); segno.setAttribute('opacity', 1);
+    msg.className = 'ptr-msg';
+    msg.textContent = 'Tocca la griglia dove va il punto ' + LET[iQ] + coord(p) + '.';
+  }
+  function metti(p, giusto) {
+    el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 5.5, fill: giusto ? '#c2410c' : '#fff', stroke: '#c2410c', 'stroke-width': 2 }, undefined, gP);
+    el('text', { x: X(p[0]) + 8, y: Y(p[1]) - 7, 'font-size': 12, 'font-weight': 700, fill: '#c2410c', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }, LET[iQ] + '′', gP);
+  }
+  function prossimo() {
+    iQ++; tent = 0;
+    if (iQ < XS.length) { chiedi(); return; }
+    // passo finito: la curva trasformata e il suo asintoto
+    segno.setAttribute('opacity', 0); attivo = false;
+    var P = passi[iP], a = asintoto(P.g);
+    if (a !== null) el('line', { x1: M, y1: Y(a), x2: WW - M, y2: Y(a), stroke: '#7c3aed', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, undefined, gT);
+    curva(P.g, '#c2410c', 2.6, null, gT);
+    msg.className = 'ptr-msg ok';
+    if (iP < passi.length - 1) { msg.textContent = 'Ecco il grafico. Passa alla trasformazione successiva.'; avanti.hidden = false; }
+    else {
+      msg.textContent = errori === 0 ? 'Tutto giusto, al primo colpo!' : 'Finito. Errori: ' + errori + '. Se vuoi, ricomincia da capo.';
+      rifai.hidden = false;
+      try { window._lvEsito && _lvEsito('ptr', ID, errori === 0); } catch (e) {}
+    }
+  }
+  svg.addEventListener('click', function(ev) {
+    if (!attivo) return;
+    var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    var q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    var cx = Math.round(xmin + (q.x - M) / U), cy = Math.round(ymax - (q.y - M) / U);
+    if (cx < xmin || cx > xmax || cy < ymin || cy > ymax) return;
+    var giusto = passi[iP].punti[iQ];
+    if (cx === giusto[0] && cy === giusto[1]) { metti(giusto, true); prossimo(); return; }
+    tent++; errori++;
+    var x0 = el('text', { x: X(cx), y: Y(cy) + 5, 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle', fill: '#b91c1c' }, '✕', gP);
+    setTimeout(function() { if (x0.parentNode) x0.parentNode.removeChild(x0); }, 900);
+    msg.className = 'ptr-msg err';
+    if (tent === 1) msg.textContent = 'Non è lì. Il punto ' + LET[iQ] + ' è ' + coord([XS[iQ], f(XS[iQ])]) + ': con questa trasformazione cambia la x, la y o tutte e due? Di quanto?';
+    else { metti(giusto, false); msg.textContent = 'Il punto ' + LET[iQ] + '′ è ' + coord(giusto) + ': l\'ho segnato io. Guarda bene dove è finito.';
+      attivo = false; setTimeout(function() { attivo = true; prossimo(); }, 1800); }
+  });
+  avanti.onclick = function() { iP++; iniziaPasso(); };
+  rifai.onclick = function() { iP = 0; errori = 0; iniziaPasso(); };
+  iniziaPasso();
+})();
+</script>

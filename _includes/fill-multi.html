@@ -6,12 +6,15 @@ Parametri:
           uguali con la virgola o con il punto decimale e con o senza spazi.
           Le formule $...$ fuori dalle parentesi funzionano come sempre.
   s     — soluzione/spiegazione mostrata dopo la verifica (facoltativa)
+  grande — (facoltativo, "1") caratteri più grandi e caselle più larghe; una
+          casella dentro <sup>…</sup> diventa un esponente da riempire, es.
+          testo="$2^5\cdot2^{-2}=2$<sup>[3]</sup>" grande="1"
 Un solo pulsante ✓ controlla tutte le caselle (verde giusta, rossa sbagliata);
 coriandoli se sono tutte giuste. Le risposte restano salvate nel browser.
 Esempio:
   {% include fill-multi.html testo="Per scaldare di [1] K un chilo di acqua servono [4186] J." %}
 {% endcomment %}
-<p class="fillm-wrap" data-tpl="{{ include.testo | escape }}" data-sol="{{ include.s | escape }}"></p>
+<p class="fillm-wrap{% if include.grande %} fillm-grande{% endif %}" data-tpl="{{ include.testo | escape }}" data-sol="{{ include.s | escape }}"></p>
 <div class="fill-fb"></div>
 <script>
 (function(){

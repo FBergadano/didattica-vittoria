@@ -590,13 +590,13 @@ Scegli una base fra $2$, $3$ e $4$. Poi scegli un valore di $x$, calcola $y=a^x$
 Ecco il grafico della funzione esponenziale.
 
 {% include box-anim.html %}
-Sposta lo slider per cambiare la base $a$ da $2$ a $4$, e guarda come cambia la curva. Ritrovi anche i punti che hai calcolato tu?
+Sposta lo slider per cambiare la base $a$ da $2$ a $8$, e guarda come cambia la curva. Ritrovi anche i punti che hai calcolato tu?
 
 {% include lab-virtuali/grafico-esponenziale-lab.html %}
 {% include box-end.html %}
 
 {% include margin-note.html testo="che cosa si vede nel grafico" %}
-Confrontalo con la tua previsione. La curva passa per il punto $(0;1)$, perché con zero passi si resta a $1$, qualunque sia la base. Andando verso destra sale, e sempre più ripidamente: ogni passo avanti moltiplica l'altezza per $2$. Andando verso sinistra, invece, ogni passo indietro dimezza l'altezza: la curva scende, ma non arriva mai a zero, perché la metà di un numero positivo è ancora un numero positivo. Si avvicina all'asse $x$ quanto vogliamo, senza mai toccarlo. Una retta a cui un grafico si avvicina sempre di più, senza raggiungerla, si chiama <definizione>asintoto</definizione>: per $y=2^x$ l'asintoto è l'asse $x$, cioè la retta $y=0$.
+Confrontalo con la tua previsione. La curva passa per il punto $(0;1)$, perché con zero passi si resta a $1$, qualunque sia la base. Andando verso destra sale, e sempre più ripidamente: ogni passo avanti moltiplica l'altezza per $2$. Andando verso sinistra, invece, ogni passo indietro dimezza l'altezza: la curva scende, ma non arriva mai a zero. Si avvicina all'asse $x$ quanto vogliamo, senza mai toccarlo. Una retta a cui un grafico si avvicina sempre di più, senza raggiungerla, si chiama <definizione>asintoto</definizione>: per $y=2^x$ l'asintoto è l'asse $x$, cioè la retta $y=0$.
 {% include margin-note-end.html %}
 
 {% include box-imp.html testo="Il grafico con la base maggiore di 1" %}
@@ -607,14 +607,943 @@ Il grafico della funzione esponenziale $f(x)=a^x$ con $a>1$
 - verso sinistra si avvicina all'asse $x$ senza toccarlo: la retta $y=0$ è un **asintoto**.
 {% include box-end.html %}
 
+## Quando la base è fra 0 e 1
+
+{% include margin-note.html testo="ogni passo avanti dimezza" %}
+Finora la base era maggiore di $1$, e ogni passo avanti faceva crescere il valore. Che cosa succede se la base è un numero fra $0$ e $1$, per esempio $a=\frac12$? Ogni passo avanti moltiplica per $\frac12$, cioè **dimezza**. 
+{% include margin-note-end.html %}
+
+{% capture _rPrevMezzi %}Con $x=0$ vale $1$, quindi il grafico passa ancora per $(0;1)$. Andando verso destra ogni passo dimezza: $\frac12$, $\frac14$, $\frac18$… La curva scende e si avvicina all'asse $x$, senza toccarlo mai. Andando verso sinistra, invece, ogni passo indietro divide per $\frac12$, cioè raddoppia: $2$, $4$, $8$… La curva sale, sempre più ripida. È il grafico di $y=2^x$ visto allo specchio.{% endcapture %}
+{% include risposta-aperta.html id="ra-prevedi-mezzi" tipo="prevedi" domanda="Come immagini il grafico di $y=\left(\frac12\right)^x$? Calcola qualche punto, per esempio con $x=0$, $1$, $2$ e con $x=-1$, $-2$, e confrontalo con il grafico di $y=2^x$." risposta=_rPrevMezzi %}
+
+{% include margin-note.html testo="un passo avanti con 1/2 è un passo indietro con 2" %}
+Fare un passo avanti con la base $\frac12$ vuol dire dividere per $2$: è esattamente quello che fa un passo **indietro** con la base $2$. Quindi $x$ passi avanti con la base $\frac12$ equivalgono a $x$ passi indietro con la base $2$:
+
+$$\left(\frac12\right)^x=2^{-x}.$$
 
 
+{% include margin-note-end.html %}
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+|---|---|---|---|---|---|
+| $2^x$ | $\frac14$ | $\frac12$ | $1$ | $2$ | $4$ |
+| $\left(\frac12\right)^x$ | $4$ | $2$ | $1$ | $\frac12$ | $\frac14$ |
 
 
+Guarda la tabella: il valore che $\left(\frac12\right)^x$ ha in un certo $x$, $2^x$ lo ha in $-x$. Per esempio $\left(\frac12\right)^{-2}=4=2^2$. Lo stesso succede con la base $\frac13$ e la base $3$, con $\frac14$ e $4$, e così via:
+
+$$
+\left(\frac13\right)^x=3^{-x},\qquad \left(\frac14\right)^x=4^{-x},\qquad \left(\frac15\right)^x=5^{-x},\qquad \left(\frac1\pi\right)^x=\pi^{-x} \ \ldots
+$$
+
+{% include box-imp.html testo="Il meno a esponente" %}
+Il meno a esponente **ribalta** la base:
+
+$$
+a^{-x}=\left(\frac1a\right)^x, \qquad \left(\frac1a\right)^{-x}=a^x.
+$$
+
+{% include box-end.html %}
+
+{% include margin-note.html testo="il grafico allo specchio" %}
+Quindi il grafico di $y=\left(\frac12\right)^x$ è lo stesso di $y=2^{-x}$. Conoscendo il grafico di $y=2^x$, non c'è bisogno di ricostruire la tabella daccapo: <u markdown="span">possiamo semplicemente pensare a quel *meno* davanti alla $x$ come a una **riflessione rispetto all'asse delle $y$**.</u>  
+Il grafico di $y=\left(\frac12\right)^x$ si ottiene da quello di $y=2^x$ cambiando segno a tutte le $x$: <u markdown="span">è il **simmetrico rispetto all'asse $y$**</u>, cioè la trasformazione $f(-x)$ che conosci già. Allo stesso modo, il grafico di $y=\left(\frac13\right)^x$ è il simmetrico di quello di $y=3^x$, il grafico di $y=\left(\frac14\right)^x$ è il simmetrico di quello di $y=4^x$, e così via.
+
+{% include margin-note-end.html %}
+
+{% include box-anim.html %}
+In blu c'è il grafico di $y=\left(\frac12\right)^x$; tratteggiato in arancione, quello di $y=2^x$. I trattini grigi uniscono i punti simmetrici, che stanno alla stessa altezza. Sposta lo slider per cambiare la base: $\frac12$, $\frac13$, $\frac14$, fino a $\frac18$. La curva tratteggiata ha sempre la base capovolta: $2$, $3$, $4$, fino a $8$. Poi premi «Specchia» per vedere come si costruisce il grafico blu: quello tratteggiato si ribalta attorno all'asse $y$.
+
+{% include lab-virtuali/specchio-esponenziale-lab.html %}
+{% include box-end.html %}
+
+Lo stesso vale per qualunque base fra $0$ e $1$, anche se non è scritta come frazione con il numeratore $1$: basta capovolgerla. Per esempio:
+- $0{,}2=\frac15$, quindi il grafico di $y=0{,}2^x$ è il simmetrico di quello di $y=5^x$; 
+- capovolgendo $\frac23$ si ottiene $\frac32$, quindi il grafico di $y=\left(\frac23\right)^x$ è il simmetrico di quello di $y=\left(\frac32\right)^x$.
+
+{% include box-imp.html testo="Il grafico con la base fra 0 e 1" %}
+Il grafico della funzione esponenziale $f(x)=a^x$ con $0<a<1$
+- è il simmetrico, rispetto all'asse $y$, del grafico che ha la base capovolta: per esempio, il grafico di $y=\left(\frac12\right)^x$ è il simmetrico di quello di $y=2^x$, il grafico di $y=\left(\frac13\right)^x$ è il simmetrico di quello di $y=3^x$;
+- <u markdown="span">passa sempre per il punto $(0;1)$</u>;
+- sta tutto **sopra** l'asse $x$: $a^x$ è sempre positivo;
+- è <definizione>decrescente</definizione>: più grande è $x$, più piccolo è $a^x$;
+- verso destra si avvicina all'asse $x$ senza toccarlo: la retta $y=0$ è ancora un **asintoto**, ma questa volta a destra.
+{% include box-end.html %}
+
+{% include box-warn.html testo="Un errore da evitare" %}
+**Una cosa sola alla volta.** Per passare da $2^x$ a $\left(\frac12\right)^x$ si fa **una sola** di queste due cose: o si capovolge la base, o si cambia segno all'esponente. Se si fanno tutte e due, si torna al punto di partenza: $\left(\frac12\right)^{-x}=2^x$, che non è il simmetrico di $2^x$, ma $2^x$ stesso.
+{% include box-end.html %}
+
+{% include box-ex.html testo="Verifica Subito!" %}
+{% include scorri.html %}
+{% include scorri-slide.html %}
+{% capture _qMezzi %}[
+{"t":"Il grafico di $y=\\left(\\frac13\\right)^x$ passa per il punto $(0;1)$.","ok":true,"s":"Sì: con zero passi si resta a $1$, qualunque sia la base."},
+{"t":"Il grafico di $y=0{,}5^x$, andando verso destra, a un certo punto scende sotto l'asse $x$.","ok":false,"s":"No: ogni passo dimezza, e la metà di un numero positivo è ancora positiva. La curva si avvicina all'asse $x$ senza mai toccarlo."},
+{"t":"$\\left(\\frac15\\right)^x=5^{-x}$","ok":true,"s":"Sì: un passo avanti con la base $\\frac15$ divide per $5$, proprio come un passo indietro con la base $5$."},
+{"t":"$y=\\left(\\frac32\\right)^x$ è decrescente, perché la base è una frazione.","ok":false,"s":"No: conta se la base è maggiore o minore di $1$, non se è scritta come frazione. $\\frac32=1{,}5$ è maggiore di $1$, quindi la funzione è crescente."},
+{"t":"$y=2^{-x}$ è decrescente.","ok":true,"s":"Sì: $2^{-x}=\\left(\\frac12\\right)^x$, che ha la base fra $0$ e $1$."}
+]{% endcapture %}
+{% include quiz.html domande=_qMezzi id="q-base-mezzi" senza_esempi="true" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Trascina ciascuna funzione nella colonna giusta.
+
+{% capture _sCresc %}[
+{"t":"y = 3ˣ","c":0},{"t":"y = (5/2)ˣ","c":0},{"t":"y = 1,01ˣ","c":0},{"t":"y = (1/2)⁻ˣ","c":0},
+{"t":"y = 0,9ˣ","c":1},{"t":"y = (1/4)ˣ","c":1},{"t":"y = 10⁻ˣ","c":1},{"t":"y = (2/3)ˣ","c":1}
+]{% endcapture %}
+{% include sort.html id="sort-cresc-decr" dati=_sCresc col0="Crescenti" col1="Decrescenti" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Completa, scrivendo i risultati come numeri interi o come frazioni.
+
+{% include fill-multi.html testo="$\left(\frac13\right)^{-2}=$ [9], $\quad \left(\frac13\right)^{0}=$ [1], $\quad \left(\frac13\right)^{2}=$ [1/9]." s="Con la base $\frac13$ ogni passo avanti divide per $3$, ogni passo indietro moltiplica per $3$: due passi indietro danno $9$, due passi avanti $\frac19$." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Quanti punti hanno in comune i grafici di $y=4^x$ e di $y=\left(\frac14\right)^x$?
+{% capture _oComune %}[
+{"v":"a","t":"Nessuno"},
+{"v":"b","t":"Uno solo, il punto $(0;1)$"},
+{"v":"c","t":"Due, uno a destra e uno a sinistra dell'asse $y$"},
+{"v":"d","t":"Infiniti"}
+]{% endcapture %}
+{% include mcq.html id="mcq-comune-specchio" opts=_oComune ok="b" s="I due grafici sono simmetrici rispetto all'asse $y$: uno sale e l'altro scende, e si incontrano soltanto sull'asse $y$, nel punto $(0;1)$." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Il punto $(3;8)$ sta sul grafico di $y=2^x$. Quale di questi punti sta sul grafico di $y=\left(\frac12\right)^x$, alla stessa altezza?
+{% capture _oSpec %}[
+{"v":"a","t":"$(3;-8)$"},
+{"v":"b","t":"$(-3;8)$"},
+{"v":"c","t":"$(8;3)$"},
+{"v":"d","t":"$(-8;3)$"}
+]{% endcapture %}
+{% include mcq.html id="mcq-punto-specchio" opts=_oSpec ok="b" s="Il grafico di $y=\left(\frac12\right)^x$ è il simmetrico di quello di $y=2^x$ rispetto all'asse $y$: le $x$ cambiano segno, le $y$ restano uguali. Infatti $\left(\frac12\right)^{-3}=2^3=8$." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Ogni volta che tocca terra, una pallina rimbalza fino al $60\%$ dell'altezza del rimbalzo precedente. Se parte da $1$ metro, dopo $n$ rimbalzi arriva a $h=0{,}6^n$ metri. Com'è il grafico di $h$ in funzione di $n$?
+{% capture _oRimb %}[
+{"v":"a","t":"Crescente, perché i rimbalzi aumentano"},
+{"v":"b","t":"Decrescente, e si avvicina a zero senza arrivarci"},
+{"v":"c","t":"Una retta che scende fino a zero"},
+{"v":"d","t":"Decrescente, e dopo un po' diventa negativo"}
+]{% endcapture %}
+{% include mcq.html id="mcq-rimbalzi" opts=_oRimb ok="b" s="La base $0{,}6$ è fra $0$ e $1$: a ogni rimbalzo l'altezza si moltiplica per $0{,}6$, quindi diminuisce, ma resta sempre positiva. Non è una retta: ogni volta perde il $40\%$ di quello che ha, quindi all'inizio perde molto, poi sempre meno. Nella realtà, dopo un certo numero di rimbalzi la pallina si ferma: il modello vale finché i rimbalzi si vedono." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+{% capture _rDueCambi %}Il compagno ha fatto due cambiamenti, e ognuno ribalta il grafico rispetto all'asse $y$: due ribaltamenti riportano il grafico dov'era. Infatti $\left(\frac12\right)^{-x}=\left(2^{-1}\right)^{-x}=2^x$. Il simmetrico di $y=2^x$ rispetto all'asse $y$ si ottiene con un solo cambiamento: $y=\left(\frac12\right)^x$, oppure $y=2^{-x}$, che è la stessa funzione.{% endcapture %}
+{% include risposta-aperta.html id="ra-due-cambi" tipo="errore" domanda="Un compagno scrive: «Il simmetrico di $y=2^x$ rispetto all'asse $y$ è $y=\left(\frac12\right)^{-x}$: ho capovolto la base e ho cambiato segno all'esponente.» Dov'è l'errore?" risposta=_rDueCambi %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+{% capture _rSaleSx %}Andando verso sinistra si fanno passi indietro. Con la base $\frac12$ un passo indietro divide per $\frac12$, cioè moltiplica per $2$: ogni passo verso sinistra raddoppia l'altezza. E raddoppiare un numero sempre più grande vuol dire aggiungere ogni volta di più: $2$, $4$, $8$, $16$… Per questo la curva sale sempre più ripida.{% endcapture %}
+{% include risposta-aperta.html id="ra-sale-sinistra" tipo="spiega" domanda="Spiega con le tue parole perché il grafico di $y=\left(\frac12\right)^x$, andando verso sinistra, sale sempre più ripidamente." risposta=_rSaleSx %}
+{% include scorri-slide-end.html %}
+{% include scorri-end.html %}
+{% include box-end.html %}
 
 
+# Trasformare il grafico dell'esponenziale
+
+{% include margin-note.html testo="lo stesso metodo" %}
+Hai già imparato a disegnare il grafico di una funzione trasformata partendo da quello della funzione di partenza, senza una tabella di valori. Con l'esponenziale si fa allo stesso modo: si parte dal grafico di $y=a^x$, e lo si sposta o lo si ribalta. Insieme al grafico si sposta anche l'asintoto.
+{% include margin-note-end.html %}
+
+{% include box-ricorda.html testo="Le trasformazioni dei grafici" %}
+Partendo dal grafico di $y=f(x)$:
+
+| Funzione | Che cosa succede al grafico |
+|---|---|
+| $y=a^x+k$ | sale di $k$ (scende, se $k$ è negativo) |
+| $y=a^{x+h}$ | si sposta di $h$ verso **sinistra** (verso destra, se $h$ è negativo) |
+| $y=-f(x)$ | si ribalta rispetto all'asse $x$ |
+| $y=f(-x)$ | si ribalta rispetto all'asse $y$ |
+| $y=\lvert f(x)\rvert$ | la parte che sta sotto l'asse $x$ si ribalta sopra; il resto non cambia |
+
+{% include box-end.html %}
+
+{% capture _rPrevTrasf %}In $y=2^x-1$ il grafico scende di $1$: il punto $(0;1)$ va in $(0;0)$ e l'asintoto diventa $y=-1$. In $y=2^{x-1}$ il grafico va di $1$ verso destra: il punto $(0;1)$ va in $(1;1)$, e l'asintoto resta $y=0$.{% endcapture %}
+{% include risposta-aperta.html id="ra-prevedi-trasf" tipo="prevedi" domanda="Prima di guardare l'animazione: nei grafici di $y=2^x-1$ e di $y=2^{x-1}$, dove vanno il punto $(0;1)$ e l'asintoto $y=0$ del grafico di $y=2^x$?" risposta=_rPrevTrasf %}
+
+{% include box-anim.html %}
+Scegli una trasformazione: la curva arancione parte da $y=2^x$ e si trasforma sotto i tuoi occhi. Segui il punto $(0;1)$ e l'asintoto.
+
+{% include lab-virtuali/trasformazioni-esponenziale-lab.html %}
+{% include box-end.html %}
+
+<u markdown="span">Nel grafico di $y=a^x+k$ l'asintoto è la retta $y=k$</u>. Cioè, anche l'asintoto si solleva/si abbassa di $k$.
 
 
+## Dove vanno i punti?
+
+{% include margin-note.html testo="si seguono i punti" %}
+Per disegnare un grafico trasformato non serve ricordare a memoria che cosa fa ogni trasformazione: basta prendere qualche punto del grafico di partenza e chiedersi dove va. Se il grafico sale di $2$, ogni punto sale di $2$; se si sposta a destra di $1$, ogni punto si sposta a destra di $1$; e così via. Trovati i punti, la curva ci passa in mezzo.
+{% include margin-note-end.html %}
+
+{% include box-ex.html testo="Prova tu!" %}
+In ogni esercizio c'è, in grigio, il grafico di $f(x)=2^x$ con alcuni punti. Per ogni trasformazione tocca la griglia nel punto in cui va ciascun punto, uno alla volta.
+{% include scorri.html %}
+{% include scorri-slide.html %}
+**Su e giù.**
+{% include esercizi/punti-trasformati.html id="pt-verticali" passi="su2;giu2;giu2+abs" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+**Destra e sinistra.** Attenzione al segno!
+{% include esercizi/punti-trasformati.html id="pt-orizzontali" passi="dx1;sx2" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+**Il ribaltamento rispetto all'asse $x$.**
+{% include esercizi/punti-trasformati.html id="pt-ribalta-x" punti="0,1,2" passi="mx;mx+su4" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+**Il ribaltamento rispetto all'asse $y$.**
+{% include esercizi/punti-trasformati.html id="pt-ribalta-y" passi="my;my+giu1" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+**Il valore assoluto.** Prima abbassa, poi ribalta sopra quello che sta sotto l'asse $x$.
+{% include esercizi/punti-trasformati.html id="pt-assoluto" passi="giu4;giu4+abs" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+**Due trasformazioni insieme.** Fai una trasformazione alla volta, nell'ordine.
+{% include esercizi/punti-trasformati.html id="pt-insieme" punti="0,1,2" passi="dx1+giu2;sx1+mx" %}
+{% include scorri-slide-end.html %}
+{% include scorri-end.html %}
+{% include box-end.html %}
+
+Quando hai preso la mano, non serve più spostare i punti uno per uno: guardando la formula, devi saper dire subito com'è il grafico. È quello che ti chiede il prossimo esercizio.
+
+{% include box-ex.html testo="Verifica Subito!" %}
+{% include scorri.html %}
+{% include scorri-slide.html %}
+Qual è il grafico di $y=2^x-3$?
+
+{% capture _s %}Taglia l'asse $y$ in $2^0-3=-2$, e ha l'asintoto $y=-3$: il grafico di $y=2^x$ è sceso di $3$.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="sg-meno3" scelte="su3;giu3;dx3;sx3" ok="2" s=_s %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Qual è il grafico di $y=2^{x+2}$?
+
+{% capture _s %}L'esponente $x+2$ vale zero in $x=-2$: lì il grafico vale $1$. Il grafico di $y=2^x$ è andato di $2$ verso sinistra, e l'asintoto è ancora $y=0$.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="sg-piu2" scelte="dx2;su2;sx2;giu2" ok="3" s=_s %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Qual è il grafico di $y=3-2^x$?
+
+{% capture _s %}$3-2^x=-2^x+3$: il grafico sta sotto la retta $y=3$, che è l'asintoto, scende verso destra e taglia l'asse $y$ in $3-1=2$.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="sg-tre-meno" scelte="mx+su3;su3+mx;my+su3;mx+giu3" ok="1" s=_s %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Qual è il grafico di $y=\lvert 2^x-4\rvert$?
+
+{% capture _s %}Non va mai sotto l'asse $x$, lo tocca dove $2^x=4$, cioè in $x=2$, e taglia l'asse $y$ in $\lvert1-4\rvert=3$. A sinistra si avvicina alla retta $y=4$.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="sg-assoluto" scelte="giu4;giu4+abs;my+giu4+abs;su4" ok="2" s=_s %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+Qual è il grafico di $y=2^{-x}-1$?
+
+{% capture _s %}$2^{-x}=\left(\frac12\right)^x$ scende verso destra; abbassato di $1$, passa per l'origine e ha l'asintoto $y=-1$, questa volta a destra.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="sg-meno-x" scelte="mx+giu1;my+giu1;giu1;my+su1" ok="2" s=_s %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+{% include fill-multi.html testo="Il grafico di $y=3^x+2$ taglia l'asse $y$ nel punto $(0;$ [3]$)$ e ha come asintoto la retta $y=$ [2]." s="Con $x=0$: $3^0+2=1+2=3$. Il grafico di $y=3^x$ è salito di $2$, e con lui il suo asintoto: da $y=0$ a $y=2$." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+{% capture _qTrasf %}[
+{"t":"Il grafico di $y=2^x-1$ passa per l'origine.","ok":true,"s":"Sì: con $x=0$, $2^0-1=1-1=0$."},
+{"t":"Il grafico di $y=2^x+1$ taglia l'asse $x$.","ok":false,"s":"No: $2^x$ è sempre positivo, quindi $2^x+1$ è sempre maggiore di $1$. Il grafico sta tutto sopra il suo asintoto, la retta $y=1$."},
+{"t":"Il grafico di $y=-2^x$ sta tutto sotto l'asse $x$.","ok":true,"s":"Sì: $2^x$ è sempre positivo, quindi $-2^x$ è sempre negativo. È il grafico di $y=2^x$ ribaltato rispetto all'asse $x$."},
+{"t":"Il grafico di $y=2^{x-5}$ ha come asintoto la retta $y=-5$.","ok":false,"s":"No: il grafico si sposta di $5$ verso destra, e una retta orizzontale spostata verso destra resta la stessa. L'asintoto è ancora $y=0$."},
+{"t":"$y=2^{-x}$ e $y=-2^x$ hanno lo stesso grafico.","ok":false,"s":"No: $y=2^{-x}$ è il simmetrico rispetto all'asse $y$, e sta sopra l'asse $x$; $y=-2^x$ è il simmetrico rispetto all'asse $x$, e sta sotto."}
+]{% endcapture %}
+{% include quiz.html domande=_qTrasf id="q-trasf-esp" senza_esempi="true" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+{% include fill-multi.html testo="Il grafico di $y=\lvert 2^x-8\rvert$ tocca l'asse $x$ in $x=$ [3], tocca l'asse $y$ in $y=$ [7] e, a sinistra, ha come asintoto la retta $y=$ [8]." s="$2^x-8=0$ quando $2^x=8$, cioè in $x=3$. Con $x=0$: $\lvert1-8\rvert=7$. Il grafico di $y=2^x-8$ ha l'asintoto $y=-8$; il valore assoluto ribalta sopra la parte a sinistra di $x=3$, e con lei l'asintoto, che diventa $y=8$." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+{% capture _rTaglia %}Il grafico di $y=2^x$ sta tutto sopra il suo asintoto $y=0$, che è proprio l'asse $x$: si avvicina all'asse senza toccarlo. Il grafico di $y=2^x-1$ è lo stesso, abbassato di $1$: adesso l'asintoto è la retta $y=-1$, e il grafico sta tutto sopra di lei. Fra $y=-1$ e la parte alta del grafico c'è l'asse $x$, e il grafico lo attraversa, in $x=0$.{% endcapture %}
+{% include risposta-aperta.html id="ra-perche-taglia" tipo="spiega" domanda="Perché il grafico di $y=2^x-1$ taglia l'asse $x$, mentre quello di $y=2^x$ non lo taglia mai?" risposta=_rTaglia %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html %}
+{% capture _rQuattro %}$y=4-2^x$ è la stessa funzione di $y=-2^x+4$. Prima ribalto $y=2^x$ rispetto all'asse $x$: ottengo $y=-2^x$, che sta tutto sotto l'asse $x$, passa per $(0;-1)$ e ha l'asintoto $y=0$ a sinistra. Poi alzo tutto di $4$: il punto va in $(0;3)$ e l'asintoto diventa $y=4$. Il grafico tocca l'asse $y$ in $(0;3)$ e l'asse $x$ dove $2^x=4$, cioè in $(2;0)$. È decrescente: a sinistra si avvicina alla retta $y=4$ da sotto, a destra scende sempre più ripido.{% endcapture %}
+{% include risposta-aperta.html id="ra-quattro-meno" tipo="spiega" domanda="Disegna sul quaderno il grafico di $y=4-2^x$, a partire dalle trasformazioni e non con una tabella di valori. Poi descrivilo qui: dove tocca gli assi? Qual è l'asintoto? È crescente o decrescente?" risposta=_rQuattro %}
+{% include scorri-slide-end.html %}
+{% include scorri-end.html %}
+{% include box-end.html %}
+
+
+### Schema riassuntivo
+
+{% include mappa.html id="esponenziale" %}
+
+# Esercizi di riepilogo
+
+Niente calcolatrice: tutti i conti si fanno a mano.
+
+### Le proprietà delle potenze
+
+{% include ex.html diff=1 %}
+Vero o falso?
+
+{% capture _qRiePot %}[
+{"t":"$a^0=1$ per qualunque base $a$ positiva.","ok":true,"s":"Sì: zero passi, e si resta a $1$."},
+{"t":"$2^{-3}=-8$","ok":false,"s":"No: tre passi indietro, cioè tre volte diviso $2$: $2^{-3}=\\frac18$. Il risultato è positivo."},
+{"t":"$4^{\\frac12}=2$","ok":true,"s":"Sì: mezzo passo moltiplica per $\\sqrt4=2$."},
+{"t":"$\\left(2^3\\right)^2=2^5$","ok":false,"s":"No: nella potenza di una potenza gli esponenti si moltiplicano: $\\left(2^3\\right)^2=2^6$."},
+{"t":"$3^2\\cdot3^4=3^6$","ok":true,"s":"Sì: stessa base, gli esponenti si sommano."}
+]{% endcapture %}
+{% include quiz.html domande=_qRiePot id="q-rie-potenze" senza_esempi="true" %}
+{% include spoiler.html testo="Indizio" %}
+Pensa ai passi: un esponente negativo vuol dire passi indietro, un esponente frazionario una frazione di passo.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+Calcola, scrivendo i risultati come numeri interi o come frazioni.
+
+{% include fill-multi.html grande="1" testo="$5^0=$ [1], $\quad 2^{-1}=$ [1/2|0,5], $\quad 10^{-3}=$ [1/1000|0,001], $\quad 9^{\frac12}=$ [3], $\quad 8^{\frac13}=$ [2]." s="$10^{-3}$ vuol dire dividere tre volte per $10$; $8^{\frac13}$ è il numero che, moltiplicato tre volte per sé stesso, dà $8$." %}
+{% include spoiler.html testo="Indizio" %}
+$a^{-1}=\dfrac1a$, $\;a^{\frac12}=\sqrt a$, $\;a^{\frac13}=\sqrt[3]a$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+Collega ciascuna espressione con la proprietà che serve per semplificarla e con il risultato.
+
+{% capture _dRiePot %}[
+{"l":"$2^3\\cdot2^4$","m":"stessa base: si sommano gli esponenti","r":"$2^7$"},
+{"l":"$5^6:5^2$","m":"stessa base: si sottraggono gli esponenti","r":"$5^4$"},
+{"l":"$\\left(3^2\\right)^5$","m":"potenza di potenza: si moltiplicano gli esponenti","r":"$3^{10}$"},
+{"l":"$2^3\\cdot5^3$","m":"stesso esponente: si moltiplicano le basi","r":"$10^3$"}
+]{% endcapture %}
+{% include match.html id="rie-match-potenze" dati=_dRiePot col1="Espressione" col2="Proprietà" col3="Risultato" %}
+{% include spoiler.html testo="Indizio" %}
+Guarda prima che cosa hanno in comune le due potenze: la base o l'esponente?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+Scrivi ciascuna espressione come un'unica potenza: completa l'esponente.
+
+{% include fill-multi.html grande="1" testo="$2^5\cdot2^{-2}=2$<sup>[3]</sup> $\qquad 3^4:3^7=3$<sup>[-3|−3]</sup><br>$\left(5^{-2}\right)^3=5$<sup>[-6|−6]</sup> $\qquad 7^{\frac12}\cdot7^{\frac12}=7$<sup>[1]</sup>" s="$5+(-2)=3$; $\;4-7=-3$; $\;(-2)\cdot3=-6$; $\;\frac12+\frac12=1$: due mezzi passi fanno un passo intero." %}
+{% include spoiler.html testo="Indizio" %}
+Le proprietà valgono anche con gli esponenti negativi e frazionari: attento ai segni.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Calcola.
+
+{% include fill-multi.html grande="1" testo="$\left(\frac12\right)^{-3}=$ [8], $\quad \left(\frac23\right)^{-2}=$ [9/4], $\quad \left(\frac1{10}\right)^{-2}=$ [100]." s="Un esponente negativo capovolge la frazione: $\left(\frac23\right)^{-2}=\left(\frac32\right)^2=\frac94$." %}
+{% include spoiler.html testo="Indizio" %}
+Un passo indietro con la base $\frac12$ divide per $\frac12$, cioè moltiplica per $2$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Calcola.
+
+{% include fill-multi.html grande="1" testo="$16^{\frac34}=$ [8], $\quad 27^{\frac23}=$ [9], $\quad 25^{-\frac12}=$ [1/5|0,2], $\quad 100^{\frac32}=$ [1000]." s="$16^{\frac34}=\left(\sqrt[4]{16}\right)^3=2^3=8$; $\;27^{\frac23}=\left(\sqrt[3]{27}\right)^2=3^2=9$; $\;25^{-\frac12}=\frac1{\sqrt{25}}=\frac15$; $\;100^{\frac32}=\left(\sqrt{100}\right)^3=10^3$." %}
+{% include spoiler.html testo="Indizio" %}
+$a^{\frac mn}=\left(\sqrt[n]a\right)^m$: conviene fare prima la radice, così i numeri restano piccoli.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Quale di queste uguaglianze è **sbagliata**?
+{% capture _oRieSb %}[
+{"v":"a","t":"$2^3\\cdot2^2=2^5$"},
+{"v":"b","t":"$2^3\\cdot3^2=6^5$"},
+{"v":"c","t":"$(2\\cdot3)^2=2^2\\cdot3^2$"},
+{"v":"d","t":"$2^{-2}=\\frac14$"}
+]{% endcapture %}
+{% include mcq.html id="rie-mcq-sbagliata" opts=_oRieSb ok="b" s="Gli esponenti si sommano solo se la base è la stessa, e le basi si moltiplicano solo se l'esponente è lo stesso. In $2^3\cdot3^2$ basi ed esponenti sono diversi: si calcola e basta, $8\cdot9=72$, mentre $6^5=7776$." %}
+{% include spoiler.html testo="Indizio" %}
+Ogni proprietà vale solo se le due potenze hanno qualcosa in comune.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Scrivi ciascun numero come potenza di $2$: completa l'esponente.
+
+{% include fill-multi.html grande="1" testo="$8=2$<sup>[3]</sup> $\qquad \dfrac14=2$<sup>[-2|−2]</sup> $\qquad 1=2$<sup>[0]</sup><br>$\sqrt2=2$<sup>[1/2|0,5]</sup> $\qquad 4\sqrt2=2$<sup>[5/2|2,5]</sup>" s="$4\sqrt2=2^2\cdot2^{\frac12}=2^{2+\frac12}=2^{\frac52}$." %}
+{% include spoiler.html testo="Indizio" %}
+Quanti passi, avanti o indietro, servono per arrivare a quel numero partendo da $1$?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+{% capture _rRieSomma %}Il compagno ha usato la proprietà del prodotto per una somma. Gli esponenti si sommano quando si **moltiplicano** potenze con la stessa base; qui invece le potenze si sommano. Si può raccogliere: $2^3+2^3=2\cdot2^3=2^4=16$, non $2^6=64$.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-somma-potenze" tipo="errore" domanda="Un compagno scrive: $2^3+2^3=2^6$. Dov'è l'errore? Qual è il risultato giusto?" risposta=_rRieSomma %}
+{% include spoiler.html testo="Indizio" %}
+Calcola tutti e due i membri: $2^3+2^3$ quanto fa? E $2^6$?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Trascina ciascun numero nella colonna giusta.
+
+{% capture _sRieMeno2 %}[
+{"t":"1/4","c":0},{"t":"0,25","c":0},{"t":"(1/2)²","c":0},{"t":"4⁻¹","c":0},
+{"t":"−4","c":1},{"t":"−1/4","c":1},{"t":"√2","c":1},{"t":"4","c":1}
+]{% endcapture %}
+{% include sort.html id="rie-sort-meno2" dati=_sRieMeno2 col0="Uguale a 2⁻²" col1="Diverso da 2⁻²" %}
+{% include spoiler.html testo="Indizio" %}
+$2^{-2}$ è positivo e più piccolo di $1$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Semplifica, scrivendo il risultato prima come potenza di $2$ e poi come frazione.
+
+{% include fill-multi.html grande="1" testo="$\dfrac{2^5\cdot2^{-3}}{2^4}=2$<sup>[-2|−2]</sup> $=$ [1/4|0,25]" s="Numeratore: $2^{5-3}=2^2$. Poi $2^2:2^4=2^{2-4}=2^{-2}=\frac14$." %}
+{% include spoiler.html testo="Indizio" %}
+Prima il numeratore, sommando gli esponenti; poi la divisione, sottraendoli.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Metti in ordine dal più piccolo al più grande.
+
+{% capture _d %}[
+{"t":"$2^{-3}$","pos":0},
+{"t":"$9^{-\\frac12}$","pos":1},
+{"t":"$5^0$","pos":2},
+{"t":"$8^{\\frac23}$","pos":3},
+{"t":"$\\left(\\frac13\\right)^{-2}$","pos":4}
+]{% endcapture %}
+{% include order.html id="rie-ord-potenze" dati=_d direz="dal più piccolo al più grande" %}
+{% include spoiler.html testo="Indizio" %}
+Calcola ciascun numero, poi confrontali.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+$2^{-3}=\frac18$, $\;9^{-\frac12}=\frac13$, $\;5^0=1$, $\;8^{\frac23}=4$, $\;\left(\frac13\right)^{-2}=9$.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=3 %}
+Calcola senza calcolatrice: $\left(9^{\frac12}\cdot27^{\frac13}\right)^2=$
+
+{% include fill-multi.html grande="1" testo="[81]" s="$9^{\frac12}=3$ e $27^{\frac13}=3$, quindi dentro la parentesi c'è $3\cdot3=9$, e $9^2=81$. In un altro modo: $9^{\frac12}\cdot27^{\frac13}=3^1\cdot3^1=3^2$, e $\left(3^2\right)^2=3^4=81$." %}
+{% include spoiler.html testo="Indizio" %}
+Scrivi $9$ e $27$ come potenze di $3$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=3 %}
+{% capture _rRieZero %}Dividendo una potenza per sé stessa si ottiene $1$: $a^m:a^m=1$. Ma per la proprietà del quoziente $a^m:a^m=a^{m-m}=a^0$. Le due cose devono essere uguali, quindi $a^0=1$. È lo stesso risultato dei passi: zero passi, e si resta a $1$.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-esponente-zero" tipo="spiega" domanda="Usa la proprietà del quoziente di potenze per spiegare perché $a^0=1$." risposta=_rRieZero %}
+{% include spoiler.html testo="Indizio" %}
+Quanto fa $a^m:a^m$? Calcolalo in due modi.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+### Il grafico dell'esponenziale
+
+{% include ex.html diff=1 %}
+Vero o falso?
+
+{% capture _qRieGraf %}[
+{"t":"Il grafico di $y=3^x$ passa per il punto $(0;1)$.","ok":true,"s":"Sì: $3^0=1$."},
+{"t":"La funzione $y=\\left(\\frac14\\right)^x$ è crescente.","ok":false,"s":"No: la base è fra $0$ e $1$, quindi è decrescente."},
+{"t":"Il grafico di $y=5^x$ taglia l'asse $x$.","ok":false,"s":"No: $5^x$ è sempre positivo. Il grafico si avvicina all'asse $x$ senza toccarlo: $y=0$ è un asintoto."},
+{"t":"La funzione $y=0{,}7^x$ è decrescente.","ok":true,"s":"Sì: $0{,}7$ è fra $0$ e $1$."},
+{"t":"I grafici di $y=2^x$ e di $y=3^x$ hanno in comune solo il punto $(0;1)$.","ok":true,"s":"Sì: passano tutti e due per $(0;1)$; per $x>0$ quello di $3^x$ sta sopra, per $x<0$ sta sotto."}
+]{% endcapture %}
+{% include quiz.html domande=_qRieGraf id="q-rie-grafici" senza_esempi="true" %}
+{% include spoiler.html testo="Indizio" %}
+Conta solo se la base è maggiore o minore di $1$; e un'esponenziale non è mai negativa.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+Trascina ciascuna funzione nella colonna giusta.
+
+{% capture _sRieCresc %}[
+{"t":"y = 1,5ˣ","c":0},{"t":"y = (4/3)ˣ","c":0},{"t":"y = 7ˣ","c":0},{"t":"y = (1/3)⁻ˣ","c":0},
+{"t":"y = 3⁻ˣ","c":1},{"t":"y = 0,1ˣ","c":1},{"t":"y = (3/5)ˣ","c":1},{"t":"y = 2⁻ˣ","c":1}
+]{% endcapture %}
+{% include sort.html id="rie-sort-cresc" dati=_sRieCresc col0="Crescenti" col1="Decrescenti" %}
+{% include spoiler.html testo="Indizio" %}
+Con il meno all'esponente la base si capovolge: $3^{-x}=\left(\frac13\right)^x$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+Quale di queste **non** è una funzione esponenziale?
+{% capture _oRieNon %}[
+{"v":"a","t":"$y=\\left(\\frac12\\right)^x$"},
+{"v":"b","t":"$y=\\left(\\sqrt2\\right)^x$"},
+{"v":"c","t":"$y=1^x$"},
+{"v":"d","t":"$y=0{,}9^x$"}
+]{% endcapture %}
+{% include mcq.html id="rie-mcq-non-esp" opts=_oRieNon ok="c" s="Con la base $1$ si moltiplica sempre per $1$, e il valore resta sempre $1$: è una costante. La base deve essere positiva e diversa da $1$." %}
+{% include spoiler.html testo="Indizio" %}
+Ricorda le due condizioni sulla base.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Trova la base.
+
+{% include fill-multi.html testo="Il grafico di $y=a^x$ passa per $(2;9)$: $a=$ [3]. $\quad$ Il grafico di $y=b^x$ passa per $(-1;5)$: $b=$ [1/5|0,2]." s="$a^2=9$ con $a$ positivo dà $a=3$. $b^{-1}=\frac1b=5$ dà $b=\frac15$." %}
+{% include spoiler.html testo="Indizio" %}
+Sostituisci le coordinate del punto nell'equazione: $x$ all'esponente, $y$ a sinistra.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Qual è il grafico di $y=\left(\frac13\right)^x$?
+
+{% capture _s %}È il simmetrico del grafico di $y=3^x$ rispetto all'asse $y$: passa per $(0;1)$, scende verso destra e sale verso sinistra, e sta tutto sopra l'asse $x$.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="rie-sg-terzo" base="3" scelte="su0;my;mx;mx+my" ok="2" s=_s %}
+{% include spoiler.html testo="Indizio" %}
+È decrescente, e non scende mai sotto l'asse $x$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Calcola il valore di ciascuna funzione in $x=-1$ e mettile in ordine, dal valore più piccolo al più grande.
+
+{% capture _d %}[
+{"t":"$y=3^x$","pos":0},
+{"t":"$y=2^x$","pos":1},
+{"t":"$y=\\left(\\frac12\\right)^x$","pos":2},
+{"t":"$y=\\left(\\frac13\\right)^x$","pos":3}
+]{% endcapture %}
+{% include order.html id="rie-ord-meno-uno" dati=_d direz="dal valore più piccolo al più grande" %}
+{% include spoiler.html testo="Indizio" %}
+Un passo indietro divide per la base.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+In $x=-1$ i valori sono $\frac13$, $\frac12$, $2$ e $3$. A sinistra dell'asse $y$ le basi maggiori di $1$ danno valori piccoli, quelle fra $0$ e $1$ valori grandi.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=2 %}
+Confronta i grafici di $y=2^x$ e di $y=5^x$.
+{% capture _oRieConfr %}[
+{"v":"a","t":"Il grafico di $5^x$ sta sempre sopra quello di $2^x$"},
+{"v":"b","t":"Per $x>0$ il grafico di $5^x$ sta sopra, per $x<0$ sta sotto"},
+{"v":"c","t":"Per $x>0$ il grafico di $5^x$ sta sotto, per $x<0$ sta sopra"},
+{"v":"d","t":"I due grafici non si incontrano mai"}
+]{% endcapture %}
+{% include mcq.html id="rie-mcq-confronto" opts=_oRieConfr ok="b" s="Si incontrano in $(0;1)$. Con passi avanti, moltiplicare per $5$ fa crescere più in fretta che moltiplicare per $2$: $5^1=5>2^1=2$. Con passi indietro, dividere per $5$ fa scendere più in fretta: $5^{-1}=\frac15<2^{-1}=\frac12$." %}
+{% include spoiler.html testo="Indizio" %}
+Prova con $x=1$ e con $x=-1$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+{% capture _rRieTaglia %}$2^{-3}=\frac18$ è piccolo, ma positivo: il punto $(-3;\frac18)$ sta poco sopra l'asse $x$, non sopra. Ogni passo indietro dimezza, e la metà di un numero positivo è ancora positiva: il grafico si avvicina all'asse $x$ sempre di più, ma non lo tocca mai.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-taglia-asse" tipo="errore" domanda="Un compagno disegna il grafico di $y=2^x$ in modo che tocchi l'asse $x$ in $x=-3$, «perché $2^{-3}$ è così piccolo che è praticamente zero». Dov'è l'errore?" risposta=_rRieTaglia %}
+{% include spoiler.html testo="Indizio" %}
+Quanto vale esattamente $2^{-3}$? È zero?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=3 %}
+{% capture _rRieSimm %}$\left(\frac14\right)^x=4^{-x}$: il valore che $\left(\frac14\right)^x$ ha in un certo $x$, $4^x$ lo ha in $-x$. Per esempio $\left(\frac14\right)^{-2}=16=4^2$. Quindi a ogni punto $(x;y)$ di un grafico corrisponde il punto $(-x;y)$ dell'altro, alla stessa altezza e dall'altra parte dell'asse $y$: è proprio la simmetria rispetto all'asse $y$.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-simmetria" tipo="spiega" domanda="Senza disegnarli, spiega perché i grafici di $y=4^x$ e di $y=\left(\frac14\right)^x$ sono simmetrici rispetto all'asse $y$." risposta=_rRieSimm %}
+{% include spoiler.html testo="Indizio" %}
+Scrivi $\left(\frac14\right)^x$ come potenza di $4$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+### Traslazioni e riflessioni
+
+{% include ex.html diff=1 %}
+Collega ciascuna funzione con la trasformazione che porta dal grafico di $y=2^x$ al suo.
+
+{% capture _dRieTr %}[
+{"l":"$y=2^x+1$","r":"sale di $1$"},
+{"l":"$y=2^{x+1}$","r":"si sposta di $1$ verso sinistra"},
+{"l":"$y=2^{x-1}$","r":"si sposta di $1$ verso destra"},
+{"l":"$y=-2^x$","r":"si ribalta rispetto all'asse $x$"},
+{"l":"$y=2^{-x}$","r":"si ribalta rispetto all'asse $y$"}
+]{% endcapture %}
+{% include match.html id="rie-match-trasf" dati=_dRieTr col1="Funzione" col3="Trasformazione" %}
+{% include spoiler.html testo="Indizio" %}
+Se il cambiamento è dentro l'esponente riguarda le $x$, se è fuori riguarda le $y$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+{% include fill-multi.html testo="Il grafico di $y=2^x+3$ taglia l'asse $y$ nel punto $(0;$ [4]$)$ e ha come asintoto la retta $y=$ [3]." s="$2^0+3=4$. Il grafico di $y=2^x$ è salito di $3$, e con lui l'asintoto." %}
+{% include spoiler.html testo="Indizio" %}
+Per il punto sull'asse $y$ metti $x=0$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+{% include fill-multi.html testo="Nel grafico di $y=2^{x-3}$, il punto $(0;1)$ del grafico di $y=2^x$ va nel punto $($ [3] $;$ [1] $)$." s="$2^{x-3}$ vale $1$ quando l'esponente è zero, cioè in $x=3$: il grafico si è spostato di $3$ verso destra." %}
+{% include spoiler.html testo="Indizio" %}
+Per quale $x$ l'esponente $x-3$ è zero?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=1 %}
+Dove vanno i punti? Fai un passo dopo l'altro.
+
+{% include esercizi/punti-trasformati.html id="rie-pt-giu-destra" passi="giu3;dx2" %}
+{% include spoiler.html testo="Indizio" %}
+Scendere cambia solo le $y$, spostarsi a destra solo le $x$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Dove vanno i punti, con le due simmetrie?
+
+{% include esercizi/punti-trasformati.html id="rie-pt-simmetrie" punti="0,1,2" passi="my;mx" %}
+{% include spoiler.html testo="Indizio" %}
+Con la simmetria rispetto all'asse $y$ cambia segno la $x$; con quella rispetto all'asse $x$ cambia segno la $y$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Qual è il grafico di $y=2^{x-1}+1$?
+
+{% capture _s %}Il grafico di $y=2^x$ si sposta di $1$ verso destra e sale di $1$: il punto $(0;1)$ va in $(1;2)$, e l'asintoto diventa $y=1$.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="rie-sg-destra-su" scelte="sx1+su1;dx1+su1;dx1+giu1;su2" ok="2" s=_s %}
+{% include spoiler.html testo="Indizio" %}
+Guarda prima l'asintoto, poi dove la curva vale $2$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Qual è il grafico di $y=-\left(\frac12\right)^x$?
+
+{% capture _s %}$\left(\frac12\right)^x$ è decrescente e sta sopra l'asse $x$; il meno davanti lo ribalta sotto. Il grafico passa per $(0;-1)$, sta tutto sotto l'asse $x$ e, andando verso destra, sale verso l'asintoto $y=0$.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="rie-sg-meno-mezzo" scelte="my;mx+my;mx;my+giu1" ok="2" s=_s %}
+{% include spoiler.html testo="Indizio" %}
+Il meno davanti cambia segno a tutte le $y$: il grafico sta sotto l'asse $x$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Il grafico di $y=2^x$ viene spostato di $3$ verso destra e poi abbassato di $1$. Quale funzione si ottiene?
+{% capture _oRieTrDes %}[
+{"v":"a","t":"$y=2^{x-3}-1$"},
+{"v":"b","t":"$y=2^{x+3}-1$"},
+{"v":"c","t":"$y=2^{x-1}-3$"},
+{"v":"d","t":"$y=2^{x-3}+1$"}
+]{% endcapture %}
+{% include mcq.html id="rie-mcq-scrivi-trasf" opts=_oRieTrDes ok="a" s="Verso destra di $3$: $x-3$ nell'esponente (il segno è al contrario). Giù di $1$: $-1$ fuori dall'esponente." %}
+{% include spoiler.html testo="Indizio" %}
+Controlla con il punto $(0;1)$: dove deve finire?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+{% include fill-multi.html testo="Il grafico di $y=3^{x+1}-9$ taglia l'asse $y$ in $y=$ [-6|−6], l'asse $x$ in $x=$ [1], e ha come asintoto la retta $y=$ [-9|−9]." s="Con $x=0$: $3^1-9=-6$. Taglia l'asse $x$ dove $3^{x+1}=9=3^2$, cioè $x+1=2$, $x=1$. Il grafico è sceso di $9$, e con lui l'asintoto." %}
+{% include spoiler.html testo="Indizio" %}
+Per l'asse $x$: quando vale $9$ la potenza $3^{x+1}$?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+{% include fill-multi.html testo="Il grafico di $y=8-2^x$ taglia l'asse $y$ in $y=$ [7], l'asse $x$ in $x=$ [3], e ha come asintoto la retta $y=$ [8]." s="$8-2^x=-2^x+8$: il grafico di $y=2^x$ ribaltato sotto l'asse $x$ e poi alzato di $8$. Con $x=0$: $8-1=7$; vale zero dove $2^x=8$, cioè in $x=3$." %}
+{% include spoiler.html testo="Indizio" %}
+Scrivilo come $-2^x+8$: quale ribaltamento, e quale traslazione?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+{% capture _rRieAsi %}L'asintoto si sposta insieme al grafico. Il grafico di $y=2^x+1$ è quello di $y=2^x$ alzato di $1$: si avvicina alla retta $y=1$, non all'asse $x$. Infatti $2^x+1$ è sempre maggiore di $1$, perché $2^x$ è positivo: il grafico non scende mai fino all'asse $x$.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-asintoto" tipo="errore" domanda="Un compagno dice: «Il grafico di $y=2^x+1$ ha come asintoto l'asse $x$, perché l'esponenziale si avvicina sempre all'asse $x$». Dov'è l'errore?" risposta=_rRieAsi %}
+{% include spoiler.html testo="Indizio" %}
+Che cosa succede all'asintoto quando il grafico sale?
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=3 %}
+Il grafico di $y=2^{x-h}+k$ ha come asintoto la retta $y=-2$ e passa per il punto $(3;2)$.
+
+{% include fill-multi.html testo="$k=$ [-2|−2], $\quad h=$ [1]" s="L'asintoto di $y=2^{x-h}+k$ è $y=k$, quindi $k=-2$. Poi $2^{3-h}-2=2$, cioè $2^{3-h}=4=2^2$: $3-h=2$, e $h=1$." %}
+{% include spoiler.html testo="Indizio" %}
+L'asintoto ti dà subito $k$; poi sostituisci il punto.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=3 %}
+{% include fill-multi.html testo="Il grafico di $y=\left(\frac12\right)^{x-2}$ taglia l'asse $y$ in $y=$ [4], passa per il punto $(2;$ [1]$)$ e ha come asintoto la retta $y=$ [0]." s="È il grafico di $y=\left(\frac12\right)^x$ spostato di $2$ verso destra. Con $x=0$: $\left(\frac12\right)^{-2}=4$. In $x=2$ l'esponente è zero, e vale $1$. Gli spostamenti verso destra non cambiano l'asintoto." %}
+{% include spoiler.html testo="Indizio" %}
+Dove l'esponente è zero la funzione vale $1$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=3 %}
+{% capture _rRieDue %}$y=2^{-x}+1$ è il simmetrico di $y=2^x$ rispetto all'asse $y$, alzato di $1$: taglia l'asse $y$ in $(0;2)$, è decrescente, sta tutto sopra la retta $y=1$, che è l'asintoto a destra. $y=-2^x+1$ è il simmetrico di $y=2^x$ rispetto all'asse $x$, alzato di $1$: taglia l'asse $y$ in $(0;0)$, cioè passa per l'origine, è decrescente, sta tutto sotto la retta $y=1$, che è l'asintoto a sinistra, e verso destra scende sempre più ripido. Hanno lo stesso asintoto e sono tutte e due decrescenti, ma uno sta sopra l'asintoto e l'altro sotto.{% endcapture %}
+{% include risposta-aperta.html id="ra-rie-due-grafici" tipo="spiega" domanda="Descrivi i grafici di $y=2^{-x}+1$ e di $y=-2^x+1$: dove tagliano l'asse $y$, qual è l'asintoto, se sono crescenti o decrescenti. In che cosa si somigliano e in che cosa sono diversi? Disegnali prima sul quaderno." risposta=_rRieDue %}
+{% include spoiler.html testo="Indizio" %}
+Il meno nell'esponente ribalta rispetto all'asse $y$, il meno davanti rispetto all'asse $x$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+### Il valore assoluto
+
+{% include ex.html diff=2 %}
+{% include fill-multi.html testo="Il grafico di $y=\lvert 2^x-2\rvert$ tocca l'asse $x$ in $x=$ [1], l'asse $y$ in $y=$ [1] e, a sinistra, ha come asintoto la retta $y=$ [2]." s="$2^x-2=0$ quando $2^x=2$, cioè in $x=1$. Con $x=0$: $\lvert1-2\rvert=1$. La parte a sinistra di $x=1$ stava sotto l'asse $x$, con l'asintoto $y=-2$: ribaltata sopra, l'asintoto diventa $y=2$." %}
+{% include spoiler.html testo="Indizio" %}
+Disegna prima $y=2^x-2$, poi ribalta sopra la parte che sta sotto l'asse $x$.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=2 %}
+Qual è il grafico di $y=\lvert 2^x-1\rvert$?
+
+{% capture _s %}Il grafico di $y=2^x-1$ passa per l'origine; a sinistra sta sotto l'asse $x$, con l'asintoto $y=-1$. Il valore assoluto ribalta sopra questa parte: il grafico tocca l'asse $x$ solo nell'origine, e a sinistra si avvicina alla retta $y=1$.{% endcapture %}
+{% include esercizi/scegli-grafico.html id="rie-sg-assoluto" scelte="giu1;giu1+abs;mx+su1;giu1+abs+su1" ok="2" s=_s %}
+{% include spoiler.html testo="Indizio" %}
+Il grafico non va mai sotto l'asse $x$, e passa per l'origine.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+{% include ex.html diff=3 %}
+Disegna sul quaderno il grafico di $y=\lvert 2^x-4\rvert$. Quante soluzioni ha l'equazione $\lvert 2^x-4\rvert=k$?
+
+{% include fill-multi.html testo="Con $k=2$: [2] soluzioni; con $k=4$: [1] soluzione; con $k=-1$: [0] soluzioni." s="Le soluzioni sono i punti in cui il grafico incontra la retta orizzontale $y=k$. A sinistra il grafico si avvicina a $y=4$ senza raggiungerla, a destra sale senza limiti. Con $k=2$ la retta taglia sia la parte di sinistra sia quella di destra; con $k=4$ solo quella di destra; con $k=-1$ nessuna, perché il grafico non va mai sotto l'asse $x$." %}
+{% include spoiler.html testo="Indizio" %}
+Conta i punti in cui la retta orizzontale $y=k$ incontra il grafico.
+{% include spoiler-end.html %}
+{% include ex-end.html %}
+
+
+# Esercizi simili alla verifica
+
+Questi esercizi sono fatti come quelli della verifica. Nella prima parte ci sono quelli che servono per arrivare fino a $9$: domande di teoria, calcoli con le potenze, grafici e qualche problema. Nell'ultima parte ci sono quelli per aggiungere punti, che chiedono di costruire da soli il modello esponenziale a partire da una situazione.
+
+Si risolvono per iscritto, sul quaderno, spiegando ogni passaggio. Niente calcolatrice. I grafici si disegnano a partire dalle trasformazioni, non con una tabella di valori. Se vi bloccate aprite l'indizio, e guardate la soluzione solo alla fine.
+
+### Le domande di teoria
+
+{% include ex.html diff=1 %}
+Che cos'è la funzione esponenziale? Che cosa rappresentano la base $a$ e la variabile $x$? Perché si chiede che la base sia positiva e diversa da $1$?
+{% include spoiler.html testo="Indizio" %}
+Pensa ai passi: che cosa succede con la base $1$? E con la base $-4$, se fai mezzo passo?
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+È la funzione $f(x)=a^x$: partendo da $1$, a ogni passo si moltiplica per la base $a$, e $x$ è il numero di passi, che può essere qualunque numero reale. La base deve essere diversa da $1$, perché moltiplicando sempre per $1$ il valore resterebbe sempre $1$: sarebbe una costante, non una grandezza che cresce o diminuisce. Deve essere positiva perché, per esempio, mezzo passo con la base $-4$ dovrebbe moltiplicare per un numero che, moltiplicato per sé stesso, dà $-4$, e un numero così non esiste: $(-4)^{\frac12}$ non ha senso.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=1 %}
+Descrivi le caratteristiche del grafico di $y=a^x$ quando $a>1$ e quando $0<a<1$. Come si ottiene il grafico di $y=\left(\frac13\right)^x$ da quello di $y=3^x$? Perché?
+{% include spoiler.html testo="Indizio" %}
+Dove taglia l'asse $y$? È crescente o decrescente? Dov'è l'asintoto? E ricorda che $\left(\frac13\right)^x=3^{-x}$.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+In entrambi i casi il grafico passa per $(0;1)$, sta tutto sopra l'asse $x$ e ha l'asintoto $y=0$. Con $a>1$ è crescente, sempre più ripido verso destra, e l'asintoto è a sinistra; con $0<a<1$ è decrescente, e l'asintoto è a destra. Il grafico di $y=\left(\frac13\right)^x$ è il simmetrico di quello di $y=3^x$ rispetto all'asse $y$, perché $\left(\frac13\right)^x=3^{-x}$: il valore che una funzione ha in $x$, l'altra lo ha in $-x$.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=2 %}
+Spiega, usando i passi, perché $a^{-1}=\dfrac1a$ e perché $a^{\frac12}=\sqrt a$.
+{% include spoiler.html testo="Indizio" %}
+Un passo indietro deve disfare un passo avanti; due mezzi passi fanno un passo intero.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+Un passo avanti moltiplica per $a$; un passo indietro deve disfarlo, quindi divide per $a$: partendo da $1$ si arriva a $1:a=\frac1a$. Mezzo passo moltiplica per un numero $b$ tale che due mezzi passi, cioè due moltiplicazioni per $b$, diano un passo intero: $b\cdot b=a$. Il numero positivo che, moltiplicato per sé stesso, dà $a$ è $\sqrt a$.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=2 %}
+Vero o falso? Motiva ogni risposta.
+
+(a) $2^{-x}$ è un numero negativo per ogni $x$ positivo.
+
+(b) $3^x>2^x$ per ogni numero reale $x$.
+
+(c) $f(x)=(-2)^x$ è una funzione esponenziale.
+
+(d) I grafici di $y=5^x$ e di $y=\left(\frac15\right)^x$ hanno un solo punto in comune.
+{% include spoiler.html testo="Indizio" %}
+Nella (b) prova con un numero negativo, per esempio $x=-1$. Nella (d) ricorda che uno dei due grafici è il simmetrico dell'altro.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) Falso: $2^{-x}=\frac1{2^x}$, e dividendo $1$ per un numero positivo si ottiene un numero positivo. (b) Falso: è vero per $x>0$, ma con $x=0$ i due valori sono uguali e con $x=-1$ si ha $3^{-1}=\frac13<\frac12=2^{-1}$. (c) Falso: la base deve essere positiva; per esempio $(-2)^{\frac12}$ non esiste. (d) Vero: i due grafici sono simmetrici rispetto all'asse $y$ e si incontrano solo in $(0;1)$; per $x>0$ uno sta sopra $1$ e l'altro sotto, per $x<0$ il contrario.
+{% include ex-sol-end.html %}
+
+### Le potenze
+
+{% include ex.html diff=1 %}
+Senza calcolatrice, metti in ordine dal più piccolo al più grande:
+
+$$4^{-1},\qquad 2^{-3},\qquad 8^{\frac13},\qquad \left(\frac12\right)^{-2},\qquad 9^0.$$
+
+{% include spoiler.html testo="Indizio" %}
+Calcola ciascun numero: passi indietro, radici, e ricorda che cosa succede con zero passi.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+$4^{-1}=\frac14$, $2^{-3}=\frac18$, $8^{\frac13}=2$, $\left(\frac12\right)^{-2}=4$, $9^0=1$. In ordine: $2^{-3}<4^{-1}<9^0<8^{\frac13}<\left(\frac12\right)^{-2}$.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=2 %}
+Calcola senza calcolatrice: (a) $8^{\frac23}\cdot4^{-\frac12}$; (b) $\left(27^{\frac13}\right)^{-2}$; (c) $\left(2^{-1}+2^{-2}\right)^{-1}$; (d) $32^{\frac35}$.
+{% include spoiler.html testo="Indizio" %}
+Fai prima le radici. Nella (c), dentro la parentesi c'è una somma: calcolala prima di fare l'esponente.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) $8^{\frac23}=\left(\sqrt[3]8\right)^2=4$ e $4^{-\frac12}=\frac1{\sqrt4}=\frac12$, quindi il risultato è $2$. (b) $27^{\frac13}=3$, e $3^{-2}=\frac19$. (c) $\frac12+\frac14=\frac34$, e $\left(\frac34\right)^{-1}=\frac43$. (d) $\sqrt[5]{32}=2$, e $2^3=8$.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=2 %}
+Scrivi come un'unica potenza di $3$ e di $2$: (a) $\dfrac{3^4\cdot9^{-1}}{27}$; (b) $\left(4^3\cdot2^{-5}\right)^{\frac12}$.
+{% include spoiler.html testo="Indizio" %}
+Scrivi prima $9$ e $27$ come potenze di $3$, e $4$ come potenza di $2$.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) $\dfrac{3^4\cdot3^{-2}}{3^3}=3^{4-2-3}=3^{-1}$. (b) $4^3=2^6$, quindi $\left(2^6\cdot2^{-5}\right)^{\frac12}=\left(2^1\right)^{\frac12}=2^{\frac12}$.
+{% include ex-sol-end.html %}
+
+### I grafici
+
+{% include ex.html diff=2 %}
+Sia $f(x)=2^{x+1}-4$.
+
+(a) Partendo da $y=2^x$, con quali trasformazioni ottieni il grafico di $f$? Disegnalo a partire dalle trasformazioni, non con una tabella di valori.
+
+(b) Trova i punti in cui il grafico tocca l'asse $x$ e quello in cui tocca l'asse $y$. Qual è l'asintoto?
+
+(c) Disegna il grafico di $y=\lvert f(x)\rvert$: in quali punti tocca gli assi? Qual è l'asintoto?
+{% include spoiler.html testo="Indizio" %}
+Il $+1$ nell'esponente sposta il grafico in orizzontale, il $-4$ fuori in verticale: attento al verso.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) Il grafico di $y=2^x$ si sposta di $1$ verso **sinistra** e poi scende di $4$. Il punto $(0;1)$ va in $(-1;1)$ e poi in $(-1;-3)$; l'asintoto diventa $y=-4$. (b) Asse $y$: $f(0)=2-4=-2$, punto $(0;-2)$. Asse $x$: $2^{x+1}=4=2^2$, cioè $x+1=2$, $x=1$: punto $(1;0)$. Asintoto $y=-4$, a sinistra. (c) La parte a sinistra di $x=1$, che sta sotto l'asse $x$, si ribalta sopra: il grafico tocca l'asse $x$ in $(1;0)$ e l'asse $y$ in $(0;2)$, e a sinistra si avvicina alla retta $y=4$.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=2 %}
+Sia $f(x)=4-2^{x-1}$.
+
+(a) Partendo da $y=2^x$, con quali trasformazioni ottieni il grafico di $f$? Disegnalo a partire dalle trasformazioni, non con una tabella di valori.
+
+(b) Trova i punti in cui il grafico tocca l'asse $x$ e quello in cui tocca l'asse $y$. Qual è l'asintoto?
+
+(c) $f$ è crescente o decrescente?
+{% include spoiler.html testo="Indizio" %}
+Scrivi $f(x)=-2^{x-1}+4$: c'è uno spostamento orizzontale, un ribaltamento e uno spostamento verticale.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) Il grafico di $y=2^x$ si sposta di $1$ verso destra ($y=2^{x-1}$), si ribalta rispetto all'asse $x$ ($y=-2^{x-1}$) e sale di $4$. (b) Asse $y$: $f(0)=4-\frac12=\frac72$, punto $\left(0;\frac72\right)$. Asse $x$: $2^{x-1}=4=2^2$, quindi $x-1=2$ e $x=3$: punto $(3;0)$. L'asintoto è la retta $y=4$, a sinistra. (c) Decrescente: il ribaltamento rispetto all'asse $x$ ha trasformato la curva crescente in una decrescente.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=3 %}
+Sia $g(x)=1-\left(\frac13\right)^x$.
+
+(a) Partendo da $y=3^x$, con quali trasformazioni ottieni il grafico di $g$? Disegnalo a partire dalle trasformazioni.
+
+(b) Trova i punti in cui il grafico tocca gli assi e l'asintoto. $g$ è crescente o decrescente?
+{% include spoiler.html testo="Indizio" %}
+Scrivi $g(x)=-\left(\frac13\right)^x+1$, e ricorda che $\left(\frac13\right)^x=3^{-x}$.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) $g(x)=-3^{-x}+1$: il grafico di $y=3^x$ si ribalta rispetto all'asse $y$ (diventa $y=\left(\frac13\right)^x$, decrescente), poi rispetto all'asse $x$ (diventa $y=-\left(\frac13\right)^x$, sotto l'asse $x$) e infine sale di $1$. (b) $g(0)=1-1=0$: il grafico passa per l'origine, che è l'unico punto in comune con gli assi. L'asintoto è $y=1$, a destra. Due ribaltamenti rendono la funzione di nuovo crescente: a destra sale verso la retta $y=1$, a sinistra scende sempre più ripida.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=3 %}
+Il grafico di $y=2^{x-h}+k$ ha come asintoto la retta $y=2$ e passa per il punto $(1;3)$. Trova $h$ e $k$, e il punto in cui il grafico tocca l'asse $y$.
+{% include spoiler.html testo="Indizio" %}
+L'asintoto ti dà $k$. Poi sostituisci il punto: quando vale $1$ una potenza di $2$?
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+L'asintoto è $y=k$, quindi $k=2$. Poi $2^{1-h}+2=3$, cioè $2^{1-h}=1$: l'esponente è zero, $h=1$. La funzione è $y=2^{x-1}+2$, e con $x=0$ vale $\frac12+2=\frac52$: il grafico tocca l'asse $y$ in $\left(0;\frac52\right)$.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=3 %}
+Scrivi una funzione esponenziale il cui grafico sia decrescente, abbia come asintoto la retta $y=3$ e tocchi l'asse $y$ nel punto $(0;5)$. Controlla che vada bene.
+{% include spoiler.html testo="Indizio" %}
+Decrescente: base fra $0$ e $1$. Asintoto $y=3$: si alza di $3$. Poi in $x=0$ deve valere $5$: sposta il grafico a destra o a sinistra finché ci arriva.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+Per esempio $y=\left(\frac12\right)^{x-1}+3$. È decrescente, perché la base $\frac12$ è fra $0$ e $1$; l'asintoto è $y=3$; con $x=0$ vale $\left(\frac12\right)^{-1}+3=2+3=5$. Vanno bene anche altre risposte, per esempio $y=\left(\frac14\right)^{x+\frac12}+3$: l'importante è controllare le tre richieste.
+{% include ex-sol-end.html %}
+
+### I problemi
+
+{% include ex.html diff=2 %}
+Un foglio di carta spesso $0{,}1\ \text{mm}$ viene piegato a metà, poi ancora a metà, e così via. Dopo $n$ pieghe lo spessore è $s(n)=0{,}1\cdot2^n$ millimetri.
+
+(a) Quanto è spesso dopo $10$ pieghe? (Ricorda: $2^{10}=1024$.)
+
+(b) Dopo quante pieghe supererebbe il metro?
+
+(c) Nella realtà, un foglio non si riesce a piegare più di $7$ o $8$ volte. Prova a spiegare perché, guardando come cresce lo spessore.
+{% include spoiler.html testo="Indizio" %}
+Un metro sono $1000\ \text{mm}$: quando $0{,}1\cdot2^n$ supera $1000$, cioè quando $2^n$ supera $10\,000$?
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) $0{,}1\cdot1024=102{,}4\ \text{mm}$, circa $10\ \text{cm}$. (b) Serve $2^n>10\,000$: $2^{13}=8192$ non basta, $2^{14}=16\,384$ sì. Dopo $14$ pieghe. (c) A ogni piega lo spessore raddoppia, mentre la lunghezza del foglio si dimezza: dopo $7$ pieghe il foglio è $128$ volte più spesso e $128$ volte più corto, ed è diventato un blocchetto troppo spesso e piccolo per piegarsi ancora.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=2 %}
+Alle 16 un video su internet ha $1000$ visualizzazioni, e ogni ora il loro numero triplica.
+
+(a) Scrivi la funzione $v(t)$ che dà il numero di visualizzazioni $t$ ore dopo le 16. Quante sono alle 20?
+
+(b) Quante erano alle 15?
+
+(c) A che ora il video supera il milione di visualizzazioni?
+{% include spoiler.html testo="Indizio" %}
+Ogni ora si moltiplica per $3$, partendo da $1000$. Alle 15 è un passo indietro.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) $v(t)=1000\cdot3^t$; alle 20 sono passate $4$ ore: $1000\cdot81=81\,000$. (b) Alle 15, $t=-1$: $1000\cdot3^{-1}\approx333$. (c) Serve $3^t>1000$: $3^6=729$ non basta, $3^7=2187$ sì. Dopo $7$ ore, cioè alle 23.
+{% include ex-sol-end.html %}
+
+### Per aggiungere punti
+
+{% include ex.html diff=3 %}
+Nella leggenda della scacchiera, sulla prima casella c'è $1$ chicco di riso, sulla seconda $2$, sulla terza $4$, e così via, raddoppiando ogni volta. Per fare i conti a mente, usa $2^{10}=1024\approx1000$.
+
+(a) Quanti chicchi ci sono sulla casella numero $n$?
+
+(b) Quanti chicchi ci sono, più o meno, sulla casella numero $21$? Servono circa $40$ chicchi per fare un grammo di riso: quanti chilogrammi di riso ci sono su quella casella?
+
+(c) E sull'ultima casella, la numero $64$? Quanti chilogrammi?
+
+(d) In tutto il mondo si producono ogni anno circa $800$ miliardi di chilogrammi di riso. Quanti anni di raccolto servirebbero per riempire **soltanto** l'ultima casella?
+{% include spoiler.html testo="Indizio" %}
+Sulla casella $n$ hai fatto $n-1$ raddoppi. Poi scomponi l'esponente: $2^{20}=\left(2^{10}\right)^2$ e $2^{63}=2^3\cdot\left(2^{10}\right)^6$.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) $2^{n-1}$ chicchi. (b) Sulla casella $21$: $2^{20}=\left(2^{10}\right)^2\approx1000^2=1\,000\,000$ chicchi, cioè $1\,000\,000:40=25\,000$ grammi, $25\ \text{kg}$. (c) Sulla casella $64$: $2^{63}=2^3\cdot\left(2^{10}\right)^6\approx8\cdot10^{18}$ chicchi, cioè $8\cdot10^{18}:40=2\cdot10^{17}$ grammi, $2\cdot10^{14}\ \text{kg}$. (d) $800$ miliardi di chilogrammi sono $8\cdot10^{11}\ \text{kg}$, e $\dfrac{2\cdot10^{14}}{8\cdot10^{11}}=250$: servirebbero circa $250$ anni di raccolto mondiale, solo per l'ultima casella.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=3 %}
+In uno yogurt ci sono $1000$ batteri, e ogni batterio si divide in due ogni $20$ minuti.
+
+(a) Quanti batteri ci sono dopo un'ora? Scrivi la funzione $N(t)$ che dà il numero di batteri dopo $t$ minuti.
+
+(b) Quanti batteri ci sono dopo $10$ minuti? E quanti ce n'erano $20$ minuti prima dell'inizio?
+
+(c) Dopo quanto tempo, più o meno, i batteri superano il milione?
+{% include spoiler.html testo="Indizio" %}
+In $t$ minuti i raddoppi sono $\frac{t}{20}$. Dieci minuti sono mezzo raddoppio: per che cosa moltiplica mezzo passo?
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) In un'ora i raddoppi sono $3$: $1000\cdot2^3=8000$ batteri. In $t$ minuti i raddoppi sono $\frac t{20}$, quindi $N(t)=1000\cdot2^{\frac t{20}}$. (b) Dopo $10$ minuti: $1000\cdot2^{\frac12}=1000\sqrt2\approx1414$ batteri. Venti minuti prima: $1000\cdot2^{-1}=500$. (c) Serve $2^{\frac t{20}}>1000$: siccome $2^{10}=1024$, bastano $10$ raddoppi, cioè $200$ minuti, circa $3$ ore e $20$ minuti.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=3 %}
+Una pallina viene lasciata cadere da un'altezza di $256\ \text{cm}$. A ogni rimbalzo risale fino ai $\frac34$ dell'altezza da cui è caduta.
+
+(a) Scrivi la funzione $h(n)$ che dà l'altezza raggiunta dopo $n$ rimbalzi.
+
+(b) Quanto in alto arriva dopo $4$ rimbalzi?
+
+(c) Secondo questo modello, la pallina smette mai di rimbalzare? Come si vede dal grafico di $h$?
+
+(d) Nella realtà, dopo un po' la pallina si ferma. Perché, a un certo punto, il modello non funziona più?
+{% include spoiler.html testo="Indizio" %}
+A ogni rimbalzo l'altezza si moltiplica per $\frac34$. Nella (b), osserva che $256=4^4$.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+(a) $h(n)=256\cdot\left(\frac34\right)^n$. (b) $h(4)=256\cdot\dfrac{3^4}{4^4}=256\cdot\dfrac{81}{256}=81\ \text{cm}$. (c) No: $\left(\frac34\right)^n$ non diventa mai zero, e il grafico si avvicina all'asse $x$ (l'asintoto) senza toccarlo. Secondo il modello la pallina fa infiniti rimbalzi, sempre più bassi. (d) Il modello dice che a ogni rimbalzo si perde sempre la stessa frazione dell'altezza. Quando i rimbalzi diventano di pochi millimetri, però, la pallina non riesce più a staccarsi dal pavimento: le piccole deformazioni e gli attriti contano più del rimbalzo, e la pallina si ferma.
+{% include ex-sol-end.html %}
+
+{% include ex.html diff=3 %}
+Quante soluzioni ha l'equazione $2^x=3-x$? Rispondi disegnando, sullo stesso piano, i grafici di $y=2^x$ e di $y=3-x$. Riesci a trovare la soluzione?
+{% include spoiler.html testo="Indizio" %}
+Una delle due funzioni è crescente, l'altra decrescente: quante volte possono incontrarsi? Poi prova qualche numero intero.
+{% include spoiler-end.html %}
+{% include ex-sol.html %}
+$y=2^x$ è crescente, $y=3-x$ è una retta decrescente: i due grafici si incontrano in un solo punto, quindi l'equazione ha una sola soluzione. Provando con $x=1$: $2^1=2$ e $3-1=2$. La soluzione è $x=1$.
+{% include ex-sol-end.html %}
 
 
 {% comment %}
@@ -632,16 +1561,6 @@ Verifica Subito: quali sono funzioni esponenziali? Per esempio $2^x$, $x^2$, $\l
 Prima chiedi di prevedere com'è il grafico, poi lo confronti con tabella e grafico veri.
 Le proprietà da ricavare: passa per $(0,1)$, è sempre positivo, ha l'asintoto $y=0$, è crescente e iniettivo.
 Il confronto fra basi diverse con uno slider su $a$.
-
-4. Il caso $0<a<1$ come specchio
-
-$\left(\frac1a\right)^x = a^{-x}$ è il simmetrico di $a^x$ rispetto all'asse $y$, cioè una trasformazione del capitolo precedente. Niente seconda trattazione da capo.
-Due errori tipici da mostrare: $a^{-x}\neq\left(\frac1a\right)^{-x}$ e $-2^x\neq(-2)^x$.
-
-5. Trasformazioni
-
-$2^x-1$, $2^{x-1}$, $-2^x$, $\lvert 2^x-4\rvert$, con lo stesso metodo che hanno appena usato in verifica.
-
 
 7. Modelli: $N(t)=N_0\cdot 2^{t/T}$ e $N_0\cdot\left(\frac12\right)^{t/T}$
 

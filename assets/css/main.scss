@@ -1545,6 +1545,14 @@ cit em, cit i { font-style: normal; }
   margin: 0 0.2rem;
   &:focus { border-color: $magenta; }
 }
+// fill-multi grande="1": testo più grande; una casella in <sup> fa da esponente
+.fillm-grande {
+  font-size: 1.3rem;
+  line-height: 2.6;
+  .fillm-in { min-width: 3.2em; }
+  sup { font-size: .75em; vertical-align: .9em; }
+  sup .fillm-in { min-width: 3.4em; padding: 0 .2rem; margin: 0 .1rem; }
+}
 .fill-sel {
   border: 1.5px solid var(--accent, #{$teal});
   border-radius: 5px;

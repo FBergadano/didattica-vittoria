@@ -129,89 +129,94 @@ def carica(cx, cy, r, segno, size=12):
 SIMB_E = ['Q', 'q', 'q_1', 'q_2', 'e', 'k', 'r', '\\vec F', '\\vec E', 'U', 'V', '\\Delta V', 'n_p', 'n_e', '\\vec F_{tot}', '\\vec E_{tot}']
 UNI_E = ['C', 'N', 'J', 'V', 'm', 'kg', '\\text{N/C}', '\\text{J/C}', '\\text{N}\\cdot\\text{m}^2/\\text{C}^2']
 e = M("L'elettrostatica (parte 1)", SIMB_E, UNI_E)
-e.box(250, 2, 500, 32, "Carica, forza e campo elettrico", 'azzurro', 'titolo')
-e.box(10, 38, 300, 118, '**Carica elettrica** $Q$, $[Q] = \\text C$\n'
+e.box(250, 2, 500, 32, "Carica e forza elettrica", 'azzurro', 'titolo')
+e.box(10, 38, 300, 150, '**Carica elettrica** $Q$, $[Q] = \\text C$\n'
   'quantizzata: $Q = n\\,e$, con $n = n_p - n_e$\n$e = 1{,}6\\times10^{-19}\\ \\text C$\n'
-  'si **conserva**: non si crea e non si distrugge', 'azzurro')
-e.box(320, 38, 260, 118, '**Conduttori e isolanti**\n'
-  'conduttori: hanno cariche libere di muoversi\n'
-  'isolanti: non hanno cariche libere', 'grigio')
-e.box(590, 38, 400, 118, '**Elettrizzazione**\n'
+  'si **conserva**: non si crea e non si distrugge\n'
+  'si spostano solo gli elettroni', 'azzurro')
+e.box(320, 38, 260, 150, '**Conduttori e isolanti**\n'
+  'conduttori: hanno cariche libere di muoversi in tutto il corpo\n'
+  'isolanti: le cariche restano legate agli atomi', 'grigio')
+e.box(590, 38, 400, 150, '**Elettrizzazione**\n'
   'strofinio: i due corpi si caricano con segni **opposti**\n'
   'contatto (conduttori): segno **uguale** a quello del corpo carico\n'
   'polarizzazione: le cariche si separano, il totale resta zero\n'
   'induzione: polarizzazione + collegamento a terra → segno **opposto**', 'rosa')
-A, B, CW, rr, yfine = tabella(e, 166, 36, [(176, 'viola', 'Grandezze vettoriali\n(frecce)')],
-  '**Due cariche** $Q$ e $q$ a distanza $r$', '**Una carica sola** $Q$: il campo che genera')
-(yv, hv), = rr
-F = e.box(A, yv, CW, hv, '**Forza elettrica** (legge di Coulomb)\n'
+F = e.box(10, 200, 480, 235, '**Forza elettrica** (legge di Coulomb)\n'
   '$F = k\\,\\dfrac{\\lvert q_1\\, q_2\\rvert}{r^2}$\n'
-  'lungo la retta che unisce le cariche\nrepulsiva fra cariche dello stesso segno, attrattiva fra segni opposti\n'
-  '$[F] = \\text N$\n$k = 8{,}99\\times10^{9}\\ \\text N\\cdot\\text m^2/\\text C^2$', 'bianco')
-e.dis(A + 250, yv + hv - 52, 135, 48, svg('0 0 135 50', carica(45, 25, 12, '+') + carica(90, 25, 12, '+') + fr(30, 25, 6, 25, '#7c3aed') + fr(105, 25, 129, 25, '#7c3aed')))
-E = e.box(B, yv, CW, hv, '**Campo elettrico** $\\vec E$\n'
-  '$E = k\\,\\dfrac{\\lvert Q\\rvert}{r^2}$    $\\vec E = \\dfrac{\\vec F}{q}$\n'
-  'non dipende dalla carica di prova $q$\n'
-  'esce dalle cariche positive, entra in quelle negative\n'
-  '$[E] = \\text{N/C}$', 'bianco')
-e.dis(B + 300, yv + hv - 80, 76, 76, svg('0 0 82 82', carica(41, 41, 11, '+') + radiali(41, 41, 15, 38, 8, True, '#7c3aed')))
-e.fr(F, E, '$\\div\\, q$', 'freccia', 'viola')
-Y = yfine + 24
-HB = 700 - Y
-e.box(10, Y, 235, HB, '**Sovrapposizione degli effetti**\n'
-  'ogni carica agisce come se le altre non ci fossero\n'
-  '$\\vec F_{tot} = \\vec F_1 + \\vec F_2 + \\cdots$\n$\\vec E_{tot} = \\vec E_1 + \\vec E_2 + \\cdots$\n'
+  'lungo la retta che unisce le cariche (forza centrale)\n'
+  'repulsiva fra cariche dello stesso segno, attrattiva fra segni opposti\n'
+  'uguale e opposta sulle due cariche\n'
+  '$[F] = \\text N$', 'viola')
+e.dis(340, 435 - 64, 135, 58, svg('0 0 135 50', carica(45, 25, 12, '+') + carica(90, 25, 12, '+') + fr(30, 25, 6, 25, '#7c3aed') + fr(105, 25, 129, 25, '#7c3aed')))
+K = e.box(500, 200, 490, 235, '**La costante di Coulomb** $k$\n'
+  '$[k] = \\text N\\cdot\\text m^2/\\text C^2$\n'
+  'nel vuoto $k = 8{,}99\\times10^{9}\\ \\text N\\cdot\\text m^2/\\text C^2$: il suo valore più grande\n'
+  'dipende dal materiale: in un materiale è più piccola, perché il materiale si polarizza e **scherma** le cariche\n'
+  'più il materiale si polarizza, più $k$ è piccola\n'
+  'a parità di cariche e distanza, la forza diventa più piccola tante volte quante diventa più piccola $k$', 'arancio')
+e.fr(K, F, '', 'tratteggiata', 'arancio')
+e.box(10, 447, 480, 256, '**Sovrapposizione degli effetti**\n'
+  'con più cariche, ognuna esercita la propria forza come se le altre non ci fossero\n'
+  '$\\vec F_{tot} = \\vec F_1 + \\vec F_2 + \\cdots$\n'
   'somma **vettoriale** (regola del parallelogramma)', 'verde')
-e.box(255, Y, 235, HB, '**Forza elettrica e gravità**\n'
-  'stessa forma: dipendono da $1/r^2$\n'
+e.box(500, 447, 490, 256, '**Forza elettrica e gravità**\n'
+  'stessa forma: dipendono da $1/r^2$, sono forze centrali e a distanza\n'
   'la gravità attrae sempre; la forza elettrica può anche respingere\n'
-  'fra particelle cariche la forza elettrica è enormemente più intensa', 'giallo')
-li = e.box(500, Y, 245, HB, '**Linee di campo**\n'
-  'tangenti a $\\vec E$ in ogni punto\nescono da +, entrano in −\nnon si incrociano mai\npiù fitte dove $E$ è più intenso', 'azzurro')
-un = e.box(755, Y, 235, HB, '**Campo uniforme**\n'
-  'stesso modulo, direzione e verso in ogni punto\n'
-  'fra due lastre piane cariche con segni opposti: dalla lastra + alla lastra −', 'azzurro')
-e.dis(860, Y + HB - 52, 80, 46, svg('0 0 80 46', '<line x1="8" y1="3" x2="8" y2="43" stroke="#be123c" stroke-width="3"/><line x1="72" y1="3" x2="72" y2="43" stroke="#1d4ed8" stroke-width="3"/>'
-  + ''.join(fr(13, y, 66, y, '#0284c7', 1.3, 5) for y in (10, 23, 36))))
+  '$k$ è enormemente più grande di $G$: fra particelle cariche la forza elettrica è enormemente più intensa\n'
+  'su larga scala vince la gravità, perché la materia è quasi esattamente neutra', 'giallo')
 e.salva('elettrostatica-1')
 
 # ═════════ ELETTROSTATICA, PARTE 2 ═════════
 e = M("L'elettrostatica (parte 2)", SIMB_E + ['K', 'm_e', 'm_p', '\\vec a'], UNI_E)
-e.box(300, 2, 400, 32, "L'energia elettrica", 'azzurro', 'titolo')
-A, B, CW, rr, yfine = tabella(e, 38, 36, [(160, 'arancio', 'Grandezze scalari\n(numeri con segno)')],
-  '**Due cariche** $Q$ e $q$ a distanza $r$', '**Una carica sola** $Q$: il potenziale che genera')
-(ys, hs), = rr
+e.box(250, 2, 500, 32, "Campo ed energia elettrica", 'azzurro', 'titolo')
+A, B, CW, rr, yfine = tabella(e, 38, 36, [(165, 'viola', 'Grandezze vettoriali\n(frecce)\ncon più cariche: somma **vettoriale**'),
+                                          (135, 'arancio', 'Grandezze scalari\n(numeri con segno)\ncon più cariche: somma **algebrica**')],
+  '**Due cariche** $Q$ e $q$ a distanza $r$', '**Una carica sola** $Q$: il campo che genera')
+(yv, hv), (ys, hs) = rr
+F = e.box(A, yv, CW, hv, '**Forza elettrica** (legge di Coulomb)\n'
+  '$F = k\\,\\dfrac{\\lvert Q\\, q\\rvert}{r^2}$\n'
+  'repulsiva fra cariche dello stesso segno, attrattiva fra segni opposti\n'
+  '$[F] = \\text N$', 'bianco')
+E = e.box(B, yv, CW, hv, '**Campo elettrico** $\\vec E$\n'
+  '$E = k\\,\\dfrac{\\lvert Q\\rvert}{r^2}$    $\\vec E = \\dfrac{\\vec F}{q}$\n'
+  'non dipende dalla carica di prova $q$\n'
+  'si allontana dalle cariche positive, punta verso le negative\n'
+  '$[E] = \\text{N/C}$', 'bianco')
+e.dis(B + CW - 84, yv + 4, 80, 80, svg('0 0 82 82', carica(41, 41, 11, '+') + radiali(41, 41, 15, 38, 8, True, '#7c3aed')))
 U = e.box(A, ys, CW, hs, '**Energia potenziale elettrica** $U$\n'
   '$U = k\\,\\dfrac{Q\\,q}{r}$ (cariche con il loro segno)\n'
   'negativa se si attraggono, positiva se si respingono; zero a distanza infinita\n$[U] = \\text J$', 'bianco')
 V = e.box(B, ys, CW, hs, '**Potenziale elettrico** $V$\n'
   '$V = \\dfrac{U}{q} = k\\,\\dfrac{Q}{r}$ ($Q$ con il suo segno)\n'
-  'non dipende dalla carica di prova\n'
-  '$U = q\\,V$\n$[V] = \\text V = \\text{J/C}$ (volt)', 'bianco')
+  'non dipende dalla carica di prova; $U = q\\,V$\n'
+  '$[V] = \\text V = \\text{J/C}$ (volt)', 'bianco')
+e.fr(F, E, '$\\div\\, q$', 'freccia', 'viola')
 e.fr(U, V, '$\\div\\, q$', 'freccia', 'arancio')
-Y = yfine + 24
-so = e.box(10, Y, 300, 135, '**Sovrapposizione degli effetti**\n'
-  'ogni carica contribuisce come se le altre non ci fossero\n'
-  '$U_{tot} = U_1 + U_2 + \\cdots$\n$V_{tot} = V_1 + V_2 + \\cdots$\n'
-  'somma **algebrica** (con i segni)', 'verde')
-eq = e.box(320, Y, 300, 135, '**Superfici equipotenziali**\n'
-  'punti con lo stesso $V$\nsempre $\\perp$ alle linee di campo\n'
+Y = yfine + 16
+H1 = 135
+li = e.box(10, Y, 320, H1, '**Linee di campo**\n'
+  'tangenti a $\\vec E$; escono da +, entrano in −\n'
+  'non si incrociano mai; più fitte dove $E$ è più intenso\n'
+  '**campo uniforme** fra due lastre con segni opposti: linee parallele ed equidistanti, dalla + alla −', 'azzurro')
+eq = e.box(340, Y, 320, H1, '**Superfici equipotenziali**\n'
+  'punti con lo stesso $V$; sempre $\\perp$ alle linee di campo\n'
   'per una carica: sfere concentriche\nfra due lastre: piani paralleli alle lastre', 'azzurro')
-dv = e.box(630, Y, 360, 135, '**Differenza di potenziale** (tensione)\n'
+dv = e.box(670, Y, 320, H1, '**Differenza di potenziale** (tensione)\n'
   '$\\Delta V = V_{arrivo} - V_{partenza}$, in volt\n'
   '$\\Delta U = q\\,\\Delta V$\n'
   'senza differenza di potenziale una carica lasciata libera non si muove', 'viola')
-Y2 = Y + 135 + 22
+Y2 = Y + H1 + 10
 HB = 703 - Y2
-fo = e.box(10, Y2, 300, HB, '**Una carica in un campo**\n'
+fo = e.box(10, Y2, 320, HB, '**Una carica in un campo**\n'
   '$\\vec F = q\\,\\vec E$ (verso opposto a $\\vec E$ se $q<0$)\n'
   '$\\vec a = \\dfrac{q}{m}\\,\\vec E$: dipende dalla particella\n'
   'il peso di elettroni e protoni si trascura', 'giallo')
-en = e.box(320, Y2, 300, HB, '**Il moto con l\'energia**\n'
+en = e.box(340, Y2, 320, HB, '**Il moto con l\'energia**\n'
   '$K + U$ resta costante\n'
   'ogni carica va verso $U$ più bassa: le positive verso $V$ più basso, le negative verso $V$ più alto\n'
   'partendo da ferma: $K = \\lvert q\\rvert\\,\\lvert\\Delta V\\rvert$', 'giallo')
-mi = e.box(630, Y2, 360, HB, '**Esperimento di Millikan**\n'
+mi = e.box(670, Y2, 320, HB, '**Esperimento di Millikan**\n'
   'goccioline d\'olio cariche ferme fra due lastre: $\\lvert q\\rvert\\,E = m\\,g$\n'
   'le cariche misurate sono sempre multipli interi di $e$: la carica è quantizzata', 'rosa')
 e.fr(V, dv, '', 'tratteggiata', 'viola')
@@ -327,4 +332,63 @@ Ir = c.box(700, 540, 290, 110, '**Irraggiamento**\nemissione di radiazione elett
 c.fr(Q, sQ); c.fr(T, Di, '$\\Delta T$'); c.fr(T, Cm, '$\\Delta T$')
 c.fr(Pt, Co); c.fr(Pt, Cv); c.fr(Pt, Ir); c.fr(sQ, Pt, 'come si trasmette', 'tratteggiata')
 c.salva('calore')
+print('ok')
+
+# ═════════ LA FUNZIONE ESPONENZIALE ═════════
+def grafico_esp(base, w=150, h=96, col='#c2410c'):
+    """Piccolo grafico di y = base^x, con gli assi e l'asintoto y = 0 tratteggiato."""
+    x0, y0, ux, uy = w / 2, h - 12, w / 7, (h - 18) / 5
+    d, primo = '', True
+    for i in range(141):
+        x = -3.5 + 7 * i / 140; y = base ** x
+        if y > 5.3: primo = True; continue
+        d += ('M' if primo else 'L') + f'{x0 + x * ux:.1f},{y0 - y * uy:.1f}'; primo = False
+    return svg(f'0 0 {w} {h}',
+        f'<line x1="4" y1="{y0}" x2="{w - 4}" y2="{y0}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>'
+        + fr(4, y0, w - 2, y0, '#334155', 1.2, 5) + fr(x0, h - 2, x0, 3, '#334155', 1.2, 5)
+        + f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.4"/>'
+        + f'<circle cx="{x0}" cy="{y0 - uy:.1f}" r="3" fill="#0e7490"/>')
+def grafico_tr(fun, etich, ymin=-1.5, ymax=5, w=150, h=100):
+    """Piccolo grafico: y = 2^x tratteggiato in grigio, la funzione trasformata in arancione, e un'etichetta."""
+    x0, ux = w / 2, w / 7
+    uy = (h - 22) / (ymax - ymin); y0 = 4 + ymax * uy
+    def path(g, col, dash=''):
+        d, primo = '', True
+        for i in range(141):
+            x = -3.5 + 7 * i / 140; y = g(x)
+            if y > ymax + .2 or y < ymin - .2: primo = True; continue
+            d += ('M' if primo else 'L') + f'{x0 + x * ux:.1f},{y0 - y * uy:.1f}'; primo = False
+        return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.2"' + (f' stroke-dasharray="{dash}"' if dash else '') + '/>'
+    return svg(f'0 0 {w} {h}',
+        fr(4, y0, w - 2, y0, '#334155', 1.2, 5) + fr(x0, h - 16, x0, 2, '#334155', 1.2, 5)
+        + path(lambda x: 2 ** x, '#94a3b8', '4 3') + path(fun, '#c2410c')
+        + f'<text x="{w / 2}" y="{h - 3}" font-size="12" text-anchor="middle" fill="#9d174d" font-style="italic">{etich}</text>')
+ep = M('La funzione esponenziale',
+       ['a', 'x', 'y', 'f(x)', 'a^x', 'a^{-x}', 'a^0', '\\sqrt[n]{a}', '\\mathbb R', 'k', 'h', '-f(x)', 'f(-x)', '\\lvert f(x)\\rvert'],
+       [])
+ep.box(300, 2, 400, 32, 'La funzione esponenziale', 'azzurro', 'titolo')
+De = ep.box(10, 40, 320, 168, '**Funzione esponenziale**\n$f(x) = a^x$, con $a > 0$ e $a \\neq 1$\n'
+  '$a$: la base, il numero per cui si moltiplica a ogni passo\n$x$: il numero di passi\ndominio: $\\mathbb R$', 'azzurro')
+Es = ep.box(340, 40, 320, 168, '**Passi zero, indietro, frazionari**\n$a^0 = 1$\n$a^{-n} = \\dfrac{1}{a^n}$: un passo indietro divide per $a$\n'
+  '$a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$: una frazione di passo è una radice', 'giallo')
+Pr = ep.box(670, 40, 320, 168, '**Proprietà delle potenze**\n$a^m \\cdot a^n = a^{m+n}$\n$a^m : a^n = a^{m-n}$\n'
+  '$\\left(a^m\\right)^n = a^{m\\cdot n}$\n$a^n \\cdot b^n = (a\\cdot b)^n$', 'verde')
+G1 = ep.box(10, 222, 470, 232, '**Base maggiore di 1**: $a > 1$\npassa per $(0;1)$\nsta tutto sopra l\'asse $x$\n'
+  '**crescente**, sempre più ripida verso destra\nasintoto $y = 0$ a sinistra', 'arancio')
+ep.dis(320, 350, 150, 96, grafico_esp(2))
+G2 = ep.box(520, 222, 470, 232, '**Base fra 0 e 1**: $0 < a < 1$\npassa per $(0;1)$\nsta tutto sopra l\'asse $x$\n'
+  '**decrescente**\nasintoto $y = 0$ a destra\nè il simmetrico, rispetto all\'asse $y$, del grafico con la base capovolta', 'viola')
+ep.dis(830, 350, 150, 96, grafico_esp(.5, col='#2563eb'))
+ep.fr(G1, G2, 'simmetria rispetto all\'asse $y$', 'freccia', 'grigio')
+T1 = ep.box(10, 468, 470, 235, '**Traslazioni** del grafico di $y = f(x)$\n'
+  '$y = f(x) + k$: sale di $k$ (scende se $k < 0$); l\'asintoto diventa $y = k$\n'
+  '$y = f(x - h)$: si sposta di $h$ verso **destra** (verso sinistra se $h < 0$)', 'rosa')
+T2 = ep.box(520, 468, 470, 235, '**Riflessioni** e valore assoluto\n'
+  '$y = -f(x)$: si ribalta rispetto all\'asse $x$\n$y = f(-x)$: si ribalta rispetto all\'asse $y$\n'
+  '$y = \\lvert f(x) \\rvert$: la parte sotto l\'asse $x$ si ribalta sopra', 'rosa')
+ep.dis(60, 590, 150, 100, grafico_tr(lambda x: 2 ** x + 1, 'f(x) + 1'))
+ep.dis(270, 590, 150, 100, grafico_tr(lambda x: 2 ** (x - 2), 'f(x − 2)'))
+ep.dis(570, 590, 150, 100, grafico_tr(lambda x: -(2 ** x), '−f(x)', ymin=-4, ymax=4))
+ep.dis(780, 590, 150, 100, grafico_tr(lambda x: 2 ** (-x), 'f(−x)'))
+ep.salva('esponenziale')
 print('ok')
