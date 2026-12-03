@@ -51,6 +51,65 @@ I motivi per cui specifichiamo che, nelle grandezze esponenziali è *positiva* e
 - diciamo che deve essere positiva di modo che il segno non cambi a ogni passo, ma rimanga sempre uguale;
 - diciamo che deve essere diversa da $1$ di modo che il numero realmente aumenti o diminuisca. 
 
+{% include box-ex.html testo="Verifica Subito!" %}
+{% include scorri.html %}
+{% include scorri-slide.html img="/corsi/immagini/esponenziale-salvadanaio.webp" alt="Un salvadanaio rosa a forma di maialino, appoggiato su un mucchio di monete da un centesimo" fonte="Foto: Ken Teegardin, CC BY-SA 2.0" titolo="Quale salvadanaio scegli?" %}
+Ti offrono due salvadanai magici. Nel primo, il giorno $1$ ci sono $1000$ euro, e ogni giorno se ne aggiungono altri $1000$. Nel secondo, il giorno $1$ c'è $1$ centesimo, e ogni giorno quello che c'è dentro raddoppia. Puoi prenderne uno solo, e lo apri il giorno $30$. Prima di fare i conti, quale scegli?
+{% capture _oSalv %}[
+{"v":"a","t":"Il primo: $1000$ euro al giorno"},
+{"v":"b","t":"Il secondo: il centesimo che raddoppia"}
+]{% endcapture %}
+{% include mcq.html id="mcq-salvadanaio" opts=_oSalv s="Tieni a mente la tua scelta: nelle prossime slide fai i conti e scopri se ti conveniva." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html titolo="Quanti passi?" %}
+{% include fill-multi.html testo="Il primo salvadanaio è una grandezza [lineare], perché ogni giorno si sommano $1000$ euro. Il secondo è una grandezza [esponenziale], perché ogni giorno si moltiplica per $2$." %}
+
+Dal giorno $1$ al giorno $30$, quanti passi fanno i due salvadanai?
+
+{% include fill-multi.html testo="Si aggiungono $1000$ euro [29] volte, e il centesimo raddoppia [29] volte." s="Sono $29$ passi: il giorno $1$ il salvadanaio c'è già, e i passi cominciano da lì." %}
+
+{% include spoiler.html testo="Indizio" %}
+Attenzione: i passi non sono $30$. Dal giorno $1$ al giorno $2$ è passato solo un giorno. Quando si arriva al giorno $3$ ne sono passati $2$, quando si arriva al giorno $4$ ne sono passati $3$, e così via. Quanti ne sono passati quando si arriva al giorno $30$?
+{% include spoiler-end.html %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html titolo="Il giorno 30" %}
+{% include calc-margin.html id="calcSalv" %}
+Quanti euro ci sono in ciascun salvadanaio il giorno $30$?
+
+{% include fill-multi.html grande="1" testo="Primo: $1000+1000\cdot$ [29] $=$ [30000|30.000] euro<br>Secondo: $0{,}01\cdot2$<sup>[29]</sup> $=$ [5368709,12|5368709,1|5.368.709,12] euro" s="Più di cinque milioni di euro, contro trentamila." %}
+<div style="clear:both"></div>
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html titolo="Il sorpasso" %}
+{% include calc-margin.html id="calcSorpasso" %}
+Il giorno $10$ nel secondo salvadanaio ci sono solo $5{,}12$ euro, e chi l'ha scelto si starà già pentendo. In che giorno il secondo salvadanaio supera il primo?
+{% capture _oSorp %}[
+{"v":"a","t":"Il giorno $15$"},
+{"v":"b","t":"Il giorno $20$"},
+{"v":"c","t":"Il giorno $23$"},
+{"v":"d","t":"Il giorno $29$"}
+]{% endcapture %}
+{% include mcq.html id="mcq-sorpasso" opts=_oSorp ok="c" s="Il giorno $22$ nel secondo ci sono $0{,}01\cdot2^{21}=20\,971{,}52$ euro, contro $22\,000$; il giorno $23$ ce ne sono $0{,}01\cdot2^{22}=41\,943{,}04$, contro $23\,000$. Da lì in poi il primo non lo riprende più." %}
+
+{% include spoiler.html testo="Indizio" %}
+Scrivi i primi giorni in funzione del numero del giorno $x$:
+<table>
+<thead><tr><th>Giorno</th><th>Primo (€)</th><th>Secondo (€)</th></tr></thead>
+<tbody>
+<tr><td>$1$</td><td>$1000\cdot1$</td><td>$0{,}01=0{,}01\cdot2^0$</td></tr>
+<tr><td>$2$</td><td>$1000\cdot2$</td><td>$0{,}02=0{,}01\cdot2^1$</td></tr>
+<tr><td>$3$</td><td>$1000\cdot3$</td><td>$0{,}04=0{,}01\cdot2^2$</td></tr>
+<tr><td>$4$</td><td>$1000\cdot4$</td><td>$0{,}08=0{,}01\cdot2^3$</td></tr>
+<tr><td>$x$</td><td>$1000\cdot x$</td><td>$0{,}01\cdot2^{x-1}$</td></tr>
+</tbody>
+</table>
+
+Nel secondo salvadanaio l'esponente è sempre uno in meno del giorno. Con la calcolatrice (tasto $x^y$) prova i giorni proposti e confronta i due salvadanai.
+{% include spoiler-end.html %}
+<div style="clear:both"></div>
+{% include scorri-slide-end.html %}
+{% include scorri-end.html %}
+{% include box-end.html %}
+
 Raccogliamo le caratteristiche delle grandezze lineari ed esponenziali nella seguente tabella.
 
 | | Grandezza lineare | Grandezza esponenziale |
@@ -89,51 +148,7 @@ Quali di queste grandezze sono lineari, e quali esponenziali?
 ]{% endcapture %}
 {% include sort.html id="sort-lin-exp" dati=_sLinExp col0="Lineari" col1="Esponenziali" %}
 {% include scorri-slide-end.html %}
-{% include scorri-slide.html img="/corsi/immagini/esponenziale-salvadanaio.webp" alt="Un salvadanaio rosa a forma di maialino, appoggiato su un mucchio di monete da un centesimo" fonte="Foto: Ken Teegardin, CC BY-SA 2.0" titolo="Quale salvadanaio scegli?" %}
-Ti offrono due salvadanai magici. Nel primo, il giorno $1$ ci sono $1000$ euro, e ogni giorno se ne aggiungono altri $1000$. Nel secondo, il giorno $1$ c'è $1$ centesimo, e ogni giorno quello che c'è dentro raddoppia. Puoi prenderne uno solo, e lo apri il giorno $30$. Prima di fare i conti: quale scegli?
-{% capture _oSalv %}[
-{"v":"a","t":"Il primo: $1000$ euro al giorno sono tantissimi"},
-{"v":"b","t":"Il secondo: il centesimo che raddoppia"},
-{"v":"c","t":"Più o meno è lo stesso"}
-]{% endcapture %}
-{% include mcq.html id="mcq-salvadanaio" opts=_oSalv ok="b" s="Il secondo, e di gran lunga! Nelle prossime slide fai i conti." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html titolo="I due salvadanai" %}
-{% include fill-multi.html testo="Il primo salvadanaio è una grandezza [lineare], perché ogni giorno si sommano $1000$ euro. Il secondo è una grandezza [esponenziale], perché ogni giorno si moltiplica per $2$. Dal giorno $1$ al giorno $30$ ci sono [29] passi." s="Attenzione ai passi: dal giorno $1$ al giorno $2$ c'è un passo, quindi dal giorno $1$ al giorno $30$ ce ne sono $29$, non $30$." %}
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html titolo="Il giorno 30" %}
-{% include calc-margin.html id="calcSalv" %}
-Quanti euro ci sono in ciascun salvadanaio il giorno $30$?
-
-{% include fill-multi.html grande="1" testo="Primo: $1000+1000\cdot$ [29] $=$ [30000|30.000] euro<br>Secondo: $0{,}01\cdot2$<sup>[29]</sup> $=$ [5368709,12|5368709,1|5.368.709,12] euro" s="Più di cinque milioni di euro, contro trentamila!" %}
-<div style="clear:both"></div>
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html titolo="Il sorpasso" %}
-{% include calc-margin.html id="calcSorpasso" %}
-Il giorno $10$ nel secondo salvadanaio ci sono solo $5{,}12$ euro, e chi l'ha scelto si starà già pentendo. In che giorno il secondo salvadanaio supera il primo?
-{% capture _oSorp %}[
-{"v":"a","t":"Il giorno $15$"},
-{"v":"b","t":"Il giorno $20$"},
-{"v":"c","t":"Il giorno $23$"},
-{"v":"d","t":"Il giorno $29$"}
-]{% endcapture %}
-{% include mcq.html id="mcq-sorpasso" opts=_oSorp ok="c" s="Il giorno $22$ nel secondo ci sono $0{,}01\cdot2^{21}=20\,971{,}52$ euro, contro $22\,000$; il giorno $23$ ce ne sono $41\,943{,}04$, contro $23\,000$. Da lì in poi non c'è più gara." %}
-
-{% include spoiler.html testo="Guarda i giorni in mezzo" %}
-| Giorno | Primo salvadanaio (€) | Secondo salvadanaio (€) |
-|---|---|---|
-| $1$ | $1000$ | $0{,}01$ |
-| $2$ | $2000$ | $0{,}02$ |
-| $3$ | $3000$ | $0{,}04$ |
-| $10$ | $10\,000$ | $5{,}12$ |
-| $20$ | $20\,000$ | $5242{,}88$ |
-| $22$ | $22\,000$ | $20\,971{,}52$ |
-| $23$ | $23\,000$ | $41\,943{,}04$ |
-| $30$ | $30\,000$ | $5\,368\,709{,}12$ |
-{% include spoiler-end.html %}
-<div style="clear:both"></div>
-{% include scorri-slide-end.html %}
-{% include scorri-slide.html titolo="Quanti antenati!" %}
+{% include scorri-slide.html titolo="Gli antenati" %}
 A ogni generazione, andando indietro, il numero dei tuoi antenati raddoppia.
 
 {% include fill-multi.html testo="Hai 2 genitori, 4 nonni, [8] bisnonni e [16] trisnonni." s="Andando indietro di dieci generazioni gli antenati sono già $2^{10}=1024$." %}
@@ -148,6 +163,7 @@ Un foglio di carta è spesso circa $0{,}1\ \text{mm}$. Ogni volta che lo pieghi 
 {% include scorri-slide.html titolo="Formalizza" %}
 Come fai a scrivere lo spessore del foglio dopo $x$ pieghe?
 
+{% include fill-multi.html grande="1" testo="Spessore $=0{,}1\cdot2$<sup>[x]</sup> mm" s="Si parte da $0{,}1\ \text{mm}$ e a ogni piega si moltiplica per $2$: dopo $x$ pieghe si è moltiplicato $x$ volte per $2$." %}
 {% include scorri-slide-end.html %}
 {% include scorri-slide.html titolo="E se lo pieghi 42 volte?" %}
 Immagina di riuscire a piegare a metà $42$ volte un foglio spesso $0{,}1\ \text{mm}$. Secondo te, fin dove arriverebbe? (Non servono conti: prova a indovinare.)
@@ -157,10 +173,10 @@ Immagina di riuscire a piegare a metà $42$ volte un foglio spesso $0{,}1\ \text
 {"v":"c","t":"In cima all'Everest"},
 {"v":"d","t":"Oltre la Luna"}
 ]{% endcapture %}
-{% include mcq.html id="mcq-foglio-luna" opts=_oFoglio ok="d" s="Lo spessore è $0{,}1\ \text{mm}\cdot 2^{42}$, cioè circa $440\,000\ \text{km}$. La Luna è in media a $384\,000\ \text{km}$ da noi!" %}
+{% include mcq.html id="mcq-foglio-luna" opts=_oFoglio ok="d" s="Lo spessore è $0{,}1\ \text{mm}\cdot 2^{42}$, cioè circa $440\,000\ \text{km}$. La Luna è in media a $384\,000\ \text{km}$ da noi." %}
 {% include scorri-slide-end.html %}
 {% include scorri-slide.html titolo="Troppi antenati" %}
-Hai $2$ genitori, $4$ nonni, $8$ bisnonni: a ogni generazione, andando indietro, il numero raddoppia. Trenta generazioni fa, cioè circa $800$ anni fa, avresti dunque $2^{30}$ antenati: più di un miliardo. Ma a quell'epoca sulla Terra vivevano circa $400$ milioni di persone!
+Hai $2$ genitori, $4$ nonni, $8$ bisnonni: a ogni generazione, andando indietro, il numero raddoppia. Trenta generazioni fa, cioè circa $800$ anni fa, avresti dunque $2^{30}$ antenati: più di un miliardo. Ma a quell'epoca sulla Terra vivevano circa $400$ milioni di persone.
 
 {% capture _rAntenati %}Molti di quegli antenati sono la stessa persona, contata più volte. Se due miei antenati erano cugini, anche alla lontana, avevano dei nonni o dei bisnonni in comune, che nell'albero genealogico compaiono più volte. Il raddoppio quindi vale solo per le generazioni vicine. E per lo stesso motivo siamo tutti parenti, se andiamo abbastanza indietro.{% endcapture %}
 {% include risposta-aperta.html id="ra-antenati" tipo="spiega" domanda="Come è possibile? Prova a dare una spiegazione." risposta=_rAntenati %}
@@ -197,7 +213,7 @@ Quindi, dopo $9$ generazioni avremo un miliardo di ninfee, sufficienti a coprire
 In uno stagno c'è una ninfea. Ogni giorno le ninfee raddoppiano, e dopo $30$ giorni coprono tutto lo stagno. In che giorno ne coprivano metà?
 
 {% include spoiler.html testo="Mostra la risposta" %}
-Il giorno $29$! Basta un raddoppio per passare da metà stagno allo stagno intero. Andiamo all'indietro, dividendo ogni volta per $2$:
+Il giorno $29$. Basta un raddoppio per passare da metà stagno allo stagno intero. Andiamo all'indietro, dividendo ogni volta per $2$:
 
 | Giorno | Parte dello stagno coperta |
 |---|---|
@@ -793,7 +809,7 @@ In ogni esercizio c'è, in grigio, il grafico di $f(x)=2^x$ con alcuni punti. Pe
 {% include esercizi/punti-trasformati.html id="pt-verticali" passi="su2;giu2;giu2+abs" %}
 {% include scorri-slide-end.html %}
 {% include scorri-slide.html %}
-**Destra e sinistra.** Attenzione al segno!
+**Destra e sinistra.** Attenzione al segno.
 {% include esercizi/punti-trasformati.html id="pt-orizzontali" passi="dx1;sx2" %}
 {% include scorri-slide-end.html %}
 {% include scorri-slide.html %}

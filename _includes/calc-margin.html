@@ -2,7 +2,7 @@
 Calcolatrice nel margine destro della pagina, chiusa all'inizio: si vede
 solo un piccolo pulsante 🧮 che la apre (e la richiude). In stampa sparisce.
 Notazione scientifica
-(pulsante ×10ˣ), radice quadrata (√) e possibilità di scrivere anche con
+(pulsante ×10ˣ), potenza (xʸ, anche col tasto ^), radice quadrata (√) e possibilità di scrivere anche con
 la tastiera fisica (oltre che cliccando i pulsanti).
 Parametri:
   id — ID univoco (default: "calc")
@@ -20,7 +20,8 @@ Esempio:
   <div class="calc-expr" id="{{ _id }}-expr">&nbsp;</div>
   <div class="calc-disp" id="{{ _id }}-disp">0</div>
   <div class="calc-grid">
-    <button class="calc-fn calc-wide" data-k="√">√</button>
+    <button class="calc-fn" data-k="√">√</button>
+    <button class="calc-fn" data-k="^">x<sup>y</sup></button>
     <button class="calc-fn calc-wide" data-k="×10ˣ">×10ˣ</button>
     <button class="calc-fn" data-k="C">C</button>
     <button class="calc-fn" data-k="±">±</button>
@@ -63,7 +64,7 @@ function fmt(n){
 }
 function op2(a,b,o){
   if(o==='÷')return a/b; if(o==='×')return a*b;
-  if(o==='−')return a-b; return a+b;
+  if(o==='−')return a-b; if(o==='^')return Math.pow(a,b); return a+b;
 }
 function finalizeExp(){
   if(s.expMode){
@@ -99,7 +100,7 @@ function handle(k){
   else if(k==='×10ˣ'){
     if(!s.expMode){ s.expMode=true; s.mantissa=s.buf; s.expDigits=''; s.expNeg=false; s.fresh=false; }
   }
-  else if('÷×−+'.indexOf(k)>=0){
+  else if('÷×−+^'.indexOf(k)>=0){
     finalizeExp();
     if(s.op&&!s.fresh){var r=op2(s.prev,parseFloat(s.buf),s.op);s.buf=fmt(r);s.prev=r;}
     else{s.prev=parseFloat(s.buf);}
@@ -132,7 +133,7 @@ function handle(k){
 el.querySelectorAll('button[data-k]').forEach(function(btn){
   btn.addEventListener('click',function(){handle(btn.dataset.k);});
 });
-var KEYMAP={'+':'+','-':'−','*':'×','/':'÷','=':'=','Enter':'=','Backspace':'⌫','Escape':'C','.':'.',',':'.','r':'√','R':'√','e':'×10ˣ','E':'×10ˣ'};
+var KEYMAP={'^':'^','+':'+','-':'−','*':'×','/':'÷','=':'=','Enter':'=','Backspace':'⌫','Escape':'C','.':'.',',':'.','r':'√','R':'√','e':'×10ˣ','E':'×10ˣ'};
 el.addEventListener('keydown',function(e){
   var k=null;
   if(e.key.length===1&&e.key>='0'&&e.key<='9') k=e.key;

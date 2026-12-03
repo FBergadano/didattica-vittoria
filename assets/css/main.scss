@@ -2232,6 +2232,7 @@ cit em, cit i { font-style: normal; }
 .iex-choice-btn:disabled { cursor: default; }
 .iex-choice-btn.correct { background: #f0fdf4; border-color: #15803d; color: #166534; font-weight: 600; }
 .iex-choice-btn.wrong { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
+.iex-choice-btn.scelta { background: #cffafe; border-color: #0891b2; color: #155e75; font-weight: 600; }
 @media print { .iex-widget { display: none !important; } }
 
 // ── Domanda a risposta aperta (risposta-aperta.html): prevedi / spiega / trova l'errore

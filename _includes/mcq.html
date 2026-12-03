@@ -5,7 +5,8 @@ dopo aver ricaricato la pagina — come tf.html, fill.html, num.html, sci.html).
 Parametri:
   id   — ID univoco (obbligatorio)
   opts — array JSON di opzioni, ciascuna {"v":"valore univoco","t":"testo mostrato (HTML/LaTeX ammessi)"}
-  ok   — valore (v) dell'opzione corretta
+  ok   — valore (v) dell'opzione corretta. Se manca, è una domanda d'opinione:
+         ogni scelta va bene (resta evidenziata, poi compare s)
   s    — spiegazione mostrata dopo la risposta (opzionale, HTML/LaTeX ammessi)
 
 Esempio:
@@ -55,6 +56,29 @@ Esempio:
     fb.style.display='block';
     fb.className='iex-fb err';
     fb.innerHTML='Non &egrave; corretto: riprova.';
+  }
+
+  // domanda d'opinione (senza ok): nessuna risposta giusta o sbagliata
+  if(OK===null||OK===''){
+    function renderScelta(v){
+      root.querySelectorAll('.iex-choice-btn').forEach(function(b){
+        b.classList.toggle('scelta',b.dataset.v===v);
+      });
+      if(SOL){ fb.style.display='block'; fb.className='iex-fb'; fb.innerHTML=SOL; typeset(fb); }
+      root.dataset.ok='1';
+    }
+    root.querySelectorAll('.iex-choice-btn').forEach(function(b){
+      b.addEventListener('click',function(){
+        var prima=root.dataset.ok==='1';
+        renderScelta(b.dataset.v);
+        _lvSave('mcq',ID,{chosen:b.dataset.v,ok:true});
+        if(!prima) root.dispatchEvent(new CustomEvent('iex:correct',{bubbles:true}));
+      });
+    });
+    typeset(root);
+    var sv=_lvLoad('mcq',ID);
+    if(sv&&sv.chosen) renderScelta(sv.chosen);
+    return;
   }
 
   var wrong=[];
