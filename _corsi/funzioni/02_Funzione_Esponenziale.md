@@ -69,44 +69,6 @@ Guarda come crescono, passo dopo passo, la grandezza lineare $1,\ 3,\ 5,\ 7,\dot
 {% include lab-virtuali/lineare-esponenziale-lab.html %}
 {% include box-end.html %}
 
-{% include box-esempio.html testo="Esempio: quale salvadanaio scegli?" %}
-Ti offrono due salvadanai magici, che potrai aprire fra un mese. Nel primo, il giorno $1$ ci sono $1000$ euro, e ogni giorno se ne aggiungono altri $1000$. Nel secondo, il giorno $1$ c'è $1$ centesimo, e ogni giorno quello che c'è dentro raddoppia. Puoi prenderne uno solo, e lo apri il giorno $30$. Quale scegli?
-
-{% include figura.html id="salvadanaio" src="/corsi/immagini/esponenziale-salvadanaio.webp" didascalia="Un salvadanaio. (Foto: Ken Teegardin, CC BY-SA 2.0)" alt="Un salvadanaio rosa a forma di maialino, appoggiato su un mucchio di monete da un centesimo" larghezza="220px" %}
-
-{% capture _oSalv %}[
-{"v":"a","t":"Il primo: $1000$ euro al giorno sono tantissimi"},
-{"v":"b","t":"Il secondo: il centesimo che raddoppia"},
-{"v":"c","t":"Più o meno è lo stesso"}
-]{% endcapture %}
-{% include mcq.html id="mcq-salvadanaio" opts=_oSalv ok="b" s="Il secondo, e di gran lunga! Apri la soluzione per vedere i conti." %}
-
-{% include spoiler.html testo="Mostra la soluzione" %}
-Il primo salvadanaio è una grandezza lineare, perché ogni giorno si sommano $1000$ euro. Il secondo è una grandezza esponenziale, perché ogni giorno si moltiplica per $2$. Dal giorno $1$ al giorno $30$ ci sono $29$ passi. Quindi, nel primo salvadanaio il giorno $30$ ci sono
-
-$$1000+1000\cdot 29 = 30\,000\ \text{euro},$$
-
-mentre nel secondo ci sono
-
-$$0{,}01\cdot 2^{29} = 5\,368\,709{,}12\ \text{euro}.$$
-
-Più di cinque milioni di euro! Guarda che cosa succede nei giorni in mezzo.
-
-| Giorno | Primo salvadanaio (€) | Secondo salvadanaio (€) |
-|---|---|---|
-| $1$ | $1000$ | $0{,}01$ |
-| $2$ | $2000$ | $0{,}02$ |
-| $3$ | $3000$ | $0{,}04$ |
-| $10$ | $10\,000$ | $5{,}12$ |
-| $20$ | $20\,000$ | $5242{,}88$ |
-| $22$ | $22\,000$ | $20\,971{,}52$ |
-| $23$ | $23\,000$ | $41\,943{,}04$ |
-| $30$ | $30\,000$ | $5\,368\,709{,}12$ |
-
-Il giorno $10$ nel secondo salvadanaio ci sono solo cinque euro, e chi l'ha scelto si starà già pentendo. Fino al giorno $22$ il primo è ancora in vantaggio, ma il giorno $23$ il secondo lo supera, e da lì in poi non c'è più gara.
-{% include spoiler-end.html %}
-{% include box-end.html %}
-
 {% include box-ex.html testo="Verifica Subito!" %}
 {% include scorri.html %}
 {% include scorri-slide.html %}
@@ -126,6 +88,50 @@ Quali di queste grandezze sono lineari, e quali esponenziali?
 {"t":"La caffeina nel sangue, che si dimezza ogni 5 ore circa","c":1}
 ]{% endcapture %}
 {% include sort.html id="sort-lin-exp" dati=_sLinExp col0="Lineari" col1="Esponenziali" %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html img="/corsi/immagini/esponenziale-salvadanaio.webp" alt="Un salvadanaio rosa a forma di maialino, appoggiato su un mucchio di monete da un centesimo" fonte="Foto: Ken Teegardin, CC BY-SA 2.0" titolo="Quale salvadanaio scegli?" %}
+Ti offrono due salvadanai magici. Nel primo, il giorno $1$ ci sono $1000$ euro, e ogni giorno se ne aggiungono altri $1000$. Nel secondo, il giorno $1$ c'è $1$ centesimo, e ogni giorno quello che c'è dentro raddoppia. Puoi prenderne uno solo, e lo apri il giorno $30$. Prima di fare i conti: quale scegli?
+{% capture _oSalv %}[
+{"v":"a","t":"Il primo: $1000$ euro al giorno sono tantissimi"},
+{"v":"b","t":"Il secondo: il centesimo che raddoppia"},
+{"v":"c","t":"Più o meno è lo stesso"}
+]{% endcapture %}
+{% include mcq.html id="mcq-salvadanaio" opts=_oSalv ok="b" s="Il secondo, e di gran lunga! Nelle prossime slide fai i conti." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html titolo="I due salvadanai" %}
+{% include fill-multi.html testo="Il primo salvadanaio è una grandezza [lineare], perché ogni giorno si sommano $1000$ euro. Il secondo è una grandezza [esponenziale], perché ogni giorno si moltiplica per $2$. Dal giorno $1$ al giorno $30$ ci sono [29] passi." s="Attenzione ai passi: dal giorno $1$ al giorno $2$ c'è un passo, quindi dal giorno $1$ al giorno $30$ ce ne sono $29$, non $30$." %}
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html titolo="Il giorno 30" %}
+{% include calc-margin.html id="calcSalv" %}
+Quanti euro ci sono in ciascun salvadanaio il giorno $30$?
+
+{% include fill-multi.html grande="1" testo="Primo: $1000+1000\cdot$ [29] $=$ [30000|30.000] euro<br>Secondo: $0{,}01\cdot2$<sup>[29]</sup> $=$ [5368709,12|5368709,1|5.368.709,12] euro" s="Più di cinque milioni di euro, contro trentamila!" %}
+<div style="clear:both"></div>
+{% include scorri-slide-end.html %}
+{% include scorri-slide.html titolo="Il sorpasso" %}
+{% include calc-margin.html id="calcSorpasso" %}
+Il giorno $10$ nel secondo salvadanaio ci sono solo $5{,}12$ euro, e chi l'ha scelto si starà già pentendo. In che giorno il secondo salvadanaio supera il primo?
+{% capture _oSorp %}[
+{"v":"a","t":"Il giorno $15$"},
+{"v":"b","t":"Il giorno $20$"},
+{"v":"c","t":"Il giorno $23$"},
+{"v":"d","t":"Il giorno $29$"}
+]{% endcapture %}
+{% include mcq.html id="mcq-sorpasso" opts=_oSorp ok="c" s="Il giorno $22$ nel secondo ci sono $0{,}01\cdot2^{21}=20\,971{,}52$ euro, contro $22\,000$; il giorno $23$ ce ne sono $41\,943{,}04$, contro $23\,000$. Da lì in poi non c'è più gara." %}
+
+{% include spoiler.html testo="Guarda i giorni in mezzo" %}
+| Giorno | Primo salvadanaio (€) | Secondo salvadanaio (€) |
+|---|---|---|
+| $1$ | $1000$ | $0{,}01$ |
+| $2$ | $2000$ | $0{,}02$ |
+| $3$ | $3000$ | $0{,}04$ |
+| $10$ | $10\,000$ | $5{,}12$ |
+| $20$ | $20\,000$ | $5242{,}88$ |
+| $22$ | $22\,000$ | $20\,971{,}52$ |
+| $23$ | $23\,000$ | $41\,943{,}04$ |
+| $30$ | $30\,000$ | $5\,368\,709{,}12$ |
+{% include spoiler-end.html %}
+<div style="clear:both"></div>
 {% include scorri-slide-end.html %}
 {% include scorri-slide.html titolo="Quanti antenati!" %}
 A ogni generazione, andando indietro, il numero dei tuoi antenati raddoppia.

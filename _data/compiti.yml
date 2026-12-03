@@ -80,6 +80,9 @@
   - data: 2026-11-27
     capitolo: termodinamica/01_Calore
     esercizi: [1,2]
+  - data: 2026-12-10
+    capitolo: funzioni/02_Funzione_Esponenziale
+    esercizi: [1]
 
 
 "4B":
