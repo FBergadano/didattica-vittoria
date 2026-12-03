@@ -67,6 +67,18 @@
     \draw[line width=1.2pt,gray!70] (0,-0.1) -- (0,5.7);
     \node[font=\small,text=grigio] at (1.8,-0.4) {$14$ strisce, una per verso};
   \end{tikzpicture}}
+% opera d'arte: fattore di scala a ogni iterazione, poi (slide dopo) quanto è grande dopo #5 iterazioni
+% \iterazione{titolo}{immagine}{credito}{fattore}{iterazioni}{risultato}
+\newcommand{\iterazione}[6]{\begin{frame}{#1}
+  \begin{columns}[c]
+    \column{.45\textwidth}
+      \centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{#2}
+    \column{.52\textwidth}
+      \centering\large
+      A ogni iterazione l'immagine\\ si moltiplica per \alert{#4}\\[2em]
+      \uncover<2->{Quindi, dopo $#5$ iterazioni,\\ è grande #6}
+  \end{columns}
+  \credito{#3}\end{frame}}
 % slide con pochi numeri grandi, uno sotto l'altro, che compaiono uno alla volta
 \newcommand{\numeri}[2]{\begin{frame}{#1}\vfill\centering\Large #2\vfill\end{frame}}
 \newcommand{\sezione}[1]{\begin{frame}[plain]\vfill\centering{\LARGE\textcolor{blu}{#1}}\vfill\end{frame}}
@@ -112,6 +124,7 @@
 \sezione{Le grandezze esponenziali nella Natura}
 
 % ------------------------------------------------------------------ ninfee
+\immagine{Le ninfee}{immagini-esponenziali/ninfee.jpg}{Le Ninfee di Monet}
 \begin{frame}{Le ninfee}
   \begin{columns}[T]
     \column{.4\textwidth}
@@ -187,12 +200,12 @@
     \column{.45\textwidth}
       \includegraphics[width=\linewidth]{immagini-esponenziali/albero.jpg}
     \column{.52\textwidth}
-      \centering\large
-      \uncover<1->{ogni ramo si divide in $2$}\\[.6em]
-      \uncover<2->{$17$ divisioni: $2^{17}=$ \alert{$131\,072$} rametti}\\[1.6em]
-      \uncover<3->{\textbf{Regola di Leonardo}:\\ a ogni divisione il diametro $\times\,0{,}7$}\\[.6em]
-      \uncover<4->{$0{,}7^{17}\approx0{,}003$}\\[.6em]
-      \uncover<5->{tronco di $1$ m $\to$ rametti di \alert{$3$ mm}}
+      \raggedright
+      Ogni ramo si divide in $2$. Dopo $17$ divisioni, \textbf{quanti rametti} ho?\\[.5em]
+      \uncover<2->{{\centering\large $2^{17}=$ \alert{$131\,072$} rametti\par}}\bigskip
+      \uncover<3->{Se a ogni divisione il diametro si moltiplica per $0{,}7$, e il diametro
+        iniziale è $1$ m, \textbf{quale sarà il diametro} degli ultimi rametti?\\[.5em]}
+      \uncover<4->{{\centering\large $1\ \text{m}\cdot0{,}7^{17}\approx0{,}002\ \text{m}=$ \alert{$2$ mm}\par}}
   \end{columns}
   \credito{Foto: Philippe hirou, CC BY 4.0}
 \end{frame}
@@ -205,11 +218,12 @@
     \column{.48\textwidth}
       \includegraphics[width=\linewidth]{immagini-esponenziali/broccolo.jpg}
     \column{.49\textwidth}
-      \centering\large
-      \uncover<1->{$30$ cimette}\\[.6em]
-      \uncover<2->{ognuna si divide in $5$, per $4$ volte}\\[.6em]
-      \uncover<3->{$30\cdot5^4=18\,750$ boccioli}\\[1.4em]
-      \uncover<4->{$\times\,20$ semi: \alert{$375\,000$} semi}
+      \raggedright
+      Il gambo si divide in $5$ cimette, ognuna ancora in $5$, e così via.
+      Dopo $6$ divisioni, \textbf{quanti boccioli} ci sono?\\[.5em]
+      \uncover<2->{{\centering\large $5^6=$ \alert{$15\,625$} boccioli\par}}\bigskip
+      \uncover<3->{Ogni bocciolo dà $20$ semi: \textbf{quanti semi} in tutto?\\[.5em]}
+      \uncover<4->{{\centering\large $15\,625\cdot20=$ \alert{$312\,500$} semi\par}}
   \end{columns}
   \credito{Foto: Fir0002, GFDL 1.2}
 \end{frame}
@@ -224,10 +238,11 @@
     \column{.48\textwidth}
       \centering\polmoni{.62}
     \column{.49\textwidth}
-      \centering\large
-      \uncover<1->{ogni canale si divide in $2$}\\[.6em]
-      \uncover<2->{$23$ divisioni: $2^{23}=$ \alert{$8\,388\,608$} canali}\\[.6em]
-      \uncover<3->{circa $400$ milioni di alveoli}
+      \raggedright
+      Ogni canale dell'aria si divide in $2$. Dopo $23$ divisioni, \textbf{quanti canali} ci sono?\\[.5em]
+      \uncover<2->{{\centering\large $2^{23}=$ \alert{$8\,388\,608$} canali\par}}\bigskip
+      \uncover<3->{Se in fondo a ogni canale ci sono circa $50$ alveoli, \textbf{quanti milioni di alveoli} in tutto?\\[.5em]}
+      \uncover<4->{{\centering\large $8\,388\,608\cdot50\approx$ \alert{$400$ milioni}\par}}
   \end{columns}
 \end{frame}
 
@@ -235,11 +250,17 @@
 \sezione{Le grandezze esponenziali nell'Arte}
 
 \immagine{L'effetto Droste}{immagini-esponenziali/droste.jpg}{Design: Jan Misset}
+\iterazione{L'effetto Droste}{immagini-esponenziali/droste.jpg}{Design: Jan Misset}{$\dfrac1{10}$}{3}{$\dfrac1{1000}$:\\ la scatola di $15$ cm diventa di \alert{$0{,}15$ mm}}
 \immagine{La mucca con gli orecchini}{immagini-esponenziali/vache.jpg}{Foto: Rc1959, CC BY-SA 4.0}
+\iterazione{La mucca con gli orecchini}{immagini-esponenziali/vache.jpg}{Foto: Rc1959, CC BY-SA 4.0}{$\dfrac1{10}$}{4}{$\dfrac1{10\,000}$:\\ la scatola di $11$ cm diventa di \alert{$11\ \mu\text{m}$},\\ come una cellula}
 \immagine{Pink Floyd, Ummagumma (1969)}{immagini-esponenziali/ummagumma.jpg}{Copertina di Hipgnosis}
+\iterazione{Pink Floyd, Ummagumma (1969)}{immagini-esponenziali/ummagumma.jpg}{Copertina di Hipgnosis}{$0{,}4$}{4}{$0{,}4^4\approx0{,}026$:\\ la copertina di $31$ cm diventa di \alert{$8$ mm}}
 \immagine{Salvador Dalí, Il volto della guerra (1940)}{immagini-esponenziali/dali.jpg}{Museo Boijmans Van Beuningen, Rotterdam}
+\iterazione{Salvador Dalí, Il volto della guerra (1940)}{immagini-esponenziali/dali.jpg}{Museo Boijmans Van Beuningen, Rotterdam}{$\dfrac15$}{3}{$\dfrac1{125}$:\\ il volto di $60$ cm diventa di \alert{$5$ mm}}
 \immagine{M. C. Escher, Sempre più piccolo (1956)}{immagini-esponenziali/escher.jpg}{}
+\iterazione{M. C. Escher, Sempre più piccolo (1956)}{immagini-esponenziali/escher.jpg}{}{$\dfrac12$}{8}{$\dfrac1{256}$:\\ la lucertola di $13$ cm diventa di \alert{$0{,}5$ mm}}
 \immagine{La matrioska}{immagini-esponenziali/matrioska.jpg}{Foto: Fanghong e Gnomz007, CC BY-SA 3.0}
+\iterazione{La matrioska}{immagini-esponenziali/matrioska.jpg}{Foto: Fanghong e Gnomz007, CC BY-SA 3.0}{$0{,}8$}{7}{$0{,}8^7\approx0{,}21$:\\ la bambola di $20$ cm diventa di \alert{$4$ cm}}
 
 % ================================================================== LETTERATURA
 \sezione{Le grandezze esponenziali nella Letteratura e nel Cinema}

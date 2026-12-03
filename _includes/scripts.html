@@ -554,3 +554,46 @@ window.addEventListener('beforeprint', function() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', osservaPassi); else osservaPassi();
 })();
 </script>
+<script>
+// ── Formule nei messaggi che compaiono dopo una risposta ─────────────────────
+// Molti widget scrivono la spiegazione (con formule $…$) solo quando lo studente
+// risponde, cioè dopo che MathJax ha già impaginato la pagina. Qui si guarda
+// ogni testo aggiunto o cambiato nel contenuto: se contiene delle formule non
+// ancora impaginate, si chiede a MathJax di farlo. (Le formule già impaginate
+// non contengono più "$", quindi non si rientra all'infinito.)
+(function() {
+  var root = document.querySelector('.chapter-prose') || document.querySelector('main');
+  if (!root || !window.MutationObserver) return;
+  var RE = /\$[^$]+\$|\\\(|\\\[/, coda = new Set(), timer = null;
+  function haFormule(el) {
+    if (!el || el.nodeType !== 1 || el.closest('mjx-container, script, style, textarea, .MathJax')) return false;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function(n) {
+      var p = n.parentElement; return p && !p.closest('mjx-container, script, style, textarea') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+    var t = '', n; while ((n = w.nextNode())) { t += n.data; if (t.length > 4000) break; }
+    return RE.test(t);
+  }
+  function svuota() {
+    timer = null;
+    if (!window.MathJax || !MathJax.typesetPromise) { timer = setTimeout(svuota, 400); return; }
+    var els = Array.from(coda).filter(function(e) { return e.isConnected && haFormule(e); });
+    coda.clear();
+    // niente elementi uno dentro l'altro
+    els = els.filter(function(e) { return !els.some(function(f) { return f !== e && f.contains(e); }); });
+    if (els.length) MathJax.typesetPromise(els).catch(function() {});
+  }
+  function osserva() {
+    new MutationObserver(function(ms) {
+      ms.forEach(function(m) {
+        var t = m.type === 'characterData' ? m.target.parentElement : m.target;
+        if (t && t.nodeType === 1 && !t.closest('mjx-container')) coda.add(t);
+      });
+      if (coda.size && !timer) timer = setTimeout(svuota, 60);
+    }).observe(root, { childList: true, subtree: true, characterData: true });
+  }
+  // si comincia solo dopo la prima impaginazione di MathJax (il suo script è async)
+  (function aspetta() {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(osserva);
+    else setTimeout(aspetta, 200);
+  })();
+})();
+</script>

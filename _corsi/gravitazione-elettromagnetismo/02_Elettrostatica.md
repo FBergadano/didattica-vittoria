@@ -1003,7 +1003,7 @@ Coulomb trovò che la forza dipende da $1/r^2$, esattamente come la gravità.
 ### La costante di Coulomb
 
 {% include margin-note.html testo="La costante di Coulomb dipende dal materiale" %}
-A differenza di $G$, che ha lo stesso valore in tutto l'Universo, la costante di Coulomb $k$ <u markdown="span">dipende dal materiale in cui sono immerse le cariche</u>. Nel vuoto ha il suo valore più grande; in qualunque altro materiale è più piccola, e quindi, a parità di cariche e di distanza, la forza fra le cariche è più debole. Prima di vedere perché, scopriamo in quale unità di misura si esprime $k$ e quanto vale nel vuoto.
+A differenza della costante di gravitazione universale $G$, che ha lo stesso valore in tutto l'Universo, la costante di Coulomb $k$ <u markdown="span">dipende dal materiale in cui sono immerse le cariche</u>. Nel vuoto ha il suo valore più grande; in qualunque altro materiale è più piccola, e quindi, a parità di cariche e di distanza, la forza fra le cariche è più debole. Prima di vedere perché, scopriamo in quale unità di misura si esprime $k$ e quanto vale nel vuoto.
 {% include margin-note-end.html %}
 
 {% include esercizi/unita-coulomb.html %}

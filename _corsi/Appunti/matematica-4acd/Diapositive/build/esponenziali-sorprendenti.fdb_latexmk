@@ -1,11 +1,12 @@
 # Fdb version 4
-["xdvipdfmx"] 1795973335.81948 "esponenziali-sorprendenti.xdv" "/home/fulvio/Desktop/Scuola/didattica-vittoria/_corsi/Appunti/matematica-4acd/Diapositive/esponenziali-sorprendenti.pdf" "/home/fulvio/Desktop/Scuola/didattica-vittoria/_corsi/Appunti/matematica-4acd/Diapositive/esponenziali-sorprendenti" 1795973338.01976 0
-  "esponenziali-sorprendenti.xdv" 1795973334.57465 510168 6fab6da1447ba7edcbf3119844526cfc "xelatex"
+["xdvipdfmx"] 1796219444.56307 "esponenziali-sorprendenti.xdv" "/home/fulvio/Desktop/Scuola/didattica-vittoria/_corsi/Appunti/matematica-4acd/Diapositive/esponenziali-sorprendenti.pdf" "/home/fulvio/Desktop/Scuola/didattica-vittoria/_corsi/Appunti/matematica-4acd/Diapositive/esponenziali-sorprendenti" 1796219445.71923 0
+  "esponenziali-sorprendenti.xdv" 1796219444.19364 622508 d351cddc275b2256c9509916137f2639 "xelatex"
   (generated)
   "/home/fulvio/Desktop/Scuola/didattica-vittoria/_corsi/Appunti/matematica-4acd/Diapositive/esponenziali-sorprendenti.pdf"
   (rewritten before read)
-["xelatex"] 1795973302.07685 "esponenziali-sorprendenti.tex" "esponenziali-sorprendenti.xdv" "esponenziali-sorprendenti" 1795973337.99601 0
+["xelatex"] 1796219428.34461 "/home/fulvio/Desktop/Scuola/didattica-vittoria/_corsi/Appunti/matematica-4acd/Diapositive/build/esponenziali-sorprendenti.tex" "esponenziali-sorprendenti.xdv" "esponenziali-sorprendenti" 1796219445.71094 0
   "/etc/texmf/web2c/texmf.cnf" 1784293461.96888 475 c0e671620eb5563b2130f56340a5fde8 ""
+  "/home/fulvio/Desktop/Scuola/didattica-vittoria/_corsi/Appunti/matematica-4acd/Diapositive/build/esponenziali-sorprendenti.tex" 1796219427.54662 16941 350a90d42650f40c435509d0b5aac015 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -208,10 +209,10 @@
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
   "/usr/share/texmf/web2c/texmf.cnf" 1769369718 41603 27f93b3067076450172040dcd57ca8b3 ""
   "/var/lib/texmf/web2c/xetex/xelatex.fmt" 1784293637 5946946 69ae8bc8924b15d5d8b35b1e757af58e ""
-  "esponenziali-sorprendenti.aux" 1795973334.56065 6621 95aadde80b591636cf5618e87a4d1213 "xelatex"
-  "esponenziali-sorprendenti.nav" 1795973334.57265 2528 24463e61f92af387e168fb2a34c75934 "xelatex"
-  "esponenziali-sorprendenti.out" 1795973312.09359 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
-  "esponenziali-sorprendenti.tex" 1795973262.27047 14605 fec392a50e81d081265db9721bf8c223 ""
+  "esponenziali-sorprendenti.aux" 1796219444.18664 8333 930f7631f91d7cf522159ce0043f7ec7 "xelatex"
+  "esponenziali-sorprendenti.nav" 1796219444.19264 3177 cf35b2e19b6de3cd12019c33f1c0f381 "xelatex"
+  "esponenziali-sorprendenti.out" 1796219432.71462 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+  "esponenziali-sorprendenti.tex" 1796219427.54662 16941 350a90d42650f40c435509d0b5aac015 ""
   "immagini-esponenziali/albero.jpg" 1795956056.46285 1374993 9e772f8f9f7faabbc2acf031c0348ab1 ""
   "immagini-esponenziali/bandersnatch.jpg" 1795967182.00814 22693 eb51e79413b91b891ad67a89e5397f1a ""
   "immagini-esponenziali/broccolo.jpg" 1795964232.39039 484995 814d263105c6bc9c69d2d8e1770dedc4 ""
