@@ -91,6 +91,9 @@ Nel server ci sono solo codici (es. GIUR), mai nomi.
   .relaz .rz-n.r { background: #dc2626; } .relaz .rz-n.o { background: #f97316; }
   .relaz .rz-nota { font-size: .85rem; margin: .1rem 0 .1rem 1rem; padding-left: .4rem; border-left: 3px solid; }
   .relaz .rz-nota.r { color: #b91c1c; border-color: #dc2626; } .relaz .rz-nota.o { color: #c2410c; border-color: #f97316; }
+  .relaz.senza-ctr .rz-nota, .relaz.senza-ctr .rz-n, .relaz.senza-ctr .rz-controllo { display: none; }
+  .relaz.senza-ctr .rz-riga b.rz-r, .relaz.senza-ctr .rz-riga b.rz-o { background: none; color: #1e40af; padding: 0; }
+  [data-correzioni][aria-pressed="true"] { background: #fef2f2; border-color: #fca5a5; color: #b91c1c; }
   .relaz .rz-controllo { background: #f8fafc; border: 1px solid var(--bordo); border-radius: 8px; padding: .5rem .8rem; font-size: .9rem; }
   .relaz .rz-stelle { color: #f59e0b; } .relaz .rz-stelle i { color: #e2e8f0; font-style: normal; }
   .schemi td.az { white-space: nowrap; text-align: right; }
@@ -595,7 +598,10 @@ Nel server ci sono solo codici (es. GIUR), mai nomi.
       return esc(m).replace(/([A-Za-z])_\{([^}]*)\}/g, function(x, a, b) { return a + '<sub>' + b.replace(/_(\w)/g, '<sub>$1</sub>') + '</sub>'; })
         .replace(/([A-Za-z])_(\w)/g, '$1<sub>$2</sub>');
     }
-    var h = '<div class="testa"><div><h2>' + tit + '</h2></div><button data-chiudi>Chiudi ✕</button></div><div class="relaz">';
+    var ctrOn = localStorage.getItem('lv-correzioni') !== 'no';
+    var h = '<div class="testa"><div><h2>' + tit + '</h2></div><div>' +
+      (ctr ? '<button data-correzioni aria-pressed="' + ctrOn + '">' + (ctrOn ? '✓ Correzioni attive' : 'Correzioni spente') + '</button> ' : '') +
+      '<button data-chiudi>Chiudi ✕</button></div></div><div class="relaz' + (ctrOn ? '' : ' senza-ctr') + '">';
     if (ctr) {
       var nr = 0, no = 0;
       Object.keys(ctr.iss).forEach(function(k) { if (ctr.iss[k][0] === 'r') nr++; else no++; });
@@ -624,6 +630,13 @@ Nel server ci sono solo codici (es. GIUR), mai nomi.
     });
     apriModale(h + '</div>');
     var box = $('#modale .box'); box.classList.add('largo');
+    var bc = $('[data-correzioni]', box);
+    if (bc) bc.onclick = function() {
+      var on = bc.getAttribute('aria-pressed') !== 'true';
+      bc.setAttribute('aria-pressed', on); bc.textContent = on ? '✓ Correzioni attive' : 'Correzioni spente';
+      $('.relaz', box).classList.toggle('senza-ctr', !on);
+      localStorage.setItem('lv-correzioni', on ? 'si' : 'no');
+    };
     caricaImmagini(box);
     if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]).catch(function() {});
   }
