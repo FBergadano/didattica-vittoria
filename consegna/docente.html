@@ -25,6 +25,7 @@ Nel server ci sono solo codici (es. GIUR), mai nomi.
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
 <script src="{{ '/assets/js/mappa.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/controllo-relazione.js' | relative_url }}" defer></script>
 <style>
   :root { --accent: #0f766e; --accent-light: #f0fdf4; --bordo: #e2e8f0; --testo2: #4a5568; --muto: #718096;
           --ok: #15803d; --ok-bg: #dcfce7; --meta-bg: #fef3c7; --meta: #92400e; --no-bg: #f1f5f9; --err: #dc2626; --err-bg: #fee2e2; }
@@ -83,6 +84,14 @@ Nel server ci sono solo codici (es. GIUR), mai nomi.
   .relaz .rz-riga b { color: #1e40af; }
   .relaz .rz-testo { white-space: pre-wrap; background: #f8fafc; border-radius: 6px; padding: .4rem .6rem; margin: .3rem 0; }
   .relaz .rz-vuoto { color: var(--muto); font-weight: normal; }
+  /* controllo automatico dei numeri (assets/js/controllo-relazione.js) */
+  .relaz .rz-riga b.rz-r { background: #fee2e2; color: #b91c1c; border-radius: 3px; padding: 0 .25rem; }
+  .relaz .rz-riga b.rz-o { background: #ffedd5; color: #c2410c; border-radius: 3px; padding: 0 .25rem; }
+  .relaz .rz-n { display: inline-block; min-width: 1.15em; height: 1.15em; line-height: 1.15em; border-radius: 50%; text-align: center; font: bold 10px sans-serif; color: #fff; margin-left: .2rem; vertical-align: 1px; }
+  .relaz .rz-n.r { background: #dc2626; } .relaz .rz-n.o { background: #f97316; }
+  .relaz .rz-nota { font-size: .85rem; margin: .1rem 0 .1rem 1rem; padding-left: .4rem; border-left: 3px solid; }
+  .relaz .rz-nota.r { color: #b91c1c; border-color: #dc2626; } .relaz .rz-nota.o { color: #c2410c; border-color: #f97316; }
+  .relaz .rz-controllo { background: #f8fafc; border: 1px solid var(--bordo); border-radius: 8px; padding: .5rem .8rem; font-size: .9rem; }
   .relaz .rz-stelle { color: #f59e0b; } .relaz .rz-stelle i { color: #e2e8f0; font-style: normal; }
   .schemi td.az { white-space: nowrap; text-align: right; }
   .schemi button { padding: .15rem .55rem; font-size: .8rem; }
@@ -579,17 +588,36 @@ Nel server ci sono solo codici (es. GIUR), mai nomi.
         return esc(p.replace(/[$\\]/g, '')); // niente \( … \) inventati dallo studente
       }).join('');
     }
+    // controllo automatico dei numeri: rosso = sbagliato, arancione = sospetto, con la nota sotto la riga
+    var ctr = null; try { if (window.ControlloRelazione) ctr = ControlloRelazione.analizza(dati); } catch (e) { ctr = null; }
+    var nNota = 0;
+    function nota(m) {
+      return esc(m).replace(/([A-Za-z])_\{([^}]*)\}/g, function(x, a, b) { return a + '<sub>' + b.replace(/_(\w)/g, '<sub>$1</sub>') + '</sub>'; })
+        .replace(/([A-Za-z])_(\w)/g, '$1<sub>$2</sub>');
+    }
     var h = '<div class="testa"><div><h2>' + tit + '</h2></div><button data-chiudi>Chiudi ✕</button></div><div class="relaz">';
-    (dati.sezioni || []).forEach(function(s) {
+    if (ctr) {
+      var nr = 0, no = 0;
+      Object.keys(ctr.iss).forEach(function(k) { if (ctr.iss[k][0] === 'r') nr++; else no++; });
+      h += '<div class="rz-controllo">Controllo automatico dei numeri: ' + (nr || no ?
+        (nr ? '<b style="color:#b91c1c">' + nr + ' sbagliat' + (nr === 1 ? 'o' : 'i') + '</b>' : '') + (nr && no ? ', ' : '') + (no ? '<b style="color:#c2410c">' + no + ' sospett' + (no === 1 ? 'o' : 'i') + '</b>' : '') :
+        '<b style="color:#15803d">nessun numero da segnalare</b>') +
+        '. Ogni passaggio è rifatto con i numeri dello studente (errore portato).' +
+        ctr.note.map(function(n) { return '<div class="rz-nota o" style="margin-left:0">' + esc(n) + '</div>'; }).join('') + '</div>';
+    }
+    (dati.sezioni || []).forEach(function(s, si) {
       h += '<div class="rz-sez"><h3>' + esc(String(s.titolo || '').replace(/[$\\]/g, '')) + '</h3>';
-      (s.righe || []).forEach(function(r) {
+      (s.righe || []).forEach(function(r, ri) {
         var lungo = r.length === 1 && r[0].testo != null;
         if (lungo) { h += '<div class="rz-testo tex2jax_ignore">' + (r[0].testo ? esc(r[0].testo) : '<span class="rz-vuoto">(vuoto)</span>') + '</div>'; return; }
-        h += '<div class="rz-riga">' + r.map(function(p) {
+        var note = '';
+        h += '<div class="rz-riga">' + r.map(function(p, ci) {
           if (p.t != null) return testo(p.t);
           if (p.stelle != null) return ' <span class="rz-stelle">' + '★★★★★'.slice(0, p.stelle) + '<i>' + '★★★★★'.slice(p.stelle) + '</i></span>';
-          return ' <b class="tex2jax_ignore">' + (p.v ? esc(p.v) : '<span class="rz-vuoto">—</span>') + '</b> ';
-        }).join('') + '</div>';
+          var k = ctr && ctr.chiavi[si + ',' + ri + ',' + ci], is = k && p.v && ctr.iss[k], n = '';
+          if (is) { nNota++; n = '<span class="rz-n ' + is[0] + '">' + nNota + '</span>'; note += '<div class="rz-nota ' + is[0] + '"><span class="rz-n ' + is[0] + '">' + nNota + '</span> ' + nota(is[1]) + '</div>'; }
+          return ' <b class="tex2jax_ignore' + (is ? ' rz-' + is[0] : '') + '">' + (p.v ? esc(p.v) : '<span class="rz-vuoto">—</span>') + n + '</b> ';
+        }).join('') + '</div>' + note;
       });
       if (s.foto && s.foto.length) h += '<div class="fotos">' + s.foto.map(function(id) { return '<figure><img data-foto="' + (+id) + '" alt="foto"></figure>'; }).join('') + '</div>';
       h += '</div>';
