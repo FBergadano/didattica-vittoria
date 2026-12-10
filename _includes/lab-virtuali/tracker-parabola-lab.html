@@ -1,32 +1,35 @@
 {% comment %}
 Tracker video: lo studente carica (o registra col telefono) il video di un
 oggetto lanciato e ne segna la posizione fotogramma per fotogramma, toccando
-l'oggetto sul video (su schermo touch compare una lente d'ingrandimento sopra
-il dito; il punto si registra quando si stacca il dito). Dopo ogni punto il
-video avanza da solo di 1/15 s (regolabile: 1/30, 1/15, 1/10 s). I punti
-restano disegnati sul video, come in una foto stroboscopica; si può nascondere
-il video per vedere solo i punti, e mostrare una griglia a quadretti
-(10 quadretti nella larghezza del video).
-«Che forma è?» calcola la parabola che passa più vicina ai punti (minimi
-quadrati, y = ax² + bx + c in quadretti, y verso l'alto) e la disegna su
-tutta la larghezza del video, oltre i punti segnati. Esito giusto se ci sono
-almeno 8 punti, la parabola è rivolta verso il basso e i punti le stanno
-vicini (scarto medio sotto il 3,5% della grandezza della traiettoria).
-Il video non lascia mai il dispositivo (nessun caricamento in rete): si
-salvano nel browser, e arrivano al docente, solo i punti e il riassunto.
+l'oggetto (su schermo touch compare una lente d'ingrandimento sopra il dito;
+il punto si registra quando si stacca il dito). Dopo ogni punto il video
+avanza da solo di 1/15 s (regolabile: 1/30, 1/15, 1/10 s). I punti restano
+disegnati, come in una foto stroboscopica; si può nascondere il video,
+mostrare una griglia a quadretti (10 nella larghezza) e ruotare il video di
+un quarto di giro alla volta (i telefoni a volte registrano «in piedi» un
+video girato in orizzontale).
+Da 5 punti in su compare da sola, tratteggiata, la parabola che passa più
+vicina ai punti (minimi quadrati): si provano sia l'asse verticale
+(y = ax² + bx + c) sia quello orizzontale (x = ay² + by + c) e si tiene
+quella che si adatta meglio, quindi va bene anche se il video è coricato.
+Con almeno 8 punti, «Invia al prof» manda al docente (scheda «Schemi» della
+pagina del docente, come foto) un'immagine con i soli punti e la parabola su
+fondo a quadretti, senza il video: nessuna faccia esce dal telefono. L'invio
+riuscito vale come esercizio fatto (pallino verde e fuochi).
+Il video non lascia mai il dispositivo; nel browser restano salvati i punti.
 Parametro: id (facoltativo, default "tracker"), diverso per ogni tracker
 nella stessa pagina.
 {% endcomment %}
 {% assign _tid = include.id | default: "tracker" %}
 <div class="trk-widget" id="trk-{{ _tid }}" data-id="{{ _tid }}" data-nosave>
   <div class="trk-stage">
-    <video class="trk-video" playsinline muted preload="auto"></video>
     <canvas class="trk-cv" aria-label="Video dell'oggetto lanciato: tocca l'oggetto per segnarne la posizione"></canvas>
     <div class="trk-vuoto">
       <label class="trk-load">📹 Scegli o registra il video<input type="file" accept="video/*" hidden></label>
       <small>Il video resta sul tuo dispositivo: non viene caricato su internet.</small>
     </div>
   </div>
+  <video class="trk-video" playsinline muted preload="auto"></video>
   <div class="trk-bar" hidden>
     <div class="trk-row">
       <button type="button" class="trk-b trk-prev" title="Indietro">◀</button>
@@ -47,13 +50,14 @@ nella stessa pagina.
       <label><input type="checkbox" class="trk-nascondi"> nascondi il video</label>
     </div>
     <div class="trk-row">
+      <button type="button" class="trk-a trk-ruota">↻ Ruota il video</button>
       <button type="button" class="trk-a trk-undo">↶ Togli l'ultimo punto</button>
       <button type="button" class="trk-a trk-reset">Ricomincia</button>
       <label class="trk-a trk-altro">Cambia video<input type="file" accept="video/*" hidden></label>
     </div>
   </div>
   <p class="trk-msg">Carica il video, porta il cursore al momento in cui l'oggetto parte e tocca l'oggetto.</p>
-  <div class="trk-row"><button type="button" class="trk-fit" disabled>Che forma è?</button></div>
+  <div class="trk-row"><button type="button" class="trk-invia" disabled>📨 Invia al prof</button></div>
   <div class="iex-fb trk-fb"></div>
   <details class="trk-tab-box" hidden>
     <summary>Tabella dei punti</summary>
@@ -64,11 +68,11 @@ nella stessa pagina.
 
 <style>
 .trk-widget{max-width:760px;margin:1rem auto;padding:.7rem .7rem .9rem;border:1px solid #e2e8f0;border-radius:10px;background:#fff;}
+.trk-widget [hidden]{display:none !important;}
 .trk-widget .trk-stage{position:relative;margin:0 auto;background:#1e293b;border-radius:8px;overflow:hidden;width:100%;height:220px;}
-.trk-widget .trk-video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;}
+.trk-widget .trk-video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
 .trk-widget .trk-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;}
 .trk-widget .trk-vuoto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1rem;text-align:center;color:#cbd5e1;}
-.trk-widget [hidden]{display:none !important;}
 .trk-widget .trk-vuoto small{font-size:.78rem;}
 .trk-widget .trk-rip .trk-vuoto{justify-content:flex-end;color:#475569;}
 .trk-widget .trk-load{background:#7c3aed;color:#fff;border-radius:8px;padding:.6rem 1.1rem;cursor:pointer;font-size:.95rem;font-weight:600;}
@@ -82,10 +86,9 @@ nella stessa pagina.
 .trk-widget .trk-a{background:#fff;color:#7c3aed;border:1px solid #c4b5fd;border-radius:6px;padding:.3rem .7rem;cursor:pointer;font-size:.84rem;}
 .trk-widget .trk-a:disabled{opacity:.4;cursor:default;}
 .trk-widget .trk-msg{font-size:.88rem;color:#475569;text-align:center;margin:.6rem 0 0;min-height:1.4em;}
-.trk-widget .trk-fit{background:#0f766e;color:#fff;border:none;border-radius:8px;padding:.5rem 1.4rem;font-size:1rem;font-weight:600;cursor:pointer;}
-.trk-widget .trk-fit:disabled{background:#94a3b8;cursor:default;}
+.trk-widget .trk-invia{background:#0f766e;color:#fff;border:none;border-radius:8px;padding:.5rem 1.4rem;font-size:1rem;font-weight:600;cursor:pointer;}
+.trk-widget .trk-invia:disabled{background:#94a3b8;cursor:default;}
 .trk-widget .trk-fb{text-align:center;}
-.trk-widget .trk-eq{display:block;margin-top:.3rem;font-size:.85rem;color:#334155;}
 .trk-widget .trk-tab-box{margin-top:.7rem;font-size:.88rem;}
 .trk-widget .trk-tab-box summary{cursor:pointer;color:#5b21b6;text-align:center;}
 .trk-widget .trk-tab{margin:.5rem auto 0;border-collapse:collapse;}
@@ -102,73 +105,100 @@ nella stessa pagina.
 <script>
 (function(){
   var root=document.getElementById('trk-{{ _tid }}'); if(!root) return;
-  var ID=root.dataset.id, NS='trk', NQ=10, MINP=8;
+  var ID=root.dataset.id, NS='trk', NQ=10, MINFIT=5, MINP=8;
   function $(s){ return root.querySelector(s); }
   var stage=$('.trk-stage'), video=$('.trk-video'), cv=$('.trk-cv'), ctx=cv.getContext('2d');
+  var fr=document.createElement('canvas'), fctx=fr.getContext('2d');   // fotogramma del video, già ruotato
   var vuoto=$('.trk-vuoto'), bar=$('.trk-bar'), slider=$('.trk-slider'), tLab=$('.trk-t');
   var bPlay=$('.trk-play'), selStep=$('.trk-step'), cGriglia=$('.trk-griglia'), cNasc=$('.trk-nascondi');
-  var bUndo=$('.trk-undo'), bFit=$('.trk-fit'), msg=$('.trk-msg'), fb=$('.trk-fb');
+  var bUndo=$('.trk-undo'), bInvia=$('.trk-invia'), msg=$('.trk-msg'), fb=$('.trk-fb');
   var tabBox=$('.trk-tab-box'), tBody=$('.trk-tab tbody');
 
-  var punti=[];          // {t, u, v}: tempo (s) e posizione nel fotogramma (0..1, v verso il basso)
+  var punti=[];          // {t, u, v}: tempo (s) e posizione nel fotogramma ORIGINALE del video (0..1, v verso il basso)
   var aggiunti=[];       // tempi dei punti nell'ordine in cui sono stati segnati (per «togli l'ultimo»)
-  var asp=null;          // larghezza/altezza del video
-  var fit=null;          // {a, b, c, ok, rel}
+  var asp=null;          // larghezza/altezza del video originale
+  var rot=0;             // quarti di giro in senso orario
+  var fit=null;          // parabola più vicina ai punti, nelle coordinate di ciò che si vede
   var url=null, caricato=false, mira=null, W=0, H=0, dpr=1, anim=null;
 
   function passo(){ return parseFloat(selStep.value); }
   function fmt(x,c){ var s=x.toFixed(c); if(/^-0(\.0+)?$/.test(s)) s=s.slice(1); return s.replace('.',',').replace('-','−'); }
+  function aspS(){ return rot%2 ? 1/asp : asp; }    // proporzioni di ciò che si vede
 
-  // ── dimensioni: il riquadro ha le proporzioni del video ──
+  // ── dal fotogramma originale (u,v) a ciò che si vede (U,V), e ritorno ──
+  function aSchermo(u,v){ return [[u,v],[1-v,u],[1-u,1-v],[v,1-u]][rot]; }
+  function aOriginale(U,V){ return [[U,V],[V,1-U],[1-U,1-V],[1-V,U]][rot]; }
+  // quadretti: 10 nella larghezza di ciò che si vede, origine in basso a sinistra, y verso l'alto
+  function aQ(p){ var s=aSchermo(p.u,p.v); return { x:s[0]*NQ, y:(1-s[1])*NQ/aspS() }; }
+
+  // ── dimensioni: il riquadro ha le proporzioni del video (ruotato) ──
   function dimensiona(){
     var lw=root.clientWidth-parseFloat(getComputedStyle(root).paddingLeft)*2;
     if(!asp){ stage.style.width='100%'; stage.style.height='220px'; }
     else {
-      var maxH=Math.min(window.innerHeight*0.7,620), w=lw, h=w/asp;
-      if(h>maxH){ h=maxH; w=h*asp; }
+      var a=aspS(), maxH=Math.min(window.innerHeight*0.7,620), w=lw, h=w/a;
+      if(h>maxH){ h=maxH; w=h*a; }
       stage.style.width=Math.round(w)+'px'; stage.style.height=Math.round(h)+'px';
     }
     W=stage.clientWidth; H=stage.clientHeight; dpr=window.devicePixelRatio||1;
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    fotogramma();
+  }
+  // copia il fotogramma attuale del video, ruotato, a risoluzione più alta (per la lente)
+  function fotogramma(){
+    if(caricato&&video.videoWidth&&W){
+      var k=Math.max(1,Math.min(2*dpr, Math.max(video.videoWidth,video.videoHeight)/Math.max(W,H)));
+      fr.width=Math.round(W*k); fr.height=Math.round(H*k);
+      fctx.setTransform(1,0,0,1,0,0);
+      fctx.translate(fr.width/2,fr.height/2); fctx.rotate(rot*Math.PI/2);
+      var w=rot%2?fr.height:fr.width, h=rot%2?fr.width:fr.height;
+      try{ fctx.drawImage(video,-w/2,-h/2,w,h); }catch(e){}
+    }
     disegna();
   }
 
-  // quadretti: 10 nella larghezza, origine in basso a sinistra, y verso l'alto
-  function aQ(p){ return { x:p.u*NQ, y:(1-p.v)*NQ/asp }; }
-  function daQ(x,y){ return { px:x/NQ*W, py:H-y*asp/NQ*H }; }
-
-  // ── disegno ──
-  function disegna(){
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-    if(!asp) return;
-    var nasc=cNasc.checked||!caricato;
-    if(nasc){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H); }
+  // ── disegno (anche per l'immagine da mandare al prof) ──
+  function scena(g,w,h,conVideo,evidenzia){
+    g.clearRect(0,0,w,h);
+    var nasc=!conVideo||cNasc.checked||!caricato;
+    if(nasc){ g.fillStyle='#fff'; g.fillRect(0,0,w,h); }
+    else if(fr.width) g.drawImage(fr,0,0,w,h);
     if(cGriglia.checked||nasc){
-      var q=W/NQ; ctx.lineWidth=1; ctx.strokeStyle=nasc?'rgba(15,23,42,.12)':'rgba(255,255,255,.45)';
-      ctx.beginPath();
-      for(var x=q;x<W-1;x+=q){ ctx.moveTo(Math.round(x)+.5,0); ctx.lineTo(Math.round(x)+.5,H); }
-      for(var y=H-q;y>1;y-=q){ ctx.moveTo(0,Math.round(y)+.5); ctx.lineTo(W,Math.round(y)+.5); }
-      ctx.stroke();
+      var q=w/NQ; g.lineWidth=1; g.strokeStyle=nasc?'rgba(15,23,42,.12)':'rgba(255,255,255,.45)';
+      g.beginPath();
+      for(var x=q;x<w-1;x+=q){ g.moveTo(Math.round(x)+.5,0); g.lineTo(Math.round(x)+.5,h); }
+      for(var y=h-q;y>1;y-=q){ g.moveTo(0,Math.round(y)+.5); g.lineTo(w,Math.round(y)+.5); }
+      g.stroke();
     }
     if(fit){
-      ctx.save(); ctx.lineWidth=5; ctx.strokeStyle='rgba(255,255,255,.85)'; curva(); ctx.stroke();
-      ctx.lineWidth=2.5; ctx.strokeStyle='#f59e0b'; ctx.setLineDash([9,6]); curva(); ctx.stroke(); ctx.restore();
+      g.save(); g.lineWidth=5; g.strokeStyle='rgba(255,255,255,.85)'; curva(g,w,h); g.stroke();
+      g.lineWidth=2.5; g.strokeStyle='#f59e0b'; g.setLineDash([9,6]); curva(g,w,h); g.stroke(); g.restore();
     }
     var tc=video.currentTime, st=passo();
     punti.forEach(function(p){
-      var X=p.u*W, Y=p.v*H, qui=caricato&&Math.abs(p.t-tc)<st*0.4;
-      ctx.beginPath(); ctx.arc(X,Y,qui?7:5,0,Math.PI*2);
-      ctx.fillStyle=qui?'#facc15':'#dc2626'; ctx.fill();
-      ctx.lineWidth=2; ctx.strokeStyle='#fff'; ctx.stroke();
+      var s=aSchermo(p.u,p.v), X=s[0]*w, Y=s[1]*h, qui=evidenzia&&caricato&&Math.abs(p.t-tc)<st*0.4;
+      g.beginPath(); g.arc(X,Y,qui?7:5,0,Math.PI*2);
+      g.fillStyle=qui?'#facc15':'#dc2626'; g.fill();
+      g.lineWidth=2; g.strokeStyle='#fff'; g.stroke();
     });
+  }
+  function disegna(){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(!asp){ ctx.clearRect(0,0,W,H); return; }
+    scena(ctx,W,H,true,true);
     if(mira) lente(mira);
   }
-  function curva(){
-    ctx.beginPath(); var primo=true;
-    for(var i=0;i<=200;i++){
-      var x=i/200*NQ, y=fit.a*x*x+fit.b*x+fit.c, p=daQ(x,y);
-      if(p.py<-H||p.py>2*H){ primo=true; continue; }
-      if(primo){ ctx.moveTo(p.px,p.py); primo=false; } else ctx.lineTo(p.px,p.py);
+  // la parabola, su tutto il riquadro (anche oltre i punti segnati)
+  function curva(g,w,h){
+    var LX=NQ, LY=NQ/aspS();
+    function px(x,y){ return [x/LX*w, h-y/LY*h]; }
+    g.beginPath(); var primo=true;
+    for(var i=0;i<=240;i++){
+      var p;
+      if(!fit.oriz){ var x=i/240*LX; p=px(x, fit.a*x*x+fit.b*x+fit.c); }
+      else { var y=i/240*LY; p=px(fit.a*y*y+fit.b*y+fit.c, y); }
+      if(p[0]<-w||p[0]>2*w||p[1]<-h||p[1]>2*h){ primo=true; continue; }
+      if(primo){ g.moveTo(p[0],p[1]); primo=false; } else g.lineTo(p[0],p[1]);
     }
   }
   // mirino, e su schermo touch una lente ingrandita sopra il dito
@@ -178,9 +208,9 @@ nella stessa pagina.
       if(ly<R+2) ly=m.y+R+36;
       ctx.save(); ctx.beginPath(); ctx.arc(lx,ly,R,0,Math.PI*2); ctx.clip();
       ctx.fillStyle='#fff'; ctx.fillRect(lx-R,ly-R,2*R,2*R);
-      if(caricato&&!cNasc.checked&&video.videoWidth){
-        var s=video.videoWidth/W, r=R/Z;
-        try{ ctx.drawImage(video,(m.x-r)*s,(m.y-r)*s,2*r*s,2*r*s,lx-R,ly-R,2*R,2*R); }catch(e){}
+      if(caricato&&!cNasc.checked&&fr.width){
+        var s=fr.width/W, r=R/Z;
+        try{ ctx.drawImage(fr,(m.x-r)*s,(m.y-r)*s,2*r*s,2*r*s,lx-R,ly-R,2*R,2*R); }catch(e){}
       }
       ctx.strokeStyle='#dc2626'; ctx.lineWidth=1.5; ctx.beginPath();
       ctx.moveTo(lx-R,ly); ctx.lineTo(lx-5,ly); ctx.moveTo(lx+5,ly); ctx.lineTo(lx+R,ly);
@@ -209,19 +239,21 @@ nella stessa pagina.
     asp=nuovo; caricato=true;
     vuoto.hidden=true; bar.hidden=false; stage.classList.remove('trk-rip');
     slider.max=video.duration||1;
-    dimensiona();
+    calcolaFit(); dimensiona();
     // sull'iPhone il primo fotogramma compare solo dopo aver avviato il video una volta
     var pr=video.play(); if(pr&&pr.then) pr.then(function(){ video.pause(); vai(0); }).catch(function(){ vai(0); }); else vai(0);
-    msg.textContent=punti.length?'Video caricato: puoi aggiungere o correggere i punti.':'Porta il cursore al momento in cui l\'oggetto parte, poi tocca l\'oggetto.';
+    msg.textContent=punti.length?'Video caricato: puoi aggiungere o correggere i punti.':'Se il video si vede girato, usa «Ruota il video». Poi porta il cursore al momento in cui l\'oggetto parte, e tocca l\'oggetto.';
     aggiorna(); salva();
   });
   video.addEventListener('error',function(){
     if(!video.getAttribute('src')) return;
     msg.textContent='Questo video non si riesce ad aprire nel browser. Prova con un altro browser, oppure registra di nuovo il video (sull\'iPhone: Impostazioni › Fotocamera › Formati › «Più compatibile»).';
   });
-  video.addEventListener('seeked',function(){ etichetta(); disegna(); });
-  video.addEventListener('pause',function(){ cancelAnimationFrame(anim); bPlay.textContent='▶︎'; etichetta(); disegna(); });
-  video.addEventListener('play',function(){ bPlay.textContent='⏸'; (function f(){ etichetta(); disegna(); anim=requestAnimationFrame(f); })(); });
+  function dopoSeek(){ etichetta(); fotogramma(); if(video.requestVideoFrameCallback) video.requestVideoFrameCallback(function(){ fotogramma(); }); }
+  video.addEventListener('seeked',dopoSeek);
+  video.addEventListener('loadeddata',function(){ fotogramma(); });
+  video.addEventListener('pause',function(){ cancelAnimationFrame(anim); bPlay.textContent='▶︎'; etichetta(); fotogramma(); });
+  video.addEventListener('play',function(){ bPlay.textContent='⏸'; cancelAnimationFrame(anim); (function f(){ etichetta(); fotogramma(); anim=requestAnimationFrame(f); })(); });
 
   function vai(t){
     if(!caricato) return;
@@ -238,7 +270,10 @@ nella stessa pagina.
   $('.trk-next').addEventListener('click',function(){ vai(video.currentTime+passo()); });
   slider.addEventListener('input',function(){ vai(parseFloat(slider.value)); });
   cGriglia.addEventListener('change',disegna);
-  cNasc.addEventListener('change',function(){ video.style.visibility=cNasc.checked?'hidden':''; disegna(); });
+  cNasc.addEventListener('change',disegna);
+  $('.trk-ruota').addEventListener('click',function(){
+    rot=(rot+1)%4; calcolaFit(); dimensiona(); aggiorna(); salva();
+  });
 
   // ── segnare i punti: il punto si registra quando si stacca il dito ──
   function posizione(e){ var r=cv.getBoundingClientRect(); return { x:Math.max(0,Math.min(W,e.clientX-r.left)), y:Math.max(0,Math.min(H,e.clientY-r.top)), touch:e.pointerType!=='mouse' }; }
@@ -253,7 +288,7 @@ nella stessa pagina.
   cv.addEventListener('pointerup',function(e){
     if(!mira) return;
     var m=posizione(e); mira=null;
-    segna(m.x/W,m.y/H);
+    var o=aOriginale(m.x/W,m.y/H); segna(o[0],o[1]);
   });
 
   function segna(u,v){
@@ -264,33 +299,34 @@ nella stessa pagina.
     else punti.push(p);
     aggiunti.push(p.t);
     punti.sort(function(a,b){ return a.t-b.t; });
-    if(fit){ fit=null; fb.style.display='none'; }
-    salva(); aggiorna();
-    var d=video.duration||0;
-    if(t+st>d-0.002){ msg.textContent='Sei arrivato alla fine del video.'; disegna(); return; }
+    cambiati();
+    var d=video.duration||0, n=punti.length;
+    if(t+st>d-0.002){ msg.textContent='Sei arrivato alla fine del video.'; return; }
     vai(t+st);
-    msg.textContent=punti.length<MINP?'Punto '+punti.length+'. Tocca l\'oggetto nel fotogramma successivo.':'Punto '+punti.length+'. Quando l\'oggetto è arrivato in fondo, premi «Che forma è?».';
+    msg.textContent=n<MINFIT?'Punto '+n+'. Tocca l\'oggetto nel fotogramma successivo.'
+      :n<MINP?'Punto '+n+'. La linea tratteggiata è la parabola che passa più vicino ai tuoi punti: continua a seguire l\'oggetto.'
+      :'Punto '+n+'. Quando l\'oggetto è arrivato in fondo, premi «Invia al prof».';
   }
+  function cambiati(){ calcolaFit(); fb.style.display='none'; salva(); aggiorna(); disegna(); }
 
   bUndo.addEventListener('click',function(){
     if(!aggiunti.length&&!punti.length) return;
     var t=aggiunti.length?aggiunti.pop():punti[punti.length-1].t;
     punti=punti.filter(function(p){ return p.t!==t; });
-    if(fit){ fit=null; fb.style.display='none'; }
     if(caricato) vai(t);
-    salva(); aggiorna(); disegna();
+    cambiati();
   });
   $('.trk-reset').addEventListener('click',function(){
     if(punti.length&&!confirm('Cancello tutti i punti segnati?')) return;
-    punti=[]; aggiunti=[]; fit=null; fb.style.display='none';
+    punti=[]; aggiunti=[];
     if(caricato) vai(0);
     msg.textContent='Porta il cursore al momento in cui l\'oggetto parte, poi tocca l\'oggetto.';
-    salva(); aggiorna(); disegna();
+    cambiati();
   });
 
-  // ── la parabola più vicina ai punti (minimi quadrati) ──
-  function calcola(){
-    var S=[0,0,0,0,0], T=[0,0,0], q=punti.map(aQ);
+  // ── la parabola più vicina ai punti (minimi quadrati), con asse verticale o orizzontale ──
+  function minimi(q){ // q: [{x,y}], cerca y = ax² + bx + c
+    var S=[0,0,0,0,0], T=[0,0,0];
     q.forEach(function(p){ var x=1; for(var k=0;k<5;k++){ S[k]+=x; if(k<3) T[k]+=x*p.y; x*=p.x; } });
     var M=[[S[4],S[3],S[2],T[2]],[S[3],S[2],S[1],T[1]],[S[2],S[1],S[0],T[0]]];
     for(var i=0;i<3;i++){
@@ -299,64 +335,66 @@ nella stessa pagina.
       if(Math.abs(M[i][i])<1e-12) return null;
       for(r=0;r<3;r++) if(r!==i){ var f=M[r][i]/M[i][i]; for(var c=i;c<4;c++) M[r][c]-=f*M[i][c]; }
     }
-    var a=M[0][3]/M[0][0], b=M[1][3]/M[1][1], cc=M[2][3]/M[2][2];
-    var xs=q.map(function(p){ return p.x; }), ys=q.map(function(p){ return p.y; });
-    var dx=Math.max.apply(null,xs)-Math.min.apply(null,xs), dy=Math.max.apply(null,ys)-Math.min.apply(null,ys);
-    var s2=0; q.forEach(function(p){ var r=p.y-(a*p.x*p.x+b*p.x+cc), m=2*a*p.x+b; s2+=r*r/(1+m*m); });
-    var rel=Math.sqrt(s2/q.length)/Math.max(dx,dy,1e-9);
-    return { a:a, b:b, c:cc, dx:dx, rel:rel };
+    var a=M[0][3]/M[0][0], b=M[1][3]/M[1][1], cc=M[2][3]/M[2][2], s2=0;
+    q.forEach(function(p){ var r=p.y-(a*p.x*p.x+b*p.x+cc), m=2*a*p.x+b; s2+=r*r/(1+m*m); });  // distanza dalla curva, circa
+    return { a:a, b:b, c:cc, err:Math.sqrt(s2/q.length) };
   }
-  function equazione(f){
-    function t(v,s){ var n=fmt(Math.abs(v),2); return (v<0?' − ':' + ')+n+s; }
-    var a=fmt(Math.abs(f.a),2);
-    return ('$y = '+(f.a<0?'-':'')+a+'x^2'+t(f.b,'x')+t(f.c,'')+'$').replace(/,/g,'{,}').replace(/−/g,'-');
+  function calcolaFit(){
+    fit=null;
+    if(punti.length<MINFIT||!asp) return;
+    var q=punti.map(aQ);
+    var v=minimi(q), o=minimi(q.map(function(p){ return { x:p.y, y:p.x }; }));
+    if(v&&(!o||v.err<=o.err)) fit={ a:v.a, b:v.b, c:v.c, err:v.err, oriz:false };
+    else if(o) fit={ a:o.a, b:o.b, c:o.c, err:o.err, oriz:true };
   }
-  bFit.addEventListener('click',function(){
+
+  // ── l'immagine per il prof: solo punti e parabola, su fondo a quadretti (niente video) ──
+  function immagine(){
+    var a=aspS(), w=900, h=Math.round(w/a);
+    if(h>1100){ h=1100; w=Math.round(h*a); }
+    var c=document.createElement('canvas'); c.width=w; c.height=h+40;
+    var g=c.getContext('2d');
+    g.fillStyle='#fff'; g.fillRect(0,0,w,h+40);
+    g.save(); g.translate(0,40); scena(g,w,h,false,false); g.restore();
+    g.fillStyle='#334155'; g.font='bold 18px sans-serif';
+    g.fillText('Traiettoria tracciata: '+punti.length+' punti e la parabola più vicina',12,27);
+    g.strokeStyle='#cbd5e1'; g.strokeRect(.5,40.5,w-1,h-1);
+    return c.toDataURL('image/png');
+  }
+  root._immagine=immagine;   // per le prove
+  bInvia.addEventListener('click',function(){
     if(punti.length<MINP){ msg.textContent='Servono almeno '+MINP+' punti: ne hai segnati '+punti.length+'.'; return; }
-    var f=calcola();
-    if(!f||f.dx<0.5){
-      fit=null; disegna(); fb.style.display='block'; fb.className='iex-fb trk-fb err';
-      fb.textContent='L\'oggetto si sposta quasi solo in verticale. Lancialo in obliquo, da una parte all\'altra dell\'inquadratura, e rifai il video.';
-      salva(); return;
-    }
-    var ok=f.a<0&&f.rel<0.035;
-    fit={ a:f.a, b:f.b, c:f.c, rel:f.rel, ok:ok }; disegna();
-    fb.style.display='block';
-    var eq='<span class="trk-eq">In quadretti della griglia, la sua equazione è '+equazione(f)+'.</span>';
-    if(ok){
-      fb.className='iex-fb trk-fb ok';
-      fb.innerHTML='I tuoi punti stanno tutti su una <b>parabola</b>. La linea tratteggiata è la parabola che passa più vicino ai punti, e continua anche oltre: seguila, e vedi dove sarebbe arrivato l\'oggetto.'+eq;
-      if(window._shoot) _shoot(bFit);
-    } else if(f.a>=0){
-      fb.className='iex-fb trk-fb err';
-      fb.innerHTML='La curva che viene fuori è rivolta verso l\'alto: controlla di aver seguito sempre lo stesso oggetto, dal lancio fino alla caduta.';
-    } else {
-      fb.className='iex-fb trk-fb err';
-      fb.innerHTML='Alcuni punti sono lontani dalla linea tratteggiata. Controlla di aver toccato sempre il centro dell\'oggetto: per rifare un punto torna al suo fotogramma (il punto diventa giallo) e tocca di nuovo.'+eq;
-    }
-    // solo la riuscita conta come esito: un video venuto male non è una risposta sbagliata
-    if(ok) salva(true,f); else salva(undefined,f);
+    var C=window.LVC;
+    fb.style.display='block'; fb.className='iex-fb trk-fb';
+    if(!C||!C.chiama){ fb.className='iex-fb trk-fb ok'; fb.textContent='Fatto.'; salva(true); return; }
+    var acc=C.accesso&&C.accesso();
+    if(!acc){ fb.className='iex-fb trk-fb err'; fb.textContent='Per mandarmi il disegno, prima accedi con il pulsante 👤 in alto (codice e PIN).'; return; }
+    bInvia.disabled=true; fb.textContent='Invio in corso…';
+    C.chiama('/schema',{ token:acc.token, pagina:C.pagina, titolo:'Traiettoria del lancio (tracker)', tipo:'file', file:immagine() }).then(function(){
+      fb.className='iex-fb trk-fb ok'; fb.textContent='😊 L\'ho ricevuto! Se aggiungi o correggi dei punti, mandamelo di nuovo.';
+      if(window._shoot) _shoot(bInvia);
+      salva(true); aggiorna();
+    }).catch(function(err){
+      var t={ troppi:'Hai già inviato molte immagini oggi: riprova domani.', grande:'L\'immagine è troppo grande per essere inviata.' }[err&&err.codice];
+      if(err&&err.status===401){ t='Devi rientrare con codice e PIN (pulsante 👤).'; if(C.salvaAccesso) C.salvaAccesso(null); }
+      fb.className='iex-fb trk-fb err'; fb.textContent=t||'Non riesco a inviarlo: controlla la connessione e riprova.';
+      aggiorna();
+    });
   });
 
   // ── tabella, pulsanti, salvataggio ──
   function aggiorna(){
     bUndo.disabled=!punti.length;
-    bFit.disabled=punti.length<3;
+    bInvia.disabled=punti.length<MINP;
     tabBox.hidden=!punti.length;
     tabBox.querySelector('summary').textContent='Tabella dei punti ('+punti.length+')';
     var t0=punti.length?punti[0].t:0;
     tBody.innerHTML=punti.map(function(p,i){ var q=aQ(p); return '<tr><td>'+(i+1)+'</td><td>'+fmt(p.t-t0,2)+'</td><td>'+fmt(q.x,1)+'</td><td>'+fmt(q.y,1)+'</td></tr>'; }).join('');
   }
-  function riassunto(f){
-    var s=punti.length+' punti segnati';
-    if(f&&f.a!==undefined) s+=' · parabola y = '+fmt(f.a,2)+'x² '+(f.b<0?'− ':'+ ')+fmt(Math.abs(f.b),2)+'x '+(f.c<0?'− ':'+ ')+fmt(Math.abs(f.c),2)+' (quadretti) · scarto medio '+fmt(f.rel*100,1)+'%';
-    return s;
-  }
-  function salva(ok,f){
-    var d={ p:punti.map(function(p){ return [p.t,+p.u.toFixed(4),+p.v.toFixed(4)]; }), asp:asp?+asp.toFixed(4):null, st:selStep.value };
-    if(fit) d.fit=[fit.a,fit.b,fit.c,fit.rel];
-    d.v=riassunto(f||fit);
-    if(typeof ok==='boolean') d.ok=ok;
+  function salva(ok){
+    var d={ p:punti.map(function(p){ return [p.t,+p.u.toFixed(4),+p.v.toFixed(4)]; }), asp:asp?+asp.toFixed(4):null, rot:rot, st:selStep.value };
+    d.v=punti.length+' punti segnati'+(fit?' · parabola con asse '+(fit.oriz?'orizzontale':'verticale'):'');
+    if(ok===true) d.ok=true;
     if(window._lvSave) _lvSave(NS,ID,d);
   }
 
@@ -364,12 +402,8 @@ nella stessa pagina.
   var s=window._lvLoad?_lvLoad(NS,ID):null;
   if(s&&s.p&&s.p.length&&s.asp){
     punti=s.p.map(function(a){ return { t:a[0], u:a[1], v:a[2] }; });
-    asp=s.asp; if(s.st) selStep.value=s.st;
-    if(s.fit){
-      fit={ a:s.fit[0], b:s.fit[1], c:s.fit[2], rel:s.fit[3], ok:!!s.ok };
-      fb.style.display='block'; fb.className='iex-fb trk-fb '+(fit.ok?'ok':'err');
-      fb.innerHTML=(fit.ok?'I tuoi punti stanno tutti su una <b>parabola</b>.':'Alcuni punti sono lontani dalla parabola.')+'<span class="trk-eq">In quadretti della griglia, la sua equazione è '+equazione(fit)+'.</span>';
-    }
+    asp=s.asp; rot=s.rot||0; if(s.st) selStep.value=s.st;
+    calcolaFit();
     stage.classList.add('trk-rip');
     msg.textContent='Questi sono i punti che avevi segnato. Il video non viene salvato: per aggiungere o correggere punti, caricalo di nuovo.';
     aggiorna();

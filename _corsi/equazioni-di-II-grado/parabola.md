@@ -14,7 +14,9 @@ La filosofia è scritta in questo grandissimo libro che continuamente ci sta ape
 Dice Galileo Galilei, in queste bellissime parole, che l'Universo è un libro, che ci sta sempre aperto spalancato davanti agli occhi, scritto in una particolare lingua: la Matematica. Solo comprendendo il linguaggio della Matematica è possibile leggere questo immenso libro che è l'Universo.   
 Ma come mai Galilei dice che il linguaggio dell'Universo è proprio la Matematica? Che hanno a che fare le equazioni di II grado, ad esempio, con ciò che ho di fronte? Personalmente, per me che scrivo queste parole, nessun argomento di Matematica chiarisce le parole di Galilei più di questo che affronteremo in questo capitolo: un particolare tipo di curva detta <definizione>parabola</definizione>.
 
-## La Parabola in Natura
+# Introduzione
+
+## Il Moto Parabolico
 
 Cos'hanno in comune queste figure?
 
@@ -45,15 +47,9 @@ Prima di registrare, controlla queste cose:
 - l'oggetto deve vedersi bene (esempio: una pallina colorata su uno sfondo chiaro, in un posto luminoso);
 - il lancio va fatto in obliquo, da una parte all'altra dell'inquadratura, e deve stare tutto dentro il video, dalla partenza alla caduta.
 
-Poi carica qui il video. Porta il cursore al momento in cui l'oggetto parte e tocca l'oggetto: il video va avanti da solo di un quindicesimo di secondo, e tu tocchi di nuovo l'oggetto, fino a quando arriva in fondo.
+Poi carica qui il video. Porta il cursore al momento in cui l'oggetto parte e tocca l'oggetto: il video va avanti da solo di un quindicesimo di secondo, e tu tocchi di nuovo l'oggetto, fino a quando arriva in fondo. Se il video compare girato, usa «Ruota il video». Alla fine premi «Invia al prof».
 
 {% include lab-virtuali/tracker-parabola-lab.html id="lancio" %}
-{% include box-end.html %}
-
-{% include box-anim.html %}
-Una calamita tiene fermo un capo del filo; l'altro capo è legato all'angolo in alto della squadra, che scorre appoggiata al righello. Il filo è lungo esattamente quanto il lato verticale della squadra, e il pennarello lo tiene teso contro quel lato. Spunta «mostra le due distanze» e guarda i due numeri mentre il pennarello si muove.
-
-{% include lab-virtuali/parabola-filo-squadra-lab.html %}
 {% include box-end.html %}
 
 {% include spoiler.html testo="La curiosa origine della parola <em>parabola</em>" %}
@@ -65,6 +61,16 @@ Gesù disse ancora una parabola: "Il regno di Dio è simile a un po' di lievito 
 Nei Vangeli si dice che Gesù parla attraverso delle *parabole*. Qui la parola "parabola" significa un racconto, spesso metaforico e un po' difficile da comprendere, che il profeta lancia ai suoi discepoli, e che pian piano scende dentro di loro. In effetti, la parola "parabola" deriva dal greco antico *parabàllo* e significa all'incirca "gettare di fronte a me". Il discorso del profeta, quindi, è qualcosa che egli getta a chi gli sta di fronte (i discepoli). Poi, in latino, *parabàllo* diventa *parabola* e comincia a significare qualsiasi tipo di discorso. Da qui, in italiano, *parabola* diventa *parola*, e finisce per indicare l'elemento più semplice del discorso: la parola, per l'appunto.
 
 {% include spoiler-end.html %}
+
+
+
+## Definizione Geometrica di Parabola
+
+{% include box-anim.html %}
+Una calamita tiene fermo un capo del filo; l'altro capo è legato all'angolo in alto della squadra, che scorre appoggiata al righello. Il filo è lungo esattamente quanto il lato verticale della squadra, e il pennarello lo tiene teso contro quel lato. Spunta «mostra le due distanze» e guarda i due numeri mentre il pennarello si muove.
+
+{% include lab-virtuali/parabola-filo-squadra-lab.html %}
+{% include box-end.html %}
 
 
 
