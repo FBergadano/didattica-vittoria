@@ -3,7 +3,7 @@ layout: corso
 title: "Le Funzioni"
 slug: funzioni
 materia: matematica
-ordine: 0
+ordine: 1
 ---
 
 <header class="course-hero">

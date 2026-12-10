@@ -1,0 +1,43 @@
+{% comment %}
+Riga di foto alla stessa altezza, ciascuna con la sua didascalia breve e la
+fonte (autore e licenza) sotto, in piccolo. Le foto restano sulla stessa riga
+anche se hanno proporzioni diverse; su telefono la prima occupa tutta la
+larghezza e le altre vanno sotto, affiancate.
+
+Parametri (valori separati da "|", uno per foto, nello stesso ordine):
+  immagini    — percorsi dalla root del sito (obbligatorio)
+  proporzioni — larghezza/altezza di ciascuna foto, es. "1.43|0.98|0.85" (obbligatorio)
+  alt         — testo alternativo
+  didascalie  — didascalia breve (opzionale)
+  fonti       — autore e licenza (opzionale), es. "Foto: Mario Rossi, CC BY-SA 3.0"
+
+Esempio:
+  {% include foto-row.html immagini="/corsi/immagini/a.webp|/corsi/immagini/b.webp"
+     proporzioni="1.5|0.8" alt="A|B" didascalie="Uno|Due" fonti="Foto: X, CC BY 2.0|Foto: Y, CC BY-SA 3.0" %}
+{% endcomment %}
+{% assign _imgs = include.immagini | split: "|" %}
+{% assign _r = include.proporzioni | split: "|" %}
+{% assign _alts = include.alt | default: "" | split: "|" %}
+{% assign _did = include.didascalie | default: "" | split: "|" %}
+{% assign _fon = include.fonti | default: "" | split: "|" %}
+<div class="foto-row">
+{% for src in _imgs %}
+<figure style="--r:{{ _r[forloop.index0] | default: 1 }};">
+<img src="{{ src | relative_url }}" alt="{{ _alts[forloop.index0] | default: '' }}" style="aspect-ratio:{{ _r[forloop.index0] | default: 1 }};" loading="lazy" decoding="async">
+{% if _did[forloop.index0] != blank or _fon[forloop.index0] != blank %}<figcaption>{% if _did[forloop.index0] != blank %}<span class="foto-did">{{ _did[forloop.index0] }}</span>{% endif %}{% if _fon[forloop.index0] != blank %}<span class="foto-fonte">{{ _fon[forloop.index0] }}</span>{% endif %}</figcaption>{% endif %}
+</figure>
+{% endfor %}
+</div>
+<style>
+.foto-row{display:flex;gap:.7rem;margin:1.4rem auto 1.6rem;align-items:flex-start;}
+.foto-row figure{flex:var(--r) 1 0;min-width:0;margin:0;}
+.foto-row img{width:100%;height:auto;object-fit:cover;display:block;border-radius:8px;border:1px solid #e2e8f0;box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.foto-row figcaption{margin-top:.3rem;text-align:center;line-height:1.25;}
+.foto-row .foto-did{display:block;font-size:.85rem;color:#334155;}
+.foto-row .foto-fonte{display:block;font-size:.68rem;color:#94a3b8;}
+@media (max-width:560px){
+  .foto-row{flex-wrap:wrap;}
+  .foto-row figure:first-child{flex-basis:100%;}
+}
+@media print{.foto-row{break-inside:avoid;}}
+</style>

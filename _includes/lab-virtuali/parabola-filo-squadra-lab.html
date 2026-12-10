@@ -1,0 +1,192 @@
+{% comment %}
+Animazione: la parabola disegnata col filo e la squadra su una lavagna bianca.
+Un righello fissato alla lavagna fa da direttrice; una calamita tiene un capo
+del filo nel fuoco; l'altro capo è legato all'angolo in alto della squadra,
+che scorre appoggiata al righello. Il filo è lungo quanto il cateto verticale
+della squadra; il pennarello lo tiene teso contro il cateto e disegna la
+curva. A metà corsa (sotto il fuoco) la squadra si gira, perché il suo corpo
+stia sempre dalla parte opposta al fuoco, e il disegno prosegue a destra.
+Comandi: avvia/pausa, ricomincia, velocità; la casella «mostra le due
+distanze» colora il tratto pennarello–calamita e il tratto pennarello–righello
+e ne scrive la lunghezza (sempre uguali). Parte da sola quando entra nello
+schermo; in stampa mostra la parabola completa. Nessun parametro.
+{% endcomment %}
+<div class="pfs-widget" id="pfs" data-nosave>
+<svg class="pfs-svg" viewBox="0 0 800 500" role="img" aria-label="Una squadra scorre lungo un righello su una lavagna bianca; un filo, legato all'angolo della squadra e a una calamita, guida il pennarello che disegna una parabola">
+  <defs>
+    <linearGradient id="pfsLav" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="pfsRig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <radialGradient id="pfsMag" cx=".35" cy=".35" r=".7">
+      <stop offset="0" stop-color="#fca5a5"/><stop offset=".6" stop-color="#dc2626"/><stop offset="1" stop-color="#991b1b"/>
+    </radialGradient>
+  </defs>
+  <!-- lavagna -->
+  <rect x="6" y="6" width="788" height="488" rx="10" fill="#cbd5e1"/>
+  <rect x="16" y="16" width="768" height="468" rx="4" fill="url(#pfsLav)"/>
+  <!-- righello (direttrice): il bordo superiore è a y = 420 -->
+  <g>
+    <rect x="40" y="420" width="720" height="30" rx="3" fill="url(#pfsRig)" stroke="#b45309" stroke-width="1.5"/>
+    <g class="pfs-tacche" stroke="#78350f" stroke-width="1"></g>
+    <circle cx="60" cy="437" r="7" fill="#475569"/><circle cx="740" cy="437" r="7" fill="#475569"/>
+  </g>
+  <text class="pfs-lab" x="770" y="412" text-anchor="end">direttrice</text>
+  <!-- traccia del pennarello -->
+  <path class="pfs-traccia" d="" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- squadra -->
+  <g class="pfs-squadra">
+    <path class="pfs-sq-corpo" fill="rgba(56,189,248,.28)" stroke="#0284c7" stroke-width="2" fill-rule="evenodd"/>
+  </g>
+  <!-- distanze -->
+  <g class="pfs-dist" style="display:none">
+    <line class="pfs-d1" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+    <line class="pfs-d2" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+    <text class="pfs-t1 pfs-num" text-anchor="middle"></text>
+    <text class="pfs-t2 pfs-num" text-anchor="start"></text>
+  </g>
+  <!-- filo -->
+  <polyline class="pfs-filo" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- calamita (fuoco) -->
+  <circle class="pfs-mag-ombra" r="15" fill="rgba(15,23,42,.18)"/>
+  <circle class="pfs-mag" r="14" fill="url(#pfsMag)" stroke="#7f1d1d" stroke-width="1.5"/>
+  <text class="pfs-lab pfs-lab-f" text-anchor="middle">fuoco</text>
+  <!-- pennarello -->
+  <g class="pfs-penna">
+    <path d="M0 0 L7 -14 L-7 -14 Z" fill="#1e3a8a"/>
+    <rect x="-9" y="-30" width="18" height="16" fill="#1d4ed8"/>
+    <rect x="-10" y="-112" width="20" height="84" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="-11" y="-140" width="22" height="34" rx="5" fill="#1d4ed8"/>
+  </g>
+</svg>
+<div class="pfs-cmd">
+  <button type="button" class="pfs-b pfs-play">⏸ Pausa</button>
+  <button type="button" class="pfs-b pfs-reset">↺ Ricomincia</button>
+  <label class="pfs-vel">velocità <input type="range" class="pfs-v" min="0.3" max="2.5" step="0.1" value="1"></label>
+  <label class="pfs-chk"><input type="checkbox" class="pfs-mostra"> mostra le due distanze</label>
+</div>
+</div>
+
+<style>
+.pfs-widget{max-width:760px;margin:.6rem auto;}
+.pfs-widget .pfs-svg{width:100%;height:auto;display:block;}
+.pfs-widget .pfs-lab{font:600 17px sans-serif;fill:#475569;}
+.pfs-widget .pfs-num{font:700 19px sans-serif;fill:#c2410c;paint-order:stroke;stroke:#fff;stroke-width:5px;}
+.pfs-widget .pfs-cmd{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem .9rem;margin-top:.6rem;font-size:.88rem;color:#334155;}
+.pfs-widget .pfs-b{background:#fff;color:#7c3aed;border:1px solid #c4b5fd;border-radius:6px;padding:.3rem .8rem;cursor:pointer;font-size:.86rem;}
+.pfs-widget .pfs-vel,.pfs-widget .pfs-chk{display:inline-flex;align-items:center;gap:.35rem;}
+.pfs-widget .pfs-v{width:110px;}
+@media (max-width:600px){.pfs-widget .pfs-lab{font-size:28px;}.pfs-widget .pfs-num{font-size:30px;}}
+@media print{.pfs-widget .pfs-cmd{display:none;}}
+</style>
+
+<script>
+(function(){
+  var root=document.getElementById('pfs'); if(!root) return;
+  function $(s){ return root.querySelector(s); }
+  var NS='http://www.w3.org/2000/svg';
+  // geometria (unità del disegno): direttrice y = DIR, fuoco a distanza F sopra, centro in X0
+  var X0=400, DIR=420, F=110, L=330, B=175, SMAX=240, PXCM=10;
+  var FX=X0, FY=DIR-F;
+  var traccia=$('.pfs-traccia'), corpo=$('.pfs-sq-corpo'), filo=$('.pfs-filo'), penna=$('.pfs-penna');
+  var dist=$('.pfs-dist'), d1=$('.pfs-d1'), d2=$('.pfs-d2'), t1=$('.pfs-t1'), t2=$('.pfs-t2');
+  var bPlay=$('.pfs-play'), vel=$('.pfs-v'), mostra=$('.pfs-mostra');
+
+  // calamita, etichetta, tacche del righello
+  [$('.pfs-mag'),$('.pfs-mag-ombra')].forEach(function(c,i){ c.setAttribute('cx',FX+(i?2:0)); c.setAttribute('cy',FY+(i?3:0)); });
+  var lf=$('.pfs-lab-f'); lf.setAttribute('x',FX); lf.setAttribute('y',FY-24);
+  var tac=$('.pfs-tacche'), h='';
+  for(var x=80;x<=720;x+=10){ var k=(x-80)%50===0; h+='<line x1="'+x+'" y1="420" x2="'+x+'" y2="'+(k?432:427)+'"/>'; }
+  tac.innerHTML=h;
+
+  function altezza(s){ return (s*s+F*F)/(2*F); }           // distanza del pennarello dalla direttrice
+  function fmt(v){ return v.toFixed(1).replace('.',','); }
+
+  // stato: u va da 0 a 1 (andata a sinistra) poi giro della squadra, poi da 0 a 1 a destra
+  var T1=4.5, TG=0.8, T2=4.5, TP=2.2, TOT=T1+TG+T2+TP;
+  var tempo=0, gira=true, ultimo=null, punti=[];
+
+  function squadra(X, k){ // k = +1 corpo a destra, -1 a sinistra (in mezzo: giro)
+    var bx=X+k*B, top=DIR-L;
+    // triangolo, con il foro triangolare interno delle squadre vere
+    var r=0.42, cx=X+k*B*0.28, cy=DIR-L*0.25;
+    var ix=function(px){ return cx+(px-cx)*r; }, iy=function(py){ return cy+(py-cy)*r; };
+    var d='M'+X+' '+DIR+' L'+X+' '+top+' L'+bx+' '+DIR+' Z';
+    if(Math.abs(k)>0.15) d+=' M'+ix(X+k*6)+' '+iy(DIR-6)+' L'+ix(X+k*6)+' '+iy(top+30)+' L'+ix(bx-k*30)+' '+iy(DIR-6)+' Z';
+    corpo.setAttribute('d',d);
+  }
+
+  function scena(s, k){
+    var X=X0+s, hgt=altezza(s), PY=DIR-hgt;
+    squadra(X,k);
+    var lato=s<0?1:-1; // il filo corre sul bordo dalla parte del fuoco
+    filo.setAttribute('points',(X+lato*2)+','+(DIR-L)+' '+(X+lato*2)+','+PY+' '+FX+','+FY);
+    // pennarello: inclinato, dalla parte opposta al fuoco
+    var ang=Math.atan2(X-FX, -(PY-FY)) * 180/Math.PI;
+    ang=Math.max(-55,Math.min(55,ang*0.6+(s<0?-18:18)));
+    penna.setAttribute('transform','translate('+X+' '+PY+') rotate('+ang.toFixed(1)+')');
+    // distanze
+    d1.setAttribute('x1',X); d1.setAttribute('y1',PY); d1.setAttribute('x2',FX); d1.setAttribute('y2',FY);
+    d2.setAttribute('x1',X+lato*7); d2.setAttribute('y1',PY); d2.setAttribute('x2',X+lato*7); d2.setAttribute('y2',DIR);
+    var txt=fmt(hgt/PXCM)+' cm';
+    t1.textContent=txt;
+    // etichetta a metà del tratto pennarello–calamita, spostata di lato (dalla parte di sopra)
+    var dx=FX-X, dy=FY-PY, ln=Math.hypot(dx,dy)||1, nx=dy/ln, ny=-dx/ln; if(ny>0){ nx=-nx; ny=-ny; }
+    var mx=(X+FX)/2, my=(PY+FY)/2, off=Math.min(26, 10+ln/6);
+    t1.setAttribute('text-anchor','middle');
+    if(ln<80){ // tratto corto, vicino al vertice: numero di fianco, dalla parte opposta alla squadra
+      t1.setAttribute('text-anchor',s<0?'start':'end');
+      t1.setAttribute('x',mx+(s<0?14:-14)); t1.setAttribute('y',my+8);
+    } else { t1.setAttribute('x',mx+nx*off); t1.setAttribute('y',my+ny*off+6); }
+    t2.textContent=txt; t2.setAttribute('text-anchor',s<0?'start':'end');
+    t2.setAttribute('x',X+lato*16); t2.setAttribute('y',Math.min(DIR-12,(PY+DIR)/2+6));
+    return [X,PY];
+  }
+
+  function disegnaTraccia(){
+    traccia.setAttribute('d',punti.length?'M'+punti.map(function(p){ return p[0].toFixed(1)+' '+p[1].toFixed(1); }).join(' L'):'');
+  }
+
+  // fotogramma al tempo t (s): rifà tutta la traccia fino a quel momento
+  function aTempo(t){
+    punti=[]; var s, k, n=160;
+    var fase1=Math.min(t/T1,1);
+    for(var i=0;i<=n*fase1;i++){ s=-SMAX+SMAX*(i/n); punti.push([X0+s,DIR-altezza(s)]); }
+    if(t<T1){ s=-SMAX+SMAX*fase1; k=-1; }
+    else if(t<T1+TG){ s=0; var g=(t-T1)/TG; k=-Math.cos(g*Math.PI); }
+    else {
+      var fase2=Math.min((t-T1-TG)/T2,1);
+      for(i=0;i<=n*fase2;i++){ s=SMAX*(i/n); punti.push([X0+s,DIR-altezza(s)]); }
+      s=SMAX*fase2; k=1;
+    }
+    var p=scena(s,k); punti.push(p);
+    disegnaTraccia();
+  }
+
+  function ciclo(ora){
+    if(!gira){ ultimo=null; return; }
+    if(ultimo!==null) tempo+=(ora-ultimo)/1000*parseFloat(vel.value);
+    ultimo=ora;
+    if(tempo>TOT) tempo=0;
+    aTempo(Math.min(tempo,T1+TG+T2));
+    requestAnimationFrame(ciclo);
+  }
+  function avvia(){ if(gira&&ultimo!==null) return; gira=true; ultimo=null; bPlay.textContent='⏸ Pausa'; requestAnimationFrame(ciclo); }
+  function ferma(){ gira=false; bPlay.textContent='▶ Avvia'; }
+
+  bPlay.addEventListener('click',function(){ if(gira) ferma(); else avvia(); });
+  $('.pfs-reset').addEventListener('click',function(){ tempo=0; aTempo(0); avvia(); });
+  mostra.addEventListener('change',function(){ dist.style.display=mostra.checked?'':'none'; });
+
+  // parte quando entra nello schermo, si ferma quando esce
+  gira=false; aTempo(0); bPlay.textContent='▶ Avvia';
+  if('IntersectionObserver' in window){
+    var voluto=true;
+    bPlay.addEventListener('click',function(){ voluto=gira; });
+    new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(voluto) avvia(); } else if(gira) ferma(); }); },{threshold:.4}).observe(root);
+  } else avvia();
+  window.addEventListener('beforeprint',function(){ ferma(); aTempo(T1+TG+T2); });
+})();
+</script>

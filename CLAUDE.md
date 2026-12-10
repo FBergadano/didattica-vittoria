@@ -18,6 +18,7 @@ per tenerli ordinati nel finder — l'ordine vero (pagina del corso, link
 
 | Cartella in `_corsi/` | Argomento | Materia |
 |---|---|---|
+| `equazioni-di-II-grado/` | Le Equazioni di Secondo Grado | matematica |
 | `funzioni/` | Le Funzioni | matematica |
 | `introduzione-alla-fisica/` | Introduzione alla Fisica | fisica |
 | `meccanica/` | Meccanica | fisica |
@@ -43,7 +44,9 @@ argomento non serve toccare `index.md`: basta impostare il campo `materia`
 giusto nel front matter della pagina di presentazione, e comparirà da solo
 nella sezione corretta.
 
-Per ora la sezione Matematica contiene solo l'argomento "Le Funzioni"
+Per ora la sezione Matematica contiene "Le Equazioni di Secondo Grado"
+(capitoli: Le equazioni incomplete, Le equazioni complete e la formula
+risolutiva, Le equazioni frazionarie, La parabola) e poi "Le Funzioni"
 (capitoli: Le funzioni algebriche, La funzione esponenziale, La funzione
 logaritmo, Le funzioni goniometriche) — il resto del materiale di matematica
 non è online: gli appunti LaTeX di matematica e fisica vivono solo in
