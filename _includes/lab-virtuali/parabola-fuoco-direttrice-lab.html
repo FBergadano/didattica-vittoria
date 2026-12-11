@@ -1,0 +1,112 @@
+{% comment %}
+Laboratorio: fuoco, direttrice e un punto P della parabola. Su un foglio a
+quadretti da 1 cm c'è la direttrice d (orizzontale, in basso) e il fuoco F
+sopra di essa; un cursore cambia la distanza fra F e d (da 1 a 6 cm) e la
+parabola si ridisegna (più stretta se F è vicino a d, più larga se è
+lontano). Il punto P si trascina lungo la parabola (col dito o col mouse, o
+con un secondo cursore): i segmenti PF e PH (H piede della perpendicolare su
+d) sono colorati e la loro lunghezza, in cm, è scritta accanto: sono sempre
+uguali. Segnati anche il vertice V (a metà fra F e d) e l'asse di simmetria.
+Nessun parametro.
+{% endcomment %}
+<div class="pfd-widget" id="pfd" data-nosave>
+<svg class="pfd-svg" viewBox="0 0 600 400" role="img" aria-label="Foglio a quadretti con la direttrice, il fuoco e la parabola. Trascinando il punto P, le sue distanze dal fuoco e dalla direttrice restano uguali.">
+  <defs><clipPath id="pfdClip"><rect x="0" y="0" width="600" height="400"/></clipPath></defs>
+  <g class="pfd-griglia" stroke="#e2e8f0" stroke-width="1"></g>
+  <line class="pfd-asse" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <line class="pfd-d" x1="0" x2="600" stroke="#334155" stroke-width="3"/>
+  <text class="pfd-t pfd-it" x="582" text-anchor="end">d</text>
+  <path class="pfd-par" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" clip-path="url(#pfdClip)"/>
+  <line class="pfd-pf" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+  <line class="pfd-ph" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+  <path class="pfd-ango" fill="none" stroke="#475569" stroke-width="1.3"/>
+  <text class="pfd-num pfd-n1"></text>
+  <text class="pfd-num pfd-n2"></text>
+  <circle class="pfd-v" r="5" fill="#1e293b"/><text class="pfd-t pfd-it pfd-vl">V</text>
+  <circle class="pfd-f" r="8" fill="#dc2626"/><text class="pfd-t pfd-it pfd-fl">F</text>
+  <circle class="pfd-h" r="4" fill="#1e293b"/><text class="pfd-t pfd-it pfd-hl">H</text>
+  <circle class="pfd-p-alone" r="18" fill="rgba(249,115,22,.18)"/>
+  <circle class="pfd-p" r="8" fill="#1e293b" stroke="#fff" stroke-width="2"/><text class="pfd-t pfd-it pfd-pl">P</text>
+</svg>
+<div class="pfd-cmd">
+  <label>distanza fra fuoco e direttrice: <b class="pfd-fv">3 cm</b><input type="range" class="pfd-fr" min="1" max="6" step="0.5" value="3"></label>
+  <label>sposta il punto <i>P</i><input type="range" class="pfd-xr" min="-7" max="7" step="0.05" value="-3.5"></label>
+</div>
+</div>
+
+<style>
+.pfd-widget{max-width:640px;margin:.6rem auto;}
+.pfd-widget .pfd-svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #e2e8f0;border-radius:8px;touch-action:pan-y;}
+.pfd-widget .pfd-t{font:19px Georgia,serif;fill:#1e293b;}
+.pfd-widget .pfd-it{font-style:italic;}
+.pfd-widget .pfd-num{font:700 18px sans-serif;fill:#c2410c;paint-order:stroke;stroke:#fff;stroke-width:5px;}
+.pfd-widget .pfd-p,.pfd-widget .pfd-p-alone{cursor:grab;}
+.pfd-widget .pfd-cmd{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.4rem;margin-top:.6rem;font-size:.88rem;color:#334155;}
+.pfd-widget .pfd-cmd label{display:flex;flex-direction:column;align-items:center;gap:.2rem;}
+.pfd-widget .pfd-cmd input{width:200px;}
+@media (max-width:600px){.pfd-widget .pfd-t{font-size:26px;}.pfd-widget .pfd-num{font-size:25px;}}
+@media print{.pfd-widget .pfd-cmd{display:none;}}
+</style>
+
+<script>
+(function(){
+  var root=document.getElementById('pfd'); if(!root) return;
+  function $(s){ return root.querySelector(s); }
+  function at(el,o){ for(var k in o) el.setAttribute(k,o[k]); }
+  var svg=$('.pfd-svg'), S=40, OX=300, OY=370;            // 1 cm = 40 unità; direttrice a y = 0
+  function X(x){ return OX+x*S; } function Y(y){ return OY-y*S; }
+  var fr=$('.pfd-fr'), xr=$('.pfd-xr'), fv=$('.pfd-fv');
+  // quadretti da 1 cm
+  var g='';
+  for(var x=OX%S;x<=600;x+=S) g+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="400"/>';
+  for(var y=OY;y>=0;y-=S) g+='<line x1="0" y1="'+y+'" x2="600" y2="'+y+'"/>';
+  for(y=OY+S;y<=400;y+=S) g+='<line x1="0" y1="'+y+'" x2="600" y2="'+y+'"/>';
+  $('.pfd-griglia').innerHTML=g;
+  at($('.pfd-d'),{y1:OY,y2:OY}); at($('.pfd-t.pfd-it'),{y:OY-8});
+  at($('.pfd-asse'),{x1:OX,x2:OX,y1:0,y2:400});
+
+  function fmt(v){ return (Math.round(v*10)/10).toFixed(1).replace('.',','); }
+  function disegna(){
+    var f=parseFloat(fr.value), px=parseFloat(xr.value);
+    fv.textContent=fmt(f).replace(',0','')+' cm';
+    function h(x){ return (x*x+f*f)/(2*f); }
+    var d='';
+    for(var i=0;i<=200;i++){ var x=-7.6+15.2*i/200; d+=(i?' L':'M')+X(x).toFixed(1)+' '+Y(h(x)).toFixed(1); }
+    at($('.pfd-par'),{d:d});
+    at($('.pfd-f'),{cx:X(0),cy:Y(f)}); at($('.pfd-fl'),{x:X(0)+12,y:Y(f)+6});
+    at($('.pfd-v'),{cx:X(0),cy:Y(f/2)}); at($('.pfd-vl'),{x:X(0)+10,y:Y(f/2)+20});
+    // P sulla parabola, dentro il foglio
+    var ymax=9, xm=Math.sqrt(Math.max(0,2*f*ymax-f*f)); px=Math.max(-Math.min(7,xm),Math.min(Math.min(7,xm),px));
+    var py=h(px), P=[X(px),Y(py)], H=[X(px),Y(0)], F=[X(0),Y(f)];
+    at($('.pfd-p'),{cx:P[0],cy:P[1]}); at($('.pfd-p-alone'),{cx:P[0],cy:P[1]});
+    at($('.pfd-pl'),{x:P[0]+(px<0?-26:12),y:P[1]-10});
+    at($('.pfd-h'),{cx:H[0],cy:H[1]}); at($('.pfd-hl'),{x:H[0]-6,y:H[1]+24});
+    at($('.pfd-pf'),{x1:P[0],y1:P[1],x2:F[0],y2:F[1]});
+    at($('.pfd-ph'),{x1:P[0],y1:P[1],x2:H[0],y2:H[1]});
+    var s=px<0?1:-1; at($('.pfd-ango'),{d:'M'+(H[0]+s*11)+' '+H[1]+' L'+(H[0]+s*11)+' '+(H[1]-11)+' L'+H[0]+' '+(H[1]-11)});
+    var L=fmt(py)+' cm';
+    var n1=$('.pfd-n1'), n2=$('.pfd-n2');
+    n1.textContent=L; n2.textContent=L;
+    // etichetta di PF: a metà del segmento, dalla parte di sopra
+    var dx=F[0]-P[0], dy=F[1]-P[1], ln=Math.hypot(dx,dy)||1, nx=dy/ln, ny=-dx/ln; if(ny>0){ nx=-nx; ny=-ny; }
+    var mx=(P[0]+F[0])/2+nx*18, my=(P[1]+F[1])/2+ny*18+6;
+    if(ln<60){ mx=P[0]+(px<0?-14:14); my=P[1]-26; }
+    at(n1,{x:mx,y:my,'text-anchor':'middle'});
+    at(n2,{x:H[0]+(px<0?-10:10),y:Math.min(OY-14,(P[1]+H[1])/2+6),'text-anchor':px<0?'end':'start'});
+    xr.value=px;
+  }
+  fr.addEventListener('input',disegna);
+  xr.addEventListener('input',disegna);
+  // trascinare P (o toccare il foglio: P va alla stessa altezza orizzontale)
+  var tira=false;
+  function daEvento(e){
+    var r=svg.getBoundingClientRect(), k=600/r.width;
+    xr.value=((e.clientX-r.left)*k-OX)/S; disegna();
+  }
+  svg.addEventListener('pointerdown',function(e){ tira=true; try{ svg.setPointerCapture(e.pointerId); }catch(x){} daEvento(e); e.preventDefault(); });
+  svg.addEventListener('pointermove',function(e){ if(tira) daEvento(e); });
+  svg.addEventListener('pointerup',function(){ tira=false; });
+  svg.addEventListener('pointercancel',function(){ tira=false; });
+  disegna();
+})();
+</script>

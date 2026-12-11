@@ -4,8 +4,9 @@ da molle (i legami chimici). A destra un termometro verticale fa da slider:
 lo si trascina (o si usano le frecce della tastiera) per scegliere la
 temperatura T da 0 a 300 K. A T = 0 le particelle sono ferme; aumentando T
 vibrano attorno alla posizione di equilibrio con ampiezza e frequenza sempre
-maggiori (a 300 K la frequenza di vibrazione è circa 13 volte quella
-che hanno appena sopra 0 K), e cambiano colore dal blu (freddo) al
+maggiori: soprattutto la velocità cresce molto (a 300 K la frequenza è circa
+30 volte quella appena sopra 0 K, mentre l'ampiezza cresce meno), e le
+particelle veloci lasciano una scia più lunga, e cambiano colore dal blu (freddo) al
 rosso (caldo). Sotto, un indicatore mostra la velocità media delle
 particelle. Un pulsante toglie/rimette le molle. Nessun parametro.
 {% endcomment %}
@@ -60,6 +61,7 @@ particelle. Un pulsante toglie/rimette le molle. Nessun parametro.
   var T=0,springsOn=true,phase=0,last=null,raf=null,visible=true,drag=false;
   var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function fsOf(tn){return 0.25+7.75*Math.pow(tn,1.4);}   // frequenza: lentissima a bassa T, rapidissima ad alta T
   function mix(c1,c2,s){return 'rgb('+c1.map(function(v,k){return Math.round(v+(c2[k]-v)*s);}).join(',')+')';}
   var COLD=[59,130,246],HOT=[220,38,38];
 
@@ -72,15 +74,15 @@ particelle. Un pulsante toglie/rimette le molle. Nessun parametro.
   }
 
   function draw(){
-    var tn=T/TMAX,amp=MAXAMP*tn,fs=0.3+3.7*tn;          // ampiezza e frequenza crescono con T
+    var tn=T/TMAX,amp=MAXAMP*Math.sqrt(tn),fs=fsOf(tn);  // la frequenza cresce molto più dell'ampiezza
     // sfondo (con una leggera scia quando le particelle si muovono)
     ctx.fillStyle='#f8fafc';
-    ctx.globalAlpha=T>0&&!reduced?0.55:1;ctx.fillRect(BX,BY,BOX,BOX);ctx.globalAlpha=1;   // scia solo nel riquadro
+    ctx.globalAlpha=T>0&&!reduced?0.6-0.4*tn:1;ctx.fillRect(BX,BY,BOX,BOX);ctx.globalAlpha=1;   // scia solo nel riquadro
     ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(BX,BY,BOX,BOX);ctx.fill('evenodd');          // il resto si ridisegna pulito
     ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1.5;ctx.strokeRect(BX,BY,BOX,BOX);
     parts.forEach(function(p){
-      var dx=Math.sin(phase*fs*p.f1+p.a)*0.65+Math.sin(phase*fs*p.f2+p.b)*0.35;
-      var dy=Math.sin(phase*fs*p.f1+p.c)*0.65+Math.sin(phase*fs*p.f2+p.d)*0.35;
+      var dx=Math.sin(phase*p.f1+p.a)*0.65+Math.sin(phase*p.f2+p.b)*0.35;
+      var dy=Math.sin(phase*p.f1+p.c)*0.65+Math.sin(phase*p.f2+p.d)*0.35;
       p.x=p.ex+dx*amp;p.y=p.ey+dy*amp;
     });
     if(springsOn){ctx.strokeStyle='#94a3b8';ctx.lineWidth=1.6;ctx.lineJoin='round';
@@ -108,14 +110,14 @@ particelle. Un pulsante toglie/rimette le molle. Nessun parametro.
     ctx.font='bold 16px Georgia,serif';ctx.textAlign='left';ctx.fillStyle='#1e293b';
     ctx.fillText(T+' K',TX+30,Math.max(16,Math.min(yl+5,H-6)));
     // indicatore di velocità (ampiezza × frequenza, normalizzato al massimo)
-    var v=T===0?0:amp*fs/(MAXAMP*4);bar.style.width=(v*100).toFixed(1)+'%';
+    var v=T===0?0:amp*fs/(MAXAMP*fsOf(1));bar.style.width=(v*100).toFixed(1)+'%';
   }
   function text(){
     cv.setAttribute('aria-valuenow',T);
     caption.textContent=T===0?'Le particelle sono ferme.':T<100?'Le particelle vibrano appena, attorno alla loro posizione.':T<220?"L'agitazione delle particelle cresce con la temperatura.":'Ad alta temperatura le particelle si agitano moltissimo!';
   }
   function loop(ts){
-    if(last!==null)phase+=(ts-last)/1000;last=ts;draw();
+    if(last!==null)phase+=Math.min(0.1,(ts-last)/1000)*fsOf(T/TMAX);last=ts;draw();
     if(visible&&T>0&&!reduced)raf=requestAnimationFrame(loop);else{raf=null;last=null;}
   }
   function kick(){if(!raf&&visible&&T>0&&!reduced)raf=requestAnimationFrame(loop);else draw();}

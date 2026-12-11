@@ -1,0 +1,282 @@
+% Presentazione: perché il fuoco della parabola si chiama così.
+% La proprietà di riflessione, gli specchi ustori di Archimede, la fiamma
+% olimpica, i forni solari, le antenne, i fari, i telescopi, gli occhi.
+% Si compila con XeLaTeX, da qui (Diapositive/build/): il PDF va in Diapositive/.
+%   latexmk -xelatex parabola-fuoco.tex
+% Immagini e crediti in immagini-parabola/ (qui accanto).
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\usepackage{polyglossia}
+\setmainlanguage{italian}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Pagella Math}
+\usefonttheme{serif}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+
+\definecolor{blu}{HTML}{1D4ED8}
+\definecolor{rosso}{HTML}{DC2626}
+\definecolor{oro}{HTML}{D97706}
+\definecolor{verde}{HTML}{0F766E}
+\definecolor{grigio}{HTML}{64748B}
+\definecolor{ardesia}{HTML}{334155}
+\setbeamercolor{frametitle}{fg=blu}
+\setbeamercolor{title}{fg=blu}
+\setbeamercolor{structure}{fg=blu}
+\setbeamercolor{alerted text}{fg=rosso}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\textcolor{grigio}{\footnotesize\insertframenumber}\hspace{1em}\vspace{0.6em}}
+\setbeamertemplate{itemize item}{\textcolor{oro}{$\bullet$}}
+
+% credito della foto, in piccolo in basso a destra
+\newcommand{\credito}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,font=\tiny,text=grigio] at ([xshift=-2.2em,yshift=.35em]current page.south east) {#1};
+  \end{tikzpicture}}
+% immagine grande sotto il titolo, senza testo
+\newcommand{\immagine}[3]{\begin{frame}{#1}
+  \centering\includegraphics[width=\linewidth,height=.8\textheight,keepaspectratio]{#2}\credito{#3}\end{frame}}
+\newcommand{\sezione}[1]{\begin{frame}[plain]\vfill\centering{\LARGE\textcolor{blu}{#1}}\vfill\end{frame}}
+
+% raggio con la freccia a metà
+\tikzset{raggio/.style={oro,line width=1.1pt,postaction={decorate},
+  decoration={markings,mark=at position .55 with {\arrow{Stealth[length=2.6mm]}}}}}
+
+% Parabola y = x^2/(4f) (unità tikz), con i raggi paralleli all'asse.
+% \riflessione{f}{dentro=1 / fuori=0}{slide da cui compaiono i raggi (1 = tutti subito)}
+\newcommand{\specchio}[1]{\draw[ardesia,line width=3pt,line cap=round,domain=-3.3:3.3,samples=80] plot (\x,{\x*\x/(4*#1)});}
+\newcommand{\raggiodentro}[3]{% #1 = x, #2 = f, #3 = slide
+  \pgfmathsetmacro{\yy}{#1*#1/(4*#2)}
+  \uncover<#3->{\draw[raggio] (#1,4.2) -- (#1,\yy); \draw[raggio] (#1,\yy) -- (0,#2);}}
+\newcommand{\raggiofuori}[3]{%
+  \pgfmathsetmacro{\yy}{#1*#1/(4*#2)}
+  \uncover<#3->{\draw[raggio] (0,#2) -- (#1,\yy); \draw[raggio] (#1,\yy) -- (#1,4.2);}}
+
+\title{Perché si chiama \emph{fuoco}?}
+\subtitle{La parabola, la luce e il calore}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ------------------------------------------------------------------ la proprietà
+\begin{frame}{Uno specchio a forma di parabola, rivolto al Sole}
+  \begin{columns}[c]
+    \column{.5\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=.95]
+        \specchio{0.9}
+        \raggiodentro{-3}{0.9}{2}\raggiodentro{3}{0.9}{2}
+        \raggiodentro{-2}{0.9}{3}\raggiodentro{2}{0.9}{3}
+        \raggiodentro{-1}{0.9}{4}\raggiodentro{1}{0.9}{4}
+        \fill[rosso] (0,0.9) circle (3.5pt);
+        \uncover<5->{\node[rosso,below=3pt,font=\itshape] at (0,0.9) {$F$};}
+      \end{tikzpicture}
+    \column{.48\textwidth}
+      \large
+      La luce del Sole arriva \alert{parallela all'asse}.\\[1em]
+      \uncover<2->{Lo specchio la riflette\dots}\\[1em]
+      \uncover<5->{\dots e \alert{tutti} i raggi passano per lo stesso punto:\\[.3em]
+      \textbf{il fuoco}.}\\[1em]
+      \uncover<6->{Lì si concentra il calore di tutto lo specchio.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{\emph{Focus}}
+  \vfill\centering
+  {\Large In latino \emph{focus} è il \alert{focolare},\\[.4em] il punto della casa dove si accende il fuoco.}\\[2em]
+  \uncover<2->{\large Il nome lo scelse Giovanni Keplero, nel $1604$.}\\[1em]
+  \uncover<3->{\large E dal latino \emph{focus} viene anche la nostra parola \emph{fuoco}.}
+  \vfill
+\end{frame}
+
+% ------------------------------------------------------------------ Archimede
+\sezione{Gli specchi ustori}
+
+\immagine{Siracusa, $212$ a.C.}{immagini-parabola/archimede.jpg}{Cherubino Cornienti, \emph{Archimede incendia le navi di Marcello}}
+
+\begin{frame}{Leggenda o realtà?}
+  \begin{columns}[c]
+    \column{.5\textwidth}
+      \begin{itemize}\setlength\itemsep{.7em}
+        \item<1-> Gli storici antichi raccontano le macchine di Archimede, ma \alert{non parlano di specchi}: la storia compare secoli dopo.
+        \item<2-> Negli stessi anni Diocle scrive \emph{Sugli specchi ustori}: uno specchio parabolico concentra la luce in un punto.
+        \item<3-> $1747$, Buffon: $168$ specchi piani, legno incendiato a $45$ m.
+        \item<4-> $2005$, MIT: $127$ specchi, una barca di legno brucia a $30$ m\dots\ ferma, dopo una decina di minuti.
+      \end{itemize}
+    \column{.46\textwidth}
+      \centering
+      % tanti specchi piani, disposti lungo una parabola, puntano tutti sullo stesso bersaglio
+      \begin{tikzpicture}[scale=.9]
+        \foreach \x in {-3,-2.2,-1.4,1.4,2.2,3} {
+          \pgfmathsetmacro{\yy}{\x*\x/3.6}
+          \pgfmathsetmacro{\m}{\x/1.8}
+          \pgfmathsetmacro{\dx}{0.32/sqrt(1+\m*\m)}
+          \draw[ardesia,line width=2.6pt] ({\x-\dx},{\yy-\m*\dx}) -- ({\x+\dx},{\yy+\m*\dx});
+          \uncover<5->{\draw[raggio] (\x,4.3) -- (\x,\yy); \draw[raggio] (\x,\yy) -- (0,0.9);}
+        }
+        \uncover<5->{\fill[rosso] (0,0.9) circle (4pt);\node[rosso,below=4pt,font=\small] at (0,0.9) {la nave};}
+        \node[grigio,font=\small,align=center] at (0,-1) {tanti specchi piani\\fanno il lavoro di uno parabolico};
+      \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ fiamma olimpica
+\begin{frame}{La fiamma olimpica}
+  \begin{columns}[c]
+    \column{.56\textwidth}
+      \includegraphics[width=\linewidth]{immagini-parabola/fiamma-olimpica.jpg}
+    \column{.42\textwidth}
+      A Olimpia, davanti al tempio di Era, la torcia si accende nel \alert{fuoco} di uno specchio parabolico.\\[1em]
+      \uncover<2->{Si fa così dai Giochi di Berlino del $1936$; da Olimpia è partita anche la fiamma di Milano Cortina $2026$.}\\[1em]
+      \uncover<3->{\small Se il cielo è coperto? Si usa una fiamma di riserva, accesa col Sole durante le prove.}
+  \end{columns}
+  \credito{Foto: Waerfelu, CC BY 3.0}
+\end{frame}
+
+% ------------------------------------------------------------------ forni solari
+\sezione{Il calore del Sole}
+
+\begin{frame}{Cucinare con il Sole}
+  \begin{columns}[c]
+    \column{.56\textwidth}
+      \includegraphics[width=\linewidth]{immagini-parabola/forno-solare.jpg}
+    \column{.42\textwidth}
+      Un forno solare nel monastero di Phuktal (Ladakh, India), a quasi $4000$ m.\\[1em]
+      \uncover<2->{La pentola sta \alert{nel fuoco}: lì arriva la luce di tutto lo specchio.}
+  \end{columns}
+  \credito{Foto: Timothy A. Gonsalves, CC BY-SA 4.0}
+\end{frame}
+
+\begin{frame}{Il forno solare di Odeillo (Pirenei francesi)}
+  \begin{columns}[c]
+    \column{.56\textwidth}
+      \includegraphics[width=\linewidth]{immagini-parabola/odeillo.jpg}
+    \column{.42\textwidth}
+      Decine di specchi piani mandano la luce su uno specchio parabolico \alert{alto più di $50$ m}.\\[1em]
+      \uncover<2->{Nel fuoco si superano i $3000\ {}^\circ\mathrm{C}$:\\ si fondono quasi tutti i metalli.}
+  \end{columns}
+  \credito{Foto: Celeda, CC BY-SA 4.0}
+\end{frame}
+
+% ------------------------------------------------------------------ antenne
+\sezione{Onde che arrivano da lontano}
+
+\begin{frame}{Antenne e radiotelescopi}
+  \begin{columns}[c]
+    \column{.36\textwidth}
+      \includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{immagini-parabola/radiotelescopio.jpg}
+    \column{.3\textwidth}
+      \includegraphics[width=\linewidth]{immagini-parabola/effelsberg-fuoco.jpg}\\[.3em]
+      {\footnotesize\textcolor{grigio}{Il ricevitore, nel fuoco di un radiotelescopio}}
+    \column{.3\textwidth}
+      \small
+      Le onde di un satellite (a $36\,000$ km) arrivano parallele e finiscono \alert{nel fuoco}, dove c'è il ricevitore.\\[.8em]
+      \uncover<2->{Il Sardinia Radio Telescope, vicino a Cagliari: una parabola di $64$ m.}\\[.8em]
+      \uncover<3->{Nell'antenna di casa il ricevitore sta in basso: è un pezzo laterale di una parabola più grande.}
+  \end{columns}
+  \credito{Foto: Mike Peel, CC BY-SA 4.0; Dr. Schorsch, CC BY-SA 3.0}
+\end{frame}
+
+\begin{frame}{Il telescopio di Newton ($1668$)}
+  \begin{columns}[c]
+    \column{.4\textwidth}
+      \centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{immagini-parabola/newton-telescopio.jpg}
+    \column{.56\textwidth}
+      Il primo telescopio a specchio: lungo una quindicina di centimetri.\\[1em]
+      \uncover<2->{Ma lo specchio era una calotta di sfera: immagini un po' \alert{sfocate}, cioè proprio «fuori fuoco».}\\[1em]
+      \uncover<3->{Per immagini nitide serve uno specchio \alert{parabolico}: John Hadley, $1721$.}\\[1em]
+      \uncover<4->{Oggi: specchi larghi diversi metri, lucidati con un errore più piccolo di un millesimo dello spessore di un capello.}
+  \end{columns}
+  \credito{Foto: Science Museum, CC BY 4.0}
+\end{frame}
+
+\begin{frame}{Anche gli occhi «mettono a fuoco»}
+  \begin{columns}[c]
+    \column{.52\textwidth}
+      \includegraphics[width=\linewidth]{immagini-parabola/capasanta.jpg}
+    \column{.46\textwidth}
+      I nostri occhi usano delle \alert{lenti} (cornea e cristallino), e non sono parabole.\\[1em]
+      \uncover<2->{La capasanta ha fino a $200$ occhietti, e in fondo a ognuno c'è uno \alert{specchio curvo} di minuscoli cristalli quadrati, che concentra la luce sulla retina.}\\[1em]
+      \uncover<3->{Non proprio una parabola, ma lo stesso lavoro.}
+  \end{columns}
+  \credito{Foto: pubblico dominio}
+\end{frame}
+
+% ------------------------------------------------------------------ al contrario
+\sezione{E al contrario?}
+
+\begin{frame}{Una lampadina nel fuoco}
+  \begin{columns}[c]
+    \column{.5\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=.95]
+        \specchio{0.9}
+        \raggiofuori{-3}{0.9}{2}\raggiofuori{3}{0.9}{2}
+        \raggiofuori{-2}{0.9}{2}\raggiofuori{2}{0.9}{2}
+        \raggiofuori{-1}{0.9}{2}\raggiofuori{1}{0.9}{2}
+        \fill[yellow!80!orange,draw=oro,line width=1pt] (0,0.9) circle (6pt);
+      \end{tikzpicture}
+    \column{.48\textwidth}
+      \large
+      Se nel fuoco metti una lampadina\dots\\[1em]
+      \uncover<2->{\dots la luce riflessa esce tutta \alert{parallela}: un fascio che non si allarga.}\\[1em]
+      \uncover<3->{Torce, proiettori, e fino all'Ottocento i fari per le navi.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{I fari delle auto}
+  \begin{columns}[c]
+    \column{.56\textwidth}
+      \includegraphics[width=\linewidth]{immagini-parabola/faro-auto.jpg}
+    \column{.42\textwidth}
+      \textbf{Abbaglianti}: lampadina nel fuoco, fascio parallelo che illumina lontano.\\[1em]
+      \uncover<2->{\textbf{Anabbaglianti}: lampadina un po' fuori dal fuoco, e in parte schermata: la luce esce \alert{inclinata verso il basso}, e non acceca chi arriva.}
+  \end{columns}
+  \credito{Foto: Prabhupuducherry, CC BY-SA 3.0}
+\end{frame}
+
+\begin{frame}{Funziona anche con il suono}
+  \begin{columns}[c]
+    \column{.4\textwidth}
+      \centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{immagini-parabola/microfono.jpg}
+    \column{.56\textwidth}
+      Il \alert{microfono parabolico}, a bordo campo durante le partite.\\[1em]
+      \uncover<2->{Il microfono sta nel fuoco: la parabola raccoglie i suoni che arrivano da una sola direzione, come il calcio al pallone o le parole di un giocatore.}
+  \end{columns}
+  \credito{Foto: victorgrigas, CC0}
+\end{frame}
+
+% ------------------------------------------------------------------ riassunto
+\begin{frame}{In sintesi}
+  \begin{columns}[t]
+    \column{.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=.6]
+        \specchio{0.9}
+        \foreach \x in {-3,-2,-1,1,2,3} {\raggiodentro{\x}{0.9}{1}}
+        \fill[rosso] (0,0.9) circle (4pt);
+      \end{tikzpicture}\\[.5em]
+      \textbf{Ciò che arriva parallelo finisce nel fuoco}\\[.3em]
+      \small specchi ustori, fiamma olimpica, forni solari, antenne, radiotelescopi, telescopi, microfoni
+    \column{.48\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=.6]
+        \specchio{0.9}
+        \foreach \x in {-3,-2,-1,1,2,3} {\raggiofuori{\x}{0.9}{1}}
+        \fill[yellow!80!orange,draw=oro] (0,0.9) circle (5pt);
+      \end{tikzpicture}\\[.5em]
+      \textbf{Ciò che parte dal fuoco esce parallelo}\\[.3em]
+      \small fari delle auto, torce, proiettori, vecchi fari per le navi
+  \end{columns}
+\end{frame}
+
+\end{document}
